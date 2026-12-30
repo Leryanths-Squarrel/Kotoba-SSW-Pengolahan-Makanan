@@ -1,0 +1,2784 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kotoba Bab 1–5 Pengolahan Makanan SSW</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Tipografi utama & font Jepang */
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .jp-font {
+      font-family: 'Noto Sans JP', 'Inter', sans-serif;
+    }
+
+    /* Perspektif & animasi balik kartu 3D */
+    .card-scene {
+      perspective: 1200px;
+      touch-action: pan-y;
+    }
+    .card-inner {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .card-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Scrollbar halus pada tabel & modal */
+    .table-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .table-scroll::-webkit-scrollbar-thumb {
+      background-color: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .table-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    /* Animasi transisi antar tampilan */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .view-enter {
+      animation: fadeSlideUp 0.25s ease-out;
+    }
+
+    /* Lencana indikator geser */
+    .swipe-badge {
+      pointer-events: none;
+      transition: opacity 0.12s ease;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen overflow-x-hidden flex flex-col">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <button id="btn-logo-home" type="button" class="flex items-center gap-2.5 text-left min-w-0 group">
+        <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0 group-hover:bg-emerald-700 transition">
+          食
+        </span>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-extrabold text-slate-900 leading-tight truncate">Kotoba SSW Pengolahan Makanan</h1>
+          <p id="header-subtitle" class="text-[11px] text-slate-500 font-medium truncate">Pilih bab untuk mulai belajar</p>
+        </div>
+      </button>
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="header-badge" class="hidden text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700"></span>
+        <button id="btn-header-home" type="button" class="hidden text-xs font-semibold px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 transition">
+          🏠 Home
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-5 sm:py-7">
+
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <section id="view-home" class="view-enter space-y-6">
+      <!-- Hero Banner -->
+      <div class="rounded-3xl bg-gradient-to-br from-emerald-600 via-emerald-700 to-teal-800 text-white p-6 sm:p-8 shadow-lg">
+        <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/15 text-emerald-50 mb-3">
+          Modul Belajar SSW
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+          Latihan Kosakata Bab 1–5
+        </h2>
+        <p class="text-xs sm:text-sm text-emerald-50/90 mt-2.5 leading-relaxed max-w-2xl">
+          Seluruh kosakata disusun dari dua sumber:
+          <span class="inline-block px-1.5 py-0.5 rounded bg-emerald-500/80 font-bold text-white text-[11px]">PDF 1</span>
+          (hijau) dan tambahan
+          <span class="inline-block px-1.5 py-0.5 rounded bg-blue-500/85 font-bold text-white text-[11px]">PDF 2</span>
+          PM 2020 (biru). Kartu bertanda
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-300 align-middle mx-0.5"></span>
+          hijau dilengkapi <strong>penjelasan sederhana</strong>, sedangkan bertanda
+          <span class="inline-block px-1.5 py-0.5 rounded bg-indigo-500/85 font-bold text-white text-[11px]">⚖️ Sinonim</span>
+          memiliki <strong>perbandingan arti & contoh kalimat</strong> dengan kata bermakna serupa.
+        </p>
+      </div>
+
+      <!-- Kolom Kotoba Bab 1–5 -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Daftar Kotoba</h3>
+          <span class="text-xs font-medium text-slate-500">5 bab tersedia lengkap</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- Bab 1 -->
+          <button type="button" data-open-chapter="1" class="text-left p-5 rounded-2xl bg-white border border-slate-200 hover:border-emerald-400 hover:shadow-md transition flex items-start gap-4 group">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 font-extrabold text-lg flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition">
+              1
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">Bab 1: Dasar Keamanan Pangan</h4>
+                <span class="text-emerald-600 text-sm font-bold shrink-0">→</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">Mikroorganisme, keracunan makanan, prinsip 3 pencegahan, dan istilah umum.</p>
+              <p id="home-meta-1" class="text-[11px] font-semibold text-emerald-700 mt-2"></p>
+            </div>
+          </button>
+
+          <!-- Bab 2 -->
+          <button type="button" data-open-chapter="2" class="text-left p-5 rounded-2xl bg-white border border-slate-200 hover:border-emerald-400 hover:shadow-md transition flex items-start gap-4 group">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 font-extrabold text-lg flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition">
+              2
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">Bab 2: Manajemen Kebersihan</h4>
+                <span class="text-emerald-600 text-sm font-bold shrink-0">→</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">Higiene pekerja, cuci tangan, area steril, budaya 5S, dan pencegahan benda asing.</p>
+              <p id="home-meta-2" class="text-[11px] font-semibold text-emerald-700 mt-2"></p>
+            </div>
+          </button>
+
+          <!-- Bab 3 -->
+          <button type="button" data-open-chapter="3" class="text-left p-5 rounded-2xl bg-white border border-slate-200 hover:border-emerald-400 hover:shadow-md transition flex items-start gap-4 group">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 font-extrabold text-lg flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition">
+              3
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">Bab 3: Proses Pengolahan</h4>
+                <span class="text-emerald-600 text-sm font-bold shrink-0">→</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">Pemanasan, pendinginan, pembekuan, detektor, alergen, dan pengelolaan bahan kimia.</p>
+              <p id="home-meta-3" class="text-[11px] font-semibold text-emerald-700 mt-2"></p>
+            </div>
+          </button>
+
+          <!-- Bab 4 -->
+          <button type="button" data-open-chapter="4" class="text-left p-5 rounded-2xl bg-white border border-slate-200 hover:border-emerald-400 hover:shadow-md transition flex items-start gap-4 group">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 font-extrabold text-lg flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition">
+              4
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">Bab 4: Sistem HACCP & CCP</h4>
+                <span class="text-emerald-600 text-sm font-bold shrink-0">→</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">Analisis bahaya, titik kontrol kritis (CCP), batas kritis (CL), pemantauan, dan verifikasi.</p>
+              <p id="home-meta-4" class="text-[11px] font-semibold text-emerald-700 mt-2"></p>
+            </div>
+          </button>
+
+          <!-- Bab 5 -->
+          <button type="button" data-open-chapter="5" class="text-left p-5 rounded-2xl bg-white border border-slate-200 hover:border-emerald-400 hover:shadow-md transition flex items-start gap-4 group sm:col-span-2">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 font-extrabold text-lg flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition">
+              5
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">Bab 5: Keselamatan & Kesehatan Kerja (K3)</h4>
+                <span class="text-emerald-600 text-sm font-bold shrink-0">→</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">Pencegahan kecelakaan kerja, alat pelindung diri (APD), heatstroke, postur kerja, dan tanggap darurat.</p>
+              <p id="home-meta-5" class="text-[11px] font-semibold text-emerald-700 mt-2"></p>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Panduan Singkat -->
+      <div class="rounded-2xl bg-white border border-slate-200 p-4 sm:p-5 space-y-2">
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Panduan Penggunaan</h4>
+        <ol class="text-xs text-slate-600 space-y-1.5 list-decimal list-inside leading-relaxed">
+          <li>Pilih salah satu bab di atas, lalu centang kosakata yang hendak dipelajari atau gunakan tombol <strong>Pilih 30 Acak</strong>.</li>
+          <li>Pada mode <strong>Flashcard</strong>, ketuk kartu untuk melihat bacaan dan arti. Geser ke <strong>kanan</strong> bila sudah hafal, atau ke <strong>kiri</strong> bila belum hafal.</li>
+          <li>Klik tombol <strong>💡 Penjelasan Sederhana</strong> pada kartu bertitik hijau, atau <strong>⚖️ Bedakan vs ...</strong> pada kartu bersinonim untuk membaca perbandingan arti dan contoh kalimat.</li>
+          <li>Setelah seluruh kartu selesai, pilih <strong>Ulang yang Belum Hafal</strong> atau lanjut ke <strong>Quiz Pilihan Ganda</strong>.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: DAFTAR KOTOBA ==================== -->
+    <section id="view-list" class="hidden view-enter space-y-4">
+      <!-- Banner Info Bab -->
+      <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 flex items-start gap-3">
+        <span class="text-xl shrink-0">📘</span>
+        <div class="min-w-0">
+          <p id="list-banner-title" class="text-xs font-bold text-emerald-900 leading-relaxed"></p>
+          <p class="text-[11px] text-emerald-700/85 mt-0.5">
+            Centang kosakata yang ingin dipelajari, atau gunakan <strong>Pilih 30 Acak</strong>. Baris bertema
+            <span class="font-bold text-blue-700">biru (PDF 2)</span> adalah tambahan dari PM 2020, dan tanda
+            <span class="font-bold text-indigo-700">⚖️</span> berarti memiliki perbandingan sinonim/nuansa.
+          </p>
+        </div>
+      </div>
+
+      <!-- Kontrol Pencarian & Filter -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-sm space-y-3">
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Cari nomor, kanji, hiragana, atau arti..."
+            class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition"
+          />
+          <div class="flex flex-wrap gap-1.5">
+            <button id="btn-filter-all" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white transition">Semua</button>
+            <button id="btn-filter-pdf1" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 transition">PDF 1</button>
+            <button id="btn-filter-pdf2" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 transition">PDF 2</button>
+            <button id="btn-filter-green" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-teal-50 text-teal-700 border border-teal-200 transition">💡 Penjelasan</button>
+            <button id="btn-filter-nuance" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 transition">⚖️ Sinonim</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+          <div class="flex flex-wrap gap-2">
+            <button id="btn-select-all" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+              Pilih Semua
+            </button>
+            <button id="btn-clear-all" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+              Hapus Centang
+            </button>
+            <button id="btn-random-30" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-800 border border-amber-200 transition">
+              🎲 Pilih 30 Acak
+            </button>
+          </div>
+          <span id="selected-count-text" class="text-xs font-bold text-emerald-700">0 dipilih</span>
+        </div>
+      </div>
+
+      <!-- Pesan Error / Info -->
+      <div id="list-error" class="hidden rounded-xl bg-rose-50 border border-rose-200 text-rose-700 px-4 py-2.5 text-xs font-bold"></div>
+
+      <!-- Tombol Mulai Belajar -->
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <button id="btn-start-flashcard" type="button" class="flex-1 py-3 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-sm transition">
+          ▶ Mulai Flashcard
+        </button>
+        <button id="btn-start-quiz-direct" type="button" class="sm:w-auto py-3 px-5 rounded-2xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 font-bold text-sm transition">
+          📝 Langsung Quiz
+        </button>
+      </div>
+
+      <!-- Tabel Daftar Kotoba -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto table-scroll max-h-[60vh]">
+          <table class="w-full text-left border-collapse">
+            <thead class="sticky top-0 z-10 bg-slate-100 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
+              <tr>
+                <th class="py-2.5 px-3 w-10 text-center">✓</th>
+                <th class="py-2.5 px-2.5 w-16">No</th>
+                <th class="py-2.5 px-3">Kanji</th>
+                <th class="py-2.5 px-3">Bacaan</th>
+                <th class="py-2.5 px-3">Arti</th>
+              </tr>
+            </thead>
+            <tbody id="kotoba-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: FLASHCARD ==================== -->
+    <section id="view-flashcard" class="hidden view-enter space-y-5">
+      <!-- Bar Atas Flashcard -->
+      <div class="flex items-center justify-between gap-2">
+        <button id="btn-fc-to-list" type="button" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-xs font-bold text-slate-700 transition">
+          ← Daftar
+        </button>
+        <div class="flex items-center gap-2 text-xs font-bold">
+          <span class="px-2.5 py-1 rounded-full bg-slate-200/80 text-slate-700" id="fc-progress-text">1 / 10</span>
+          <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700">✓ <span id="fc-known-count">0</span></span>
+          <span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-700">✗ <span id="fc-unknown-count">0</span></span>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+        <div id="fc-progress-bar" class="h-full bg-emerald-600 transition-all duration-300" style="width: 0%;"></div>
+      </div>
+
+      <!-- Area Kartu Swipeable -->
+      <div class="relative max-w-md mx-auto pt-1 pb-2">
+        <!-- Indikator Geser -->
+        <div id="badge-swipe-known" class="swipe-badge opacity-0 absolute top-5 left-5 z-20 px-3 py-1 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-700 font-extrabold text-xs -rotate-12 shadow">
+          HAFAL ✓
+        </div>
+        <div id="badge-swipe-unknown" class="swipe-badge opacity-0 absolute top-5 right-5 z-20 px-3 py-1 rounded-xl border-2 border-rose-500 bg-rose-50 text-rose-700 font-extrabold text-xs rotate-12 shadow">
+          BELUM ✗
+        </div>
+
+        <div id="swipe-wrapper" class="card-scene select-none">
+          <div id="flashcard-inner" class="card-inner">
+            <!-- Front -->
+            <div id="fc-face-front" class="card-face bg-white border-2 border-slate-200 shadow-lg p-6 text-center">
+              <div class="absolute top-4 left-4 flex items-center gap-1.5">
+                <span class="text-xs font-bold text-slate-400" id="fc-no-badge">#1</span>
+                <span id="fc-front-source" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">PDF 1</span>
+              </div>
+              <div class="absolute top-4 right-4 flex items-center gap-1.5">
+                <span id="fc-nuance-dot-front" class="hidden text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700" title="Ada perbandingan kanji/sinonim">⚖️</span>
+                <span id="fc-green-dot-front" class="hidden w-3 h-3 rounded-full bg-emerald-500" title="Ada penjelasan sederhana"></span>
+              </div>
+              <div id="fc-front-text" class="jp-font text-3xl sm:text-5xl font-bold text-slate-900 leading-snug break-words max-w-full">正しい</div>
+              <p class="text-xs text-slate-400 font-medium mt-6">Ketuk kartu untuk melihat bacaan & arti</p>
+            </div>
+
+            <!-- Back -->
+            <div id="fc-face-back" class="card-face card-back bg-emerald-50 border-2 border-emerald-300 shadow-lg p-6 text-center">
+              <div class="absolute top-4 left-4 flex items-center gap-1.5">
+                <span class="text-xs font-bold text-emerald-600/70" id="fc-no-badge-back">#1</span>
+                <span id="fc-back-source" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-200/70 text-emerald-800">PDF 1</span>
+              </div>
+              <div id="fc-back-kana" class="jp-font text-xl sm:text-3xl font-bold text-emerald-700 break-words max-w-full">ただしい</div>
+              <div id="fc-back-divider" class="w-12 h-0.5 bg-emerald-200 my-3.5 rounded-full"></div>
+              <div id="fc-back-meaning" class="text-lg sm:text-2xl font-extrabold text-slate-900 break-words max-w-full">Yang Benar</div>
+              <p id="fc-back-nuance-hint" class="hidden mt-2 text-[11px] font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 px-3 py-1 rounded-full jp-font max-w-full truncate"></p>
+              <div class="flex flex-wrap items-center justify-center gap-2 mt-4">
+                <button id="btn-baby-info" type="button" class="hidden px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
+                  💡 Penjelasan Sederhana
+                </button>
+                <button id="btn-nuance-info" type="button" class="hidden px-4 py-2 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">
+                  ⚖️ Bedakan Nuansa
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tombol Kontrol Flashcard -->
+      <div class="max-w-md mx-auto grid grid-cols-4 gap-2">
+        <button id="btn-fc-back" type="button" class="py-3 rounded-2xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold text-xs shadow-sm transition disabled:opacity-40">
+          ↩ Back
+        </button>
+        <button id="btn-fc-unknown" type="button" class="py-3 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-xs shadow-sm transition">
+          ← Belum
+        </button>
+        <button id="btn-fc-flip" type="button" class="py-3 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs shadow-sm transition">
+          ↻ Balik
+        </button>
+        <button id="btn-fc-known" type="button" class="py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition">
+          Hafal →
+        </button>
+      </div>
+
+      <p class="text-center text-[11px] text-slate-400">
+        Tip: Geser kartu ke kiri/kanan atau gunakan tombol panah keyboard <kbd class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-600 font-semibold">←</kbd> / <kbd class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-600 font-semibold">→</kbd> dan <kbd class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-600 font-semibold">Spasi</kbd> untuk balik.
+      </p>
+    </section>
+
+    <!-- ==================== VIEW 4: RINGKASAN SESI ==================== -->
+    <section id="view-summary" class="hidden view-enter max-w-md mx-auto space-y-5">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 text-center space-y-4">
+        <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-3xl flex items-center justify-center">
+          🎉
+        </div>
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">Sesi Flashcard Selesai!</h2>
+          <p id="summary-subtitle" class="text-xs text-slate-500 mt-1">Berikut rekap pencapaian hafalan Anda pada sesi ini.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 pt-2">
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
+            <div id="sum-known" class="text-3xl font-extrabold text-emerald-700">0</div>
+            <div class="text-xs font-semibold text-emerald-800 mt-1">Sudah Hafal</div>
+          </div>
+          <div class="rounded-2xl bg-rose-50 border border-rose-200 p-4">
+            <div id="sum-unknown" class="text-3xl font-extrabold text-rose-600">0</div>
+            <div class="text-xs font-semibold text-rose-800 mt-1">Belum Hafal</div>
+          </div>
+        </div>
+
+        <div class="space-y-2.5 pt-2">
+          <button id="btn-retry-unknown" type="button" class="w-full py-3 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-extrabold text-sm shadow-sm transition">
+            🔁 Ulang yang Belum Hafal Saja
+          </button>
+          <button id="btn-go-quiz" type="button" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-sm transition">
+            📝 Lanjut ke Quiz
+          </button>
+          <button id="btn-restart-all" type="button" class="w-full py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition">
+            ↻ Ulang Semua Kartu Sesi Ini
+          </button>
+          <button id="btn-sum-to-list" type="button" class="w-full py-2.5 rounded-2xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-xs transition">
+            ← Kembali ke Daftar Kotoba
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: QUIZ ==================== -->
+    <section id="view-quiz" class="hidden view-enter max-w-lg mx-auto space-y-5">
+      <div class="flex items-center justify-between gap-2">
+        <button id="btn-quiz-to-list" type="button" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-xs font-bold text-slate-700 transition">
+          ← Daftar
+        </button>
+        <div class="flex items-center gap-2 text-xs font-bold">
+          <span class="px-2.5 py-1 rounded-full bg-slate-200/80 text-slate-700">Soal <span id="quiz-progress">1/10</span></span>
+          <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700">Skor: <span id="quiz-score">0</span></span>
+        </div>
+      </div>
+
+      <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+        <div id="quiz-progress-bar" class="h-full bg-emerald-600 transition-all duration-300" style="width: 0%;"></div>
+      </div>
+
+      <!-- Kartu Soal -->
+      <div id="quiz-card" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-5">
+        <div class="text-center space-y-2">
+          <div class="flex items-center justify-center gap-2">
+            <span id="quiz-source-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">PDF 1</span>
+            <span id="quiz-no-badge" class="text-xs font-bold text-slate-400">#1</span>
+          </div>
+          <div id="quiz-question" class="jp-font text-3xl sm:text-4xl font-bold text-slate-900 break-words">正しい</div>
+          <div id="quiz-kana-hint" class="jp-font text-sm font-semibold text-emerald-700"></div>
+          <button id="btn-quiz-hint" type="button" class="text-[11px] font-bold text-slate-500 hover:text-emerald-700 underline transition">
+            Tampilkan bacaan (hiragana)
+          </button>
+        </div>
+
+        <div id="quiz-options" class="space-y-2.5"></div>
+        <div id="quiz-feedback" class="hidden"></div>
+
+        <button id="btn-quiz-next" type="button" class="hidden w-full py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition">
+          Soal Berikutnya →
+        </button>
+      </div>
+
+      <!-- Hasil Akhir Quiz -->
+      <div id="quiz-result" class="hidden bg-white rounded-3xl border border-slate-200 shadow-sm p-6 text-center space-y-4">
+        <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-3xl flex items-center justify-center">
+          🏆
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">Quiz Selesai!</h2>
+        <div class="text-4xl font-extrabold text-emerald-600" id="quiz-final-score">0 / 10</div>
+        <p id="quiz-final-msg" class="text-xs sm:text-sm text-slate-600 font-medium"></p>
+        <div class="space-y-2 pt-2">
+          <button id="btn-quiz-retry" type="button" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm transition">
+            ↻ Ulang Quiz
+          </button>
+          <button id="btn-quiz-done-list" type="button" class="w-full py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition">
+            ← Kembali ke Daftar Kotoba
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-4 text-center text-[11px] text-slate-400">
+    Kotoba SSW Pengolahan Makanan • Bab 1–5 (PDF 1 Hijau + PDF 2 PM 2020 Biru)
+  </footer>
+
+  <!-- ==================== MODAL: PENJELASAN SEDERHANA ==================== -->
+  <div id="baby-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200 flex flex-col max-h-[85vh]">
+      <div class="bg-emerald-600 text-white px-5 py-4 flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="text-2xl shrink-0">💡</span>
+          <div class="min-w-0">
+            <h3 class="font-extrabold text-sm leading-tight">Penjelasan Sederhana</h3>
+            <p id="modal-word-title" class="text-xs text-emerald-100 jp-font truncate"></p>
+          </div>
+        </div>
+        <button id="btn-close-modal" type="button" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 text-white font-bold text-sm transition shrink-0">✕</button>
+      </div>
+      <div class="p-5 space-y-4 overflow-y-auto table-scroll">
+        <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
+          <p class="text-[11px] font-bold text-emerald-700 uppercase tracking-wider mb-1">Arti Istilah</p>
+          <p id="modal-word-meaning" class="text-sm font-extrabold text-slate-900"></p>
+        </div>
+        <p id="modal-baby-text" class="text-sm text-slate-700 leading-relaxed whitespace-pre-line"></p>
+        <button id="btn-close-modal-footer" type="button" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
+          Mengerti
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: PERBANDINGAN KANJI & NUANSA SINONIM ==================== -->
+  <div id="nuance-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200 flex flex-col max-h-[88vh]">
+      <div class="bg-indigo-600 text-white px-5 py-4 flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="text-2xl shrink-0">⚖️</span>
+          <div class="min-w-0">
+            <h3 class="font-extrabold text-sm leading-tight">Perbandingan Arti & Nuansa</h3>
+            <p id="nuance-modal-subtitle" class="text-xs text-indigo-100 jp-font truncate"></p>
+          </div>
+        </div>
+        <button id="btn-close-nuance" type="button" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 text-white font-bold text-sm transition shrink-0">✕</button>
+      </div>
+      <div class="p-5 space-y-3.5 overflow-y-auto table-scroll">
+        <!-- Kartu kata aktif -->
+        <div class="rounded-2xl border-2 border-emerald-200 bg-emerald-50/60 p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-600 text-white">Kartu Ini</span>
+            <span id="nuance-self-label" class="jp-font text-sm font-extrabold text-slate-900"></span>
+          </div>
+          <p class="text-xs font-bold text-emerald-800">Arti sebenarnya: <span id="nuance-self-real" class="font-semibold text-slate-800"></span></p>
+          <p id="nuance-self-detail" class="text-xs text-slate-700 leading-relaxed"></p>
+          <div class="bg-white/80 rounded-xl border border-emerald-100 px-3 py-2 text-xs">
+            <p id="nuance-self-ex-jp" class="jp-font font-bold text-slate-900"></p>
+            <p id="nuance-self-ex-id" class="text-slate-600 mt-0.5 italic"></p>
+          </div>
+        </div>
+
+        <!-- Kartu kata pasangan -->
+        <div class="rounded-2xl border-2 border-indigo-200 bg-indigo-50/60 p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-600 text-white">Pasangan Mirip</span>
+            <span id="nuance-other-label" class="jp-font text-sm font-extrabold text-slate-900"></span>
+          </div>
+          <p class="text-xs font-bold text-indigo-800">Arti sebenarnya: <span id="nuance-other-real" class="font-semibold text-slate-800"></span></p>
+          <p id="nuance-other-detail" class="text-xs text-slate-700 leading-relaxed"></p>
+          <div class="bg-white/80 rounded-xl border border-indigo-100 px-3 py-2 text-xs">
+            <p id="nuance-other-ex-jp" class="jp-font font-bold text-slate-900"></p>
+            <p id="nuance-other-ex-id" class="text-slate-600 mt-0.5 italic"></p>
+          </div>
+        </div>
+
+        <button id="btn-close-nuance-footer" type="button" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
+          Mengerti
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== DATA KOTOBA BAB 1 ====================
+    const KOTOBA_BAB1 = [
+      { no: 1, kanji: "正しい", kana: "ただしい", meaning: "Yang Benar" },
+      { no: 2, kanji: "間違っている", kana: "まちがっている", meaning: "Yang Salah" },
+      { no: 3, kanji: "方法", kana: "ほうほう", meaning: "Cara / Metode" },
+      { no: 4, kanji: "選びます", kana: "えらびます", meaning: "Memilih" },
+      { no: 5, kanji: "食品安全", kana: "しょくひんあんぜん", meaning: "Keamanan Pangan" },
+      { no: 6, kanji: "食品", kana: "しょくひん", meaning: "Makanan" },
+      { no: 7, kanji: "品質", kana: "ひんしつ", meaning: "Kualitas" },
+      { no: 8, kanji: "", kana: "による", meaning: "Melalui / Berdasarkan" },
+      { no: 9, kanji: "", kana: "に", meaning: "Karena / Oleh" },
+      { no: 10, kanji: "", kana: "によって", meaning: "Disebabkan oleh / Sebab akibat" },
+      { no: 11, kanji: "管理", kana: "かんり", meaning: "Manajemen" },
+      { no: 12, kanji: "基本的な", kana: "きほんてきな", meaning: "Dasar" },
+      { no: 13, kanji: "知識", kana: "ちしき", meaning: "Pengetahuan" },
+      { no: 14, kanji: "大切", kana: "たいせつ", meaning: "Penting" },
+      { no: 15, kanji: "提供する", kana: "ていきょうする", meaning: "Menawarkan / Menyediakan" },
+      { no: 16, kanji: "全体像", kana: "ぜんたいぞう", meaning: "Gambaran keseluruhan" },
+      { no: 17, kanji: "食中毒", kana: "しょくちゅうどく", meaning: "Keracunan makanan" },
+      { no: 18, kanji: "防止", kana: "ぼうし", meaning: "Pencegahan" },
+      { no: 19, kanji: "原則", kana: "げんそく", meaning: "Prinsip" },
+      { no: 20, kanji: "関する", kana: "かんする", meaning: "Berhubungan dengan" },
+      { no: 21, kanji: "基礎知識", kana: "きそちしき", meaning: "Pengetahuan dasar" },
+      { no: 22, kanji: "起こす", kana: "おこす", meaning: "Menimbulkan" },
+      { no: 23, kanji: "微生物", kana: "びせいぶつ", meaning: "Mikroorganisme" },
+      { no: 24, kanji: "社会", kana: "しゃかい", meaning: "Masyarakat" },
+      { no: 25, kanji: "全体", kana: "ぜんたい", meaning: "Luas / Seluruh / Keseluruhan" },
+      { no: 26, kanji: "増殖する", kana: "ぞうしょくする", meaning: "Berkembang biak" },
+      { no: 27, kanji: "要素", kana: "ようそ", meaning: "Elemen / Komponen" },
+      { no: 28, kanji: "温度", kana: "おんど", meaning: "Suhu" },
+      { no: 29, kanji: "水分", kana: "すいぶん", meaning: "Kelembapan / Kadar air" },
+      { no: 30, kanji: "栄養分", kana: "えいようぶん", meaning: "Nutrisi" },
+      { no: 31, kanji: "関係", kana: "かんけい", meaning: "Hubungan / Kaitan" },
+      { no: 32, kanji: "原材料", kana: "げんざいりょう", meaning: "Bahan baku" },
+      {
+        no: 33, kanji: "製造環境", kana: "せいぞうかんきょう", meaning: "Lingkungan Manufaktur", green: true,
+        babyExplain: "Lingkungan manufaktur merupakan seluruh kondisi area tempat makanan diolah, termasuk kebersihan ruangan, lantai, meja kerja, suhu, dan udara. Apabila ruangannya bersih dan terawat, kuman tidak mudah masuk sehingga makanan tetap aman dikonsumsi."
+      },
+      {
+        no: 34, kanji: "製造", kana: "せいぞう", meaning: "Manufaktur / Produksi", green: true,
+        babyExplain: "Manufaktur adalah kegiatan membuat atau mengolah barang secara teratur dalam jumlah banyak di pabrik—seperti mengubah tepung, air, dan bumbu menjadi roti atau makanan kemasan yang siap dijual."
+      },
+      { no: 35, kanji: "問題", kana: "もんだい", meaning: "Masalah" },
+      { no: 36, kanji: "安心", kana: "あんしん", meaning: "Nyaman / Tenang" },
+      { no: 37, kanji: "消費者", kana: "しょうひしゃ", meaning: "Konsumen" },
+      { no: 38, kanji: "不安", kana: "ふあん", meaning: "Kecemasan / Cemas" },
+      { no: 39, kanji: "不信感", kana: "ふしんかん", meaning: "Ketidakpercayaan" },
+      { no: 40, kanji: "会社の信用", kana: "かいしゃのしんよう", meaning: "Kepercayaan perusahaan" },
+      { no: 41, kanji: "高めます", kana: "たかめます", meaning: "Meningkatkan" },
+      { no: 42, kanji: "結果", kana: "けっか", meaning: "Hasil / Akibat" },
+      { no: 43, kanji: "影響", kana: "えいきょう", meaning: "Dampak / Efek" },
+      { no: 44, kanji: "売れなくなる", kana: "うれなくなる", meaning: "Tidak terjual / Tidak laku" },
+      { no: 45, kanji: "職場", kana: "しょくば", meaning: "Tempat kerja" },
+      { no: 46, kanji: "", kana: "カビ", meaning: "Jamur" },
+      { no: 47, kanji: "", kana: "ウイルス", meaning: "Virus" },
+      {
+        no: 48, kanji: "", kana: "サルモネラ", meaning: "Bakteri Salmonella", green: true,
+        babyExplain: "Salmonella (サルモネラ属菌) adalah bakteri jahat yang sering bersembunyi di daging ayam mentah, telur mentah, dan hewan ternak. Bakteri ini dapat menimbulkan sakit perut, demam, dan diare. Cara mengatasinya adalah memasak makanan hingga benar-benar matang (75°C selama minimal 1 menit)."
+      },
+      {
+        no: 49, kanji: "", kana: "カンピロバクター", meaning: "Bakteri Campylobacter", green: true,
+        babyExplain: "Campylobacter (カンピロバクター属菌) adalah bakteri yang paling sering menempel pada daging ayam segar. Hanya dengan sedikit bakteri yang masuk ke tubuh, seseorang bisa terkena diare dan demam. Oleh sebab itu, daging ayam wajib dimasak sampai matang merata dan tidak boleh bersentuhan dengan makanan siap makan."
+      },
+      {
+        no: 50, kanji: "", kana: "ノロウイルス", meaning: "Norovirus", green: true,
+        babyExplain: "Norovirus (ノロウイルス) adalah virus berukuran sangat kecil yang dapat menyebabkan muntah-muntah dan diare hebat. Virus ini sering terbawa melalui kerang tiram mentah atau tangan pekerja yang kurang bersih. Alkohol biasa tidak cukup membunuhnya, sehingga wajib mencuci tangan dengan sabun dan memanaskan bahan makanan minimal 85–90°C selama 90 detik."
+      },
+      { no: 51, kanji: "", kana: "について", meaning: "Tentang" },
+      { no: 52, kanji: "衛生", kana: "えいせい", meaning: "Kebersihan / Higienis" },
+      { no: 53, kanji: "取り扱い", kana: "とりあつかい", meaning: "Penanganan" },
+      { no: 54, kanji: "条件", kana: "じょうけん", meaning: "Syarat / Kondisi" },
+      { no: 55, kanji: "重要な", kana: "じゅうような", meaning: "Penting / Perlu" },
+      { no: 56, kanji: "受入", kana: "うけいれ", meaning: "Penerimaan" },
+      { no: 57, kanji: "一般的な", kana: "いっぱんてきな", meaning: "Umumnya / Umum" },
+      {
+        no: 58, kanji: "衛生管理", kana: "えいせいかんり", meaning: "Manajemen kebersihan", green: true,
+        babyExplain: "Manajemen kebersihan adalah pengaturan seluruh aturan agar tempat kerja, peralatan, bahan makanan, dan pekerja selalu dalam kondisi bersih. Dengan adanya manajemen kebersihan yang teratur, kuman serta kotoran dapat dicegah agar tidak mencemari makanan."
+      },
+      { no: 59, kanji: "製造する", kana: "せいぞうする", meaning: "Membuat / Memproduksi" },
+      { no: 60, kanji: "有害な", kana: "ゆうがいな", meaning: "Berbahaya / Bahaya" },
+      { no: 61, kanji: "化学物質", kana: "かがくぶっしつ", meaning: "Bahan kimia" },
+      { no: 62, kanji: "含む", kana: "ふくむ", meaning: "Termasuk / Mengandung" },
+      { no: 63, kanji: "飲食品", kana: "いんしょくひん", meaning: "Makanan dan Minuman" },
+      { no: 64, kanji: "健康障害", kana: "けんこうしょうがい", meaning: "Gangguan / Bahaya kesehatan" },
+      {
+        no: 65, kanji: "下痢", kana: "げり", meaning: "Diare", green: true,
+        babyExplain: "Diare adalah gangguan pencernaan ketika tinja menjadi encer atau berair dan penderitanya harus buang air besar lebih sering dari biasanya. Pada kasus keracunan makanan, diare adalah tanda bahwa tubuh sedang berusaha mengeluarkan kuman atau racun dari perut."
+      },
+      { no: 66, kanji: "原因", kana: "げんいん", meaning: "Penyebab" },
+      { no: 67, kanji: "物質", kana: "ぶっしつ", meaning: "Bahan / Zat" },
+      { no: 68, kanji: "細菌", kana: "さいきん", meaning: "Bakteri" },
+      { no: 69, kanji: "紹介する", kana: "しょうかいする", meaning: "Memperkenalkan" },
+      {
+        no: 70, kanji: "分類", kana: "ぶんるい", meaning: "Klasifikasi", green: true,
+        babyExplain: "Klasifikasi adalah kegiatan mengelompokkan berbagai hal berdasarkan ciri atau sifat yang sama agar mudah dikenali dan diatur. Misalnya, bakteri penyebab keracunan makanan dikelompokkan menjadi tipe infeksi dan tipe toksin."
+      },
+      {
+        no: 71, kanji: "感染型食中毒", kana: "かんせんがたしょくちゅうどく", meaning: "Keracunan makanan tipe infeksi / menular", green: true,
+        babyExplain: "Keracunan makanan tipe infeksi terjadi ketika kuman atau bakteri masuk ke dalam tubuh bersama makanan, lalu berkembang biak di dalam usus sehingga membuat tubuh sakit. Contoh penyebabnya adalah Salmonella, Campylobacter, E. coli, dan Vibrio."
+      },
+      { no: 72, kanji: "増える", kana: "ふえる", meaning: "Bertambah" },
+      {
+        no: 73, kanji: "細胞", kana: "さいぼう", meaning: "Sel", green: true,
+        babyExplain: "Sel adalah bagian terkecil yang menyusun tubuh semua makhluk hidup—manusia, hewan, tumbuhan, maupun bakteri. Sel bekerja layaknya batu bata kecil yang membangun tubuh dan menjalankan kehidupan."
+      },
+      { no: 74, kanji: "破壊する", kana: "はかいする", meaning: "Menghancurkan" },
+      { no: 75, kanji: "毒素", kana: "どくそ", meaning: "Racun" },
+      {
+        no: 76, kanji: "腸管出血性大腸菌", kana: "ちょうかんしゅっけつせいだいちょうきん", meaning: "Bakteri E. coli (Enterohemorrhagic)", green: true,
+        babyExplain: "Enterohemorrhagic E. coli (contoh terkenalnya O157) adalah jenis bakteri E. coli berbahaya yang dapat menghasilkan racun kuat di dalam usus. Bakteri ini sering terdapat pada daging sapi mentah atau air sumur yang tercemar, dan dapat menimbulkan sakit perut hebat serta BAB berdarah."
+      },
+      {
+        no: 77, kanji: "属菌", kana: "ぞくきん", meaning: "Genus / Golongan bakteri", green: true,
+        babyExplain: "Istilah '属菌' (zoku-kin) berarti kelompok atau keluarga bakteri yang memiliki sifat serupa. Misalnya, サルモネラ属菌 berarti seluruh anggota keluarga bakteri Salmonella."
+      },
+      {
+        no: 78, kanji: "腸炎ビブリオ", kana: "ちょうえんビブリオ", meaning: "Vibrio parahaemolyticus", green: true,
+        babyExplain: "Vibrio parahaemolyticus adalah bakteri yang hidup di air laut dan sering menempel pada ikan, kerang, serta udang mentah. Bakteri ini menyukai garam, namun mudah mati jika dicuci dengan air tawar bersih dan dimasak sampai matang atau disimpan dingin."
+      },
+      {
+        no: 79, kanji: "毒素型食中毒", kana: "どくそがたしょくちゅうどく", meaning: "Keracunan makanan tipe toksin (karena racun)", green: true,
+        babyExplain: "Keracunan makanan tipe toksin terjadi karena seseorang memakan makanan yang sudah terlanjur mengandung racun hasil buatan bakteri. Meskipun bakterinya sudah mati saat dipanaskan, beberapa jenis racunnya tahan panas sehingga tetap bisa membuat sakit."
+      },
+      {
+        no: 80, kanji: "牡蠣", kana: "かき", meaning: "Kerang tiram", green: true,
+        babyExplain: "Kerang tiram adalah sejenis kerang laut yang sering dimakan. Tiram perlu diperhatikan secara khusus dalam pengolahan makanan karena dapat menyimpan Norovirus di dalam tubuhnya jika air laut tempat hidupnya tercemar."
+      },
+      {
+        no: 81, kanji: "感染します", kana: "かんせんします", meaning: "Terinfeksi / Menularkan", green: true,
+        babyExplain: "Terinfeksi berarti kuman atau virus berhasil masuk ke dalam tubuh dan mulai berkembang biak sehingga bisa menimbulkan gejala sakit."
+      },
+      { no: 82, kanji: "主な", kana: "おもな", meaning: "Utama" },
+      { no: 83, kanji: "症状", kana: "しょうじょう", meaning: "Gejala" },
+      { no: 84, kanji: "予防対策", kana: "よぼうたいさく", meaning: "Tindakan pencegahan" },
+      {
+        no: 85, kanji: "激しい下痢", kana: "はげしいげり", meaning: "Diare berat", green: true,
+        babyExplain: "Diare berat adalah kondisi buang air besar cair yang berlangsung sangat sering dan disertai kram perut kuat. Kondisi ini dapat membuat tubuh kehilangan banyak cairan (dehidrasi) sehingga memerlukan penanganan medis."
+      },
+      {
+        no: 86, kanji: "血便", kana: "けつべん", meaning: "BAB berdarah / Kotoran berdarah", green: true,
+        babyExplain: "Kotoran berdarah (血便) adalah kondisi ketika terdapat darah yang bercampur pada tinja saat buang air besar. Ini merupakan gejala serius dari infeksi usus, misalnya akibat bakteri E. coli O157."
+      },
+      { no: 87, kanji: "腹痛", kana: "ふくつう", meaning: "Sakit perut" },
+      { no: 88, kanji: "発熱", kana: "はつねつ", meaning: "Demam tinggi" },
+      { no: 89, kanji: "食肉", kana: "しょくにく", meaning: "Daging-dagingan" },
+      { no: 90, kanji: "井戸水", kana: "いどみず", meaning: "Air sumur" },
+      { no: 91, kanji: "鶏卵", kana: "けいらん", meaning: "Telur ayam" },
+      { no: 92, kanji: "海水の魚介類", kana: "かいすいのぎょかいるい", meaning: "Ikan & hewan bercangkang air laut" },
+      { no: 93, kanji: "加熱します", kana: "かねつします", meaning: "Memanaskan" },
+      { no: 94, kanji: "以上", kana: "いじょう", meaning: "Lebih dari / Ke atas" },
+      { no: 95, kanji: "以下", kana: "いか", meaning: "Kurang dari / Ke bawah" },
+      { no: 96, kanji: "間", kana: "あいだ", meaning: "Di antara / Antara" },
+      { no: 97, kanji: "洗浄する", kana: "せんじょうする", meaning: "Mencuci dengan air / Membersihkan" },
+      { no: 98, kanji: "吐気", kana: "はきけ", meaning: "Mual" },
+      { no: 99, kanji: "嘔吐", kana: "おうと", meaning: "Muntah" },
+      { no: 100, kanji: "傷", kana: "きず", meaning: "Luka gores" },
+      { no: 101, kanji: "調理します", kana: "ちょうりします", meaning: "Memasak" },
+      { no: 102, kanji: "缶詰", kana: "かんずめ", meaning: "Makanan kalengan" },
+      { no: "103a", kanji: "瓶詰", kana: "びんずめ", meaning: "Makanan botolan" },
+      { no: "103b", kanji: "真空パック食品", kana: "しんくうパックしょくひん", meaning: "Makanan kemasan vakum" },
+      { no: 104, kanji: "保存します", kana: "ほぞんします", meaning: "Menyimpan" },
+      { no: 105, kanji: "保存された", kana: "ほぞんされた", meaning: "Disimpan" },
+      { no: 106, kanji: "量", kana: "りょう", meaning: "Jumlah" },
+      { no: 107, kanji: "煮物", kana: "にもの", meaning: "Makanan rebus" },
+      {
+        no: 108, kanji: "芽胞", kana: "がほう", meaning: "Spora", green: true,
+        babyExplain: "Spora adalah 'baju zirah' atau cangkang keras yang dibentuk oleh bakteri tertentu saat keadaan lingkungan terasa berbahaya (seperti panas tinggi atau kering). Di dalam spora, bakteri bisa bertahan hidup meski makanan direbus biasa, lalu kembali aktif ketika makanan mendingin."
+      },
+      { no: 109, kanji: "調理後", kana: "ちょうりご", meaning: "Setelah memasak" },
+      { no: 110, kanji: "冷却", kana: "れいきゃく", meaning: "Pendinginan / Mendinginkan" },
+      { no: 111, kanji: "高温", kana: "こうおん", meaning: "Suhu tinggi" },
+      { no: 112, kanji: "低温", kana: "ていおん", meaning: "Suhu rendah" },
+      { no: 113, kanji: "室温", kana: "しつおん", meaning: "Suhu ruangan" },
+      { no: 114, kanji: "必要です", kana: "ひつようです", meaning: "Perlu" },
+      { no: 115, kanji: "", kana: "つけない", meaning: "Tidak menempel / Tidak mencemari" },
+      { no: 116, kanji: "増やさない", kana: "ふやさない", meaning: "Tidak menambah / Jangan memperbanyak" },
+      { no: 117, kanji: "殺す", kana: "ころす", meaning: "Membunuh" },
+      { no: 118, kanji: "", kana: "やっつける", meaning: "Membunuh / Membasmi" },
+      { no: 119, kanji: "最も", kana: "もっとも", meaning: "Paling / Lebih" },
+      {
+        no: 120, kanji: "器具", kana: "きぐ", meaning: "Instrumen / Peranti / Peralatan", green: true,
+        babyExplain: "Peranti atau peralatan (器具) adalah alat bantu berukuran kecil hingga sedang yang dipakai langsung untuk mengolah makanan—seperti pisau, talenan, sendok, penjepit makanan, dan baskom."
+      },
+      { no: 121, kanji: "装置", kana: "そうち", meaning: "Perangkat / Peralatan mesin" },
+      { no: 122, kanji: "機械", kana: "きかい", meaning: "Mesin" },
+      { no: 123, kanji: "乾燥します", kana: "かんそうします", meaning: "Mengeringkan secara teknis / Menjadi kering" },
+      { no: 124, kanji: "可能性がある", kana: "かのうせいがある", meaning: "Ada kemungkinan" },
+      { no: 125, kanji: "豆", kana: "まめ", meaning: "Kacang" },
+      { no: 126, kanji: "穀類", kana: "こくるい", meaning: "Sereal / Biji-bijian" },
+      { no: 127, kanji: "汚染されやすい", kana: "おせんされやすい", meaning: "Mudah tercemari" },
+      // Tambahan PDF 2 (PM 2020) — Tema Biru
+      { no: "P3", kanji: "品質管理", kana: "ひんしつかんり", meaning: "Penjagaan / Manajemen kualitas", source: "blue" },
+      { no: "P6", kanji: "食品工場", kana: "しょくひんこうじょう", meaning: "Pabrik makanan", source: "blue" },
+      { no: "P9", kanji: "健康", kana: "けんこう", meaning: "Kesehatan", source: "blue" },
+      { no: "P10", kanji: "守る", kana: "まもる", meaning: "Melindungi", source: "blue" },
+      { no: "P11", kanji: "確保する", kana: "かくほする", meaning: "Memastikan / Mengamankan", source: "blue" },
+      { no: "P12", kanji: "求める", kana: "もとめる", meaning: "Menuntut / Meminta", source: "blue" },
+      { no: "P13", kanji: "対する", kana: "たいする", meaning: "Terhadap", source: "blue" },
+      { no: "P17", kanji: "社会全体", kana: "しゃかいぜんたい", meaning: "Seluruh masyarakat", source: "blue" },
+      { no: "P19", kanji: "与える", kana: "あたえる", meaning: "Memberikan", source: "blue" },
+      { no: "P20", kanji: "信用", kana: "しんよう", meaning: "Kepercayaan", source: "blue" },
+      { no: "P22", kanji: "及ぶ", kana: "およぶ", meaning: "Terpengaruh / Mencapai", source: "blue" },
+      { no: "P27", kanji: "衛生的取り扱い", kana: "えいせいてきとりあつかい", meaning: "Penanganan yang higienis", source: "blue" },
+      { no: "P29", kanji: "組み合う", kana: "くみあう", meaning: "Mengombinasikan / Saling berpadu", source: "blue" },
+      { no: "P31", kanji: "図", kana: "ず", meaning: "Diagram / Gambar", source: "blue" },
+      { no: "P36", kanji: "安全な食品", kana: "あんぜんなしょくひん", meaning: "Makanan yang aman", source: "blue" },
+      { no: "P37", kanji: "購入する", kana: "こうにゅうする", meaning: "Membeli", source: "blue" },
+      { no: "P38", kanji: "徹底する", kana: "てっていする", meaning: "Menerapkan secara menyeluruh / Memastikan tuntas", source: "blue" },
+      { no: "P39", kanji: "記録", kana: "きろく", meaning: "Pencatatan / Perekaman", source: "blue" },
+      { no: "P40", kanji: "監視", kana: "かんし", meaning: "Pemantauan", source: "blue" },
+      { no: "P42", kanji: "増殖", kana: "ぞうしょく", meaning: "Pertumbuhan / Perkembangbiakan", source: "blue" },
+      { no: "P44", kanji: "異物混入", kana: "いぶつこんにゅう", meaning: "Kontaminasi benda asing", source: "blue" },
+      { no: "P56", kanji: "分類する", kana: "ぶんるいする", meaning: "Mengklasifikasi", source: "blue" },
+      {
+        no: "P59", kanji: "サルモネラ属菌", kana: "サルモネラぞくきん", meaning: "Bakteri Salmonella", source: "blue", green: true,
+        babyExplain: "サルモネラ属菌 adalah sebutan resmi kelompok bakteri Salmonella. Bakteri ini mudah ditemukan pada telur mentah, daging ayam, dan usus hewan. Untuk mencegahnya, masak bahan pangan sampai suhu inti 75°C selama minimal 1 menit."
+      },
+      {
+        no: "P60", kanji: "カンピロバクター属菌", kana: "カンピロバクターぞくきん", meaning: "Bakteri Campylobacter", source: "blue", green: true,
+        babyExplain: "カンピロバクター属菌 adalah kelompok bakteri Campylobacter yang sangat akrab dengan daging ayam mentah. Pisahkan talenan dan pisau untuk daging mentah dari makanan matang agar tidak terjadi penularan."
+      },
+      {
+        no: "P63", kanji: "黄色ブドウ球菌", kana: "おうしょくブドウきゅうきん", meaning: "Staphylococcus aureus", source: "blue", green: true,
+        babyExplain: "Staphylococcus aureus (黄色ブドウ球菌) adalah bakteri yang sering hidup di luka bernanah pada tangan manusia, kulit, atau hidung. Bakteri ini menghasilkan racun yang sangat tahan panas. Karena itu, pekerja yang memiliki luka di tangan wajib menutupnya rapat dan memakai sarung tangan."
+      },
+      {
+        no: "P64", kanji: "ボツリヌス菌", kana: "ボツリヌスきん", meaning: "Clostridium botulinum", source: "blue", green: true,
+        babyExplain: "Clostridium botulinum (ボツリヌス菌) adalah bakteri pembentuk spora yang hidup di tanah dan senang tumbuh di tempat tanpa oksigen—seperti makanan kaleng, botolan, atau kemasan vakum yang kurang steril. Racunnya sangat berbahaya bagi saraf tubuh."
+      },
+      {
+        no: "P65", kanji: "ウエルシュ菌", kana: "ウエルシュきん", meaning: "Clostridium perfringens", source: "blue", green: true,
+        babyExplain: "Clostridium perfringens (ウエルシュ菌) sering dijuluki bakteri panci besar. Ia tumbuh cepat pada makanan berkuah yang dimasak dalam jumlah banyak (seperti kari atau rebusan) lalu dibiarkan mendingin perlahan di suhu ruangan. Solusinya: segera dinginkan dan simpan di lemari pendingin."
+      },
+      {
+        no: "P66", kanji: "セレウス菌", kana: "セレウスきん", meaning: "Bacillus cereus", source: "blue", green: true,
+        babyExplain: "Bacillus cereus (セレウス菌) adalah bakteri pembentuk spora yang sering terdapat pada nasi, mi, biji-bijian, dan makanan bertepung. Apabila nasi matang dibiarkan lama di suhu ruangan, bakteri ini cepat berkembang biak dan memicu muntah atau diare."
+      },
+      { no: "P68", kanji: "コロナウイルス感染症", kana: "コロナウイルスかんせんしょう", meaning: "COVID-19", source: "blue" },
+      { no: "P69", kanji: "分ける", kana: "わける", meaning: "Membagi / Memisahkan", source: "blue" },
+      { no: "P75", kanji: "感染力", kana: "かんせんりょく", meaning: "Daya tular / Penularan", source: "blue" },
+      { no: "P76", kanji: "手指", kana: "てゆび", meaning: "Tangan dan jari-jari", source: "blue" },
+      { no: "P77", kanji: "集団感染", kana: "しゅうだんかんせん", meaning: "Infeksi massal / Wabah kelompok", source: "blue" },
+      { no: "P88", kanji: "食材", kana: "しょくざい", meaning: "Bahan pangan / Bahan masak", source: "blue" },
+      { no: "P90", kanji: "調理器具", kana: "ちょうりきぐ", meaning: "Alat masak", source: "blue" },
+      { no: "P93", kanji: "清潔な", kana: "せいけつな", meaning: "Bersih / Higienis", source: "blue" },
+      { no: "P94", kanji: "汚染する", kana: "おせんする", meaning: "Mencemari", source: "blue" },
+      { no: "P96", kanji: "使用器具", kana: "しようきぐ", meaning: "Peralatan yang digunakan", source: "blue" },
+      { no: "P98", kanji: "作業場", kana: "さぎょうじょう", meaning: "Area kerja / Ruang produksi", source: "blue" },
+      { no: "P99", kanji: "保つ", kana: "たもつ", meaning: "Menjaga / Mempertahankan", source: "blue" },
+      { no: "P100", kanji: "責任者", kana: "せきにんしゃ", meaning: "Penanggung jawab / Manajer", source: "blue" },
+      { no: "P101", kanji: "危険性", kana: "きけんせい", meaning: "Risiko / Potensi bahaya", source: "blue" },
+      { no: "P102", kanji: "接触する", kana: "せっしょくする", meaning: "Bersentuhan / Menyentuh", source: "blue" },
+      { no: "P103", kanji: "区別する", kana: "くべつする", meaning: "Membedakan", source: "blue" },
+      { no: "P108", kanji: "抑える", kana: "おさえる", meaning: "Menekan / Menghindari / Menghambat", source: "blue" },
+      { no: "P109", kanji: "冷凍", kana: "れいとう", meaning: "Pembekuan", source: "blue" },
+      { no: "P110", kanji: "冷蔵", kana: "れいぞう", meaning: "Pendinginan", source: "blue" },
+      { no: "P111", kanji: "適切な", kana: "てきせつな", meaning: "Yang sesuai / Tepat", source: "blue" },
+      { no: "P114", kanji: "汚れ", kana: "よごれ", meaning: "Kotoran", source: "blue" },
+      { no: "P115", kanji: "落とす", kana: "おとす", meaning: "Menghilangkan / Membersihkan kotoran", source: "blue" },
+      { no: "P116", kanji: "乾かす", kana: "かわかす", meaning: "Mengeringkan benda basah", source: "blue" },
+      { no: "P117", kanji: "効果", kana: "こうか", meaning: "Efektivitas / Hasil baik / Khasiat", source: "blue" },
+      { no: "P118", kanji: "殺菌", kana: "さっきん", meaning: "Sterilisasi", source: "blue" },
+      { no: "P119", kanji: "殺菌する", kana: "さっきんする", meaning: "Mensterilkan", source: "blue" },
+      { no: "P121", kanji: "身に着ける", kana: "みにつける", meaning: "Menguasai / Membiasakan", source: "blue" },
+      { no: "P122", kanji: "殺菌剤", kana: "さっきんざい", meaning: "Bahan sterilisasi / Disinfektan", source: "blue" },
+      { no: "P124", kanji: "急速", kana: "きゅうそく", meaning: "Dengan cepat", source: "blue" },
+      { no: "P126", kanji: "栄養バランス", kana: "えいようバランス", meaning: "Keseimbangan gizi", source: "blue" },
+      { no: "P127", kanji: "水産物", kana: "すいさんぶつ", meaning: "Produk / Hasil perikanan", source: "blue" },
+      { no: "P129", kanji: "完全", kana: "かんぜん", meaning: "Sepenuhnya / Sempurna", source: "blue" },
+      { no: "P130", kanji: "異なる", kana: "ことなる", meaning: "Berbeda / Bervariasi", source: "blue" },
+      { no: "P131", kanji: "設定する", kana: "せっていする", meaning: "Mengatur / Menetapkan", source: "blue" },
+      { no: "P132", kanji: "従って", kana: "したがって", meaning: "Oleh karena itu", source: "blue" },
+      { no: "P133", kanji: "残ってる", kana: "のこってる", meaning: "Tertinggal / Tersisa", source: "blue" },
+      { no: "P134", kanji: "放置する", kana: "ほうちする", meaning: "Membiarkan / Meninggalkan", source: "blue" },
+      { no: "P136", kanji: "死滅する", kana: "しめつする", meaning: "Mati (mikroorganisme)", source: "blue" },
+      { no: "P138", kanji: "示す", kana: "しめす", meaning: "Menunjukkan", source: "blue" },
+      { no: "P139", kanji: "世代交代時間", kana: "せだいこうたいじかん", meaning: "Waktu generasi / pembelahan sel", source: "blue" },
+      { no: "P140", kanji: "", kana: "コントロールする", meaning: "Mengendalikan", source: "blue" },
+      { no: "P142", kanji: "カビ毒", kana: "カビどく", meaning: "Racun jamur (mikotoksin)", source: "blue" },
+      { no: "P143", kanji: "発生", kana: "はっせい", meaning: "Terjadi / Timbul", source: "blue" },
+      { no: "P144", kanji: "存在する", kana: "そんざいする", meaning: "Berada / Ada", source: "blue" },
+      { no: "P145", kanji: "手順", kana: "てじゅん", meaning: "Prosedur", source: "blue" },
+      { no: "P146", kanji: "観察する", kana: "かんさつする", meaning: "Mengamati", source: "blue" },
+      { no: "P147", kanji: "記録する", kana: "きろくする", meaning: "Mencatat", source: "blue" }
+    ];
+
+    // ==================== DATA KOTOBA BAB 2 ====================
+    const KOTOBA_BAB2 = [
+      { no: 1, kanji: "衛生管理", kana: "えいせいかんり", meaning: "Manajemen Kebersihan" },
+      { no: 2, kanji: "健康管理", kana: "けんこうかんり", meaning: "Manajemen Kesehatan" },
+      { no: 3, kanji: "衛生", kana: "えいせい", meaning: "Kebersihan" },
+      { no: 4, kanji: "作業場", kana: "さぎょうじょう", meaning: "Area kerja / Ruang produksi" },
+      { no: 5, kanji: "行うこと", kana: "おこなうこと", meaning: "Hal yang harus dilakukan" },
+      { no: 6, kanji: "個人", kana: "こじん", meaning: "Individu" },
+      { no: 7, kanji: "体調", kana: "たいちょう", meaning: "Kondisi tubuh" },
+      { no: 8, kanji: "風邪を引いて", kana: "かぜをひいて", meaning: "Masuk angin / Terserang flu" },
+      { no: 9, kanji: "必ず", kana: "かならず", meaning: "Pastikan / Wajib" },
+      { no: 10, kanji: "責任者", kana: "せきにんしゃ", meaning: "Manajer / Penanggung Jawab" },
+      { no: 11, kanji: "報告する", kana: "ほうこくする", meaning: "Melapor" },
+      { no: 12, kanji: "指示", kana: "しじ", meaning: "Perintah / Instruksi" },
+      { no: 13, kanji: "従います", kana: "したがいます", meaning: "Mengikuti / Melaksanakan" },
+      { no: 14, kanji: "爪", kana: "つめ", meaning: "Kuku" },
+      { no: 15, kanji: "私物", kana: "しぶつ", meaning: "Barang Pribadi" },
+      { no: 16, kanji: "宝石類", kana: "ほうせきるい", meaning: "Perhiasan" },
+      { no: 17, kanji: "装飾品", kana: "そうしょくひん", meaning: "Aksesoris / Ornamen" },
+      { no: 18, kanji: "", kana: "ロッカー", meaning: "Loker" },
+      { no: 19, kanji: "保管します", kana: "ほかんします", meaning: "Menyimpan" },
+      { no: 20, kanji: "保管されます", kana: "ほかんされます", meaning: "Disimpan" },
+      { no: 21, kanji: "外します", kana: "はずします", meaning: "Melepas" },
+      { no: 22, kanji: "作業服", kana: "さぎょうふく", meaning: "Pakaian Kerja" },
+      { no: 23, kanji: "着用する", kana: "ちゃくようする", meaning: "Memakai (pakaian)" },
+      { no: 24, kanji: "清潔な", kana: "せいけつな", meaning: "Bersih" },
+      { no: 25, kanji: "汚れた", kana: "よごれた", meaning: "Kotor" },
+      { no: 26, kanji: "", kana: "くっつかないようにします", meaning: "Agar tidak menempel / bersentuhan (foto: jangan mencampur)" },
+      { no: 27, kanji: "洗濯します", kana: "せんたくします", meaning: "Mencuci Pakaian" },
+      { no: 28, kanji: "帽子", kana: "ぼうし", meaning: "Topi" },
+      { no: 29, kanji: "", kana: "マスク", meaning: "Masker" },
+      { no: 30, kanji: "洗髪", kana: "せんぱつ", meaning: "Keramas / Cuci rambut" },
+      { no: 31, kanji: "定期的な", kana: "ていきてきな", meaning: "Dengan teratur / Berkala" },
+      { no: 32, kanji: "香水", kana: "こうすい", meaning: "Parfum" },
+      { no: 33, kanji: "使用します", kana: "しようします", meaning: "Menggunakan" },
+      { no: 34, kanji: "", kana: "エアリング", meaning: "Anting" },
+      { no: 35, kanji: "", kana: "ネックレス", meaning: "Kalung" },
+      { no: 36, kanji: "", kana: "かみはたばねます", meaning: "Mengikat rambut" },
+      { no: 37, kanji: "", kana: "ポケット", meaning: "Saku" },
+      { no: 38, kanji: "", kana: "ボタン", meaning: "Kancing" },
+      { no: 39, kanji: "", kana: "マニキュア", meaning: "Cat kuku" },
+      { no: 40, kanji: "指輪", kana: "ゆびわ", meaning: "Cincin" },
+      { no: 41, kanji: "袖ゴム", kana: "そでごむ", meaning: "Karet lengan baju" },
+      { no: 42, kanji: "", kana: "ブラッシング", meaning: "Menyisir / Menyikat" },
+      {
+        no: 43, kanji: "", kana: "ヘアーネット", meaning: "Hairnet / Jaring rambut", green: true,
+        babyExplain: "Hairnet adalah jaring tipis penutup rambut yang dipakai sebelum topi kerja. Fungsinya memastikan tidak ada satu pun helai rambut yang lepas dan jatuh ke dalam makanan."
+      },
+      { no: 44, kanji: "確認します", kana: "かくにんします", meaning: "Mengonfirmasi / Cek ulang" },
+      { no: 45, kanji: "毛髪", kana: "もうはつ", meaning: "Rambut" },
+      {
+        no: 46, kanji: "粘着ローラー", kana: "ねんちゃくローラー", meaning: "Rol perekat", green: true,
+        babyExplain: "Rol perekat adalah alat berbentuk gulungan kertas lengket yang digulingkan di seluruh permukaan pakaian kerja. Tujuannya mengangkat rambut, benang, dan debu sebelum masuk ke ruang produksi."
+      },
+      {
+        no: 47, kanji: "", kana: "エアーシャワー", meaning: "Shower udara", green: true,
+        babyExplain: "Shower udara adalah ruangan kecil seperti bilik pintu yang meniupkan angin kencang dari berbagai arah. Angin ini bertugas menerbangkan debu dan rambut halus yang masih menempel pada pakaian kerja sebelum pekerja masuk ke area steril."
+      },
+      { no: 48, kanji: "埃", kana: "ほこり", meaning: "Debu" },
+      { no: 49, kanji: "十分", kana: "じゅうぶん", meaning: "Cukup" },
+      { no: 50, kanji: "洗剤", kana: "せんざい", meaning: "Sabun cuci / Deterjen" },
+      { no: 51, kanji: "念入りに洗う", kana: "ねんいりにあらう", meaning: "Mencuci dengan teliti" },
+      { no: 52, kanji: "洗い流す", kana: "あらいながす", meaning: "Membilas dengan air" },
+      {
+        no: 53, kanji: "使い捨てペーパー", kana: "つかいすてペーパー", meaning: "Tisu sekali pakai", green: true,
+        babyExplain: "Tisu sekali pakai adalah kertas pengering tangan yang langsung dibuang setelah digunakan. Pemakaiannya lebih higienis daripada handuk kain yang dipakai bersama karena tidak menjadi tempat menumpuknya kuman."
+      },
+      {
+        no: 54, kanji: "", kana: "エアータオル", meaning: "Handuk udara / Blower", green: true,
+        babyExplain: "Handuk udara atau blower tangan adalah mesin pengering yang mengeluarkan embusan angin hangat/kencang setelah mencuci tangan, sehingga tangan kering tanpa perlu menyentuh kain."
+      },
+      { no: 55, kanji: "拭き取る", kana: "ふきとる", meaning: "Mengelap hingga kotoran/cairan terangkat" },
+      {
+        no: 56, kanji: "消毒液", kana: "しょうどくえき", meaning: "Cairan antiseptik / disinfektan", green: true,
+        babyExplain: "Cairan disinfektan (misalnya alkohol khusus makanan) adalah cairan pembunuh kuman yang disemprotkan ke tangan atau meja kerja setelah dicuci bersih agar permukaan benar-benar higienis."
+      },
+      {
+        no: 57, kanji: "消毒する", kana: "しょうどくする", meaning: "Mensterilkan / Mendisinfeksi", green: true,
+        babyExplain: "Mendisinfeksi adalah tindakan membasmi atau menetralkan kuman berbahaya pada tangan, alat, maupun permukaan meja kerja dengan bantuan alkohol atau cairan pembersih khusus."
+      },
+      { no: 58, kanji: "作業靴", kana: "さぎょうぐつ", meaning: "Sepatu kerja" },
+      {
+        no: 59, kanji: "扱い", kana: "あつかい", meaning: "Penanganan", green: true,
+        babyExplain: "Penanganan adalah cara memperlakukan atau merawat suatu benda dengan benar—contohnya menyimpan, mencuci, dan mengganti sepatu kerja sesuai aturan agar kotoran tidak terbawa masuk."
+      },
+      { no: 60, kanji: "通勤靴", kana: "つうきんぐつ", meaning: "Sepatu biasa (berangkat kerja)" },
+      {
+        no: 61, kanji: "汚染区", kana: "おせんく", meaning: "Area terkontaminasi", green: true,
+        babyExplain: "Area terkontaminasi (汚染区) adalah bagian pabrik yang tingkat kebersihannya lebih rendah karena dekat dengan luar, bahan mentah kotor, atau sepatu dari jalan. Area ini dipisahkan dari ruang pengolahan makanan matang."
+      },
+      {
+        no: 62, kanji: "非汚染区", kana: "ひおせんく", meaning: "Area steril / tidak terkontaminasi", green: true,
+        babyExplain: "Area steril atau tidak terkontaminasi (非汚染区) adalah ruangan paling bersih di pabrik—tempat makanan matang diolah dan dikemas. Hanya pekerja yang sudah berganti seragam dan mencuci tangan sempurna yang boleh masuk."
+      },
+      { no: 65, kanji: "担当", kana: "たんとう", meaning: "Penanggung jawab / Posisi" },
+      { no: 66, kanji: "配置表", kana: "はいちひょう", meaning: "Tabel tata letak" },
+      { no: 67, kanji: "", kana: "マニュアル", meaning: "Buku panduan / Manual" },
+      { no: 68, kanji: "作業手順書", kana: "さぎょうてじゅんしょ", meaning: "Buku panduan prosedur kerja" },
+      { no: 69, kanji: "機械", kana: "きかい", meaning: "Mesin" },
+      { no: 70, kanji: "装置", kana: "そうち", meaning: "Perangkat" },
+      { no: 71, kanji: "器具", kana: "きぐ", meaning: "Peranti / Peralatan kerja atau masak" },
+      { no: 72, kanji: "汚れた", kana: "よごれた", meaning: "Kotor" },
+      { no: 73, kanji: "不備", kana: "ふび", meaning: "Cacat / Rusak / Kekurangan" },
+      { no: 74, kanji: "点検表", kana: "てんけんひょう", meaning: "Daftar pemeriksaan (checklist)" },
+      {
+        no: 75, kanji: "洗浄剤", kana: "せんじょうざい", meaning: "Bahan pembersih / Deterjen", green: true,
+        babyExplain: "Bahan pembersih atau deterjen khusus (洗浄剤) adalah sabun untuk melunturkan minyak, lemak, dan sisa makanan yang menempel pada mesin maupun peralatan dapur."
+      },
+      {
+        no: 76, kanji: "殺菌剤", kana: "さっきんざい", meaning: "Bahan antiseptik / Disinfektan", green: true,
+        babyExplain: "Bahan antiseptik atau disinfektan (殺菌剤) dipakai setelah kotoran dihilangkan dengan deterjen. Tugasnya membunuh sisa kuman yang tidak tampak oleh mata."
+      },
+      { no: 77, kanji: "洗浄", kana: "せんじょう", meaning: "Pembersihan / Pencucian" },
+      {
+        no: 78, kanji: "殺菌", kana: "さっきん", meaning: "Pensterilisasian", green: true,
+        babyExplain: "Pensterilisasian adalah proses membasmi kuman berbahaya menggunakan panas atau cairan pembasmi kuman agar alat dan makanan aman digunakan."
+      },
+      { no: 79, kanji: "残らないように", kana: "のこらないように", meaning: "Agar tidak tersisa" },
+      { no: 80, kanji: "作業中", kana: "さぎょうちゅう", meaning: "Saat bekerja" },
+      { no: 81, kanji: "注意事項", kana: "ちゅういじこう", meaning: "Hal yang perlu diperhatikan" },
+      { no: 82, kanji: "", kana: "よそ見しないように", meaning: "Agar tidak berpaling / lengah" },
+      { no: 83, kanji: "", kana: "ムダなはなし", meaning: "Obrolan tidak perlu / tidak bermutu" },
+      {
+        no: 84, kanji: "不自然な姿勢", kana: "ふしぜんなしせい", meaning: "Postur tidak sesuai / tidak wajar", green: true,
+        babyExplain: "Postur tidak wajar adalah posisi tubuh yang membungkuk berlebihan, memutar paksa, atau tidak seimbang saat bekerja. Posisi ini dapat memicu cedera pinggang atau kecelakaan kerja."
+      },
+      { no: 85, kanji: "合図", kana: "あいず", meaning: "Isyarat / Sinyal aba-aba" },
+      { no: 86, kanji: "行います", kana: "おこないます", meaning: "Melakukan" },
+      { no: 87, kanji: "危険", kana: "きけん", meaning: "Bahaya" },
+      { no: 88, kanji: "箇所", kana: "かしょ", meaning: "Bagian / Titik lokasi" },
+      { no: 89, kanji: "見つかった", kana: "みつかった", meaning: "Ditemukan" },
+      { no: 90, kanji: "注意します", kana: "ちゅういします", meaning: "Memperingatkan / Berhati-hati" },
+      { no: 91, kanji: "無断", kana: "むだん", meaning: "Tanpa izin / Seenaknya" },
+      { no: 92, kanji: "離れます", kana: "はなれます", meaning: "Meninggalkan tempat" },
+      {
+        no: 93, kanji: "指差呼称", kana: "しさこしょう", meaning: "Menunjuk dengan jari dan mengucap", green: true,
+        babyExplain: "Shisa koshou (指差呼称) adalah metode keselamatan khas Jepang: menunjuk langsung objek yang diperiksa dengan jari telunjuk sambil mengucapkannya dengan suara lantang (contoh: 'Suhu oke!'). Cara ini membantu pikiran lebih fokus dan mencegah kesalahan."
+      },
+      { no: 94, kanji: "機械操作", kana: "きかいそうさ", meaning: "Pengoperasian mesin" },
+      {
+        no: 95, kanji: "", kana: "くぐらないようにします", meaning: "Agar tidak menerobos lewat bawah", green: true,
+        babyExplain: "Larangan ini mengingatkan pekerja agar tidak pernah membungkuk atau merangkak melintas di bawah konveyor maupun mesin yang sedang beroperasi karena rambut atau pakaian bisa tersangkut."
+      },
+      { no: 96, kanji: "運転方法", kana: "うんてんほうほう", meaning: "Cara pengoperasian" },
+      { no: 97, kanji: "", kana: "動いている", meaning: "Bergerak / Sedang berjalan" },
+      { no: 98, kanji: "異常", kana: "いじょう", meaning: "Tidak normal / Abnormal" },
+      { no: 99, kanji: "停電", kana: "ていでん", meaning: "Mati listrik" },
+      {
+        no: 100, kanji: "", kana: "スイッチ", meaning: "Saklar", green: true,
+        babyExplain: "Saklar adalah tombol atau tuas untuk menyalakan dan mematikan aliran listrik pada mesin. Sebelum membersihkan mesin, saklar wajib dipastikan dalam posisi mati (OFF)."
+      },
+      { no: 101, kanji: "認識する", kana: "にんしきする", meaning: "Mengenali / Memastikan" },
+      { no: 102, kanji: "使用器具", kana: "しようきぐ", meaning: "Alat yang digunakan" },
+      { no: 103, kanji: "石鹸", kana: "せっけん", meaning: "Sabun" },
+      { no: 104, kanji: "製品", kana: "せいひん", meaning: "Produk" },
+      { no: 105, kanji: "", kana: "ほうちしないようにします", meaning: "Agar tidak dibiarkan/ditinggal" },
+      {
+        no: 106, kanji: "", kana: "せっしょくしないようにする", meaning: "Menghindari kontak / bersentuhan", green: true,
+        babyExplain: "Menghindari kontak berarti menjaga agar barang kotor atau bahan mentah tidak bersentuhan langsung dengan makanan siap santap maupun permukaan alat yang sudah steril."
+      },
+      {
+        no: 107, kanji: "製造ライン", kana: "せいぞうライン", meaning: "Jalur produksi", green: true,
+        babyExplain: "Jalur produksi adalah barisan meja dan mesin berurutan tempat makanan diolah langkah demi langkah, mulai dari penyiapan bahan hingga pengemasan akhir."
+      },
+      { no: 108, kanji: "作業後", kana: "さぎょうご", meaning: "Setelah bekerja" },
+      { no: 109, kanji: "シフト交代", kana: "シフトこうたい", meaning: "Pergantian shift" },
+      { no: 110, kanji: "", kana: "かんそうさせます", meaning: "Dikeringkan" },
+      { no: 111, kanji: "", kana: "5Sかつどう", meaning: "Budaya / Kegiatan 5S" },
+      { no: 112, kanji: "整理", kana: "せいり", meaning: "Pemilahan / Pengorganisasian (Seiri)" },
+      { no: 113, kanji: "整頓", kana: "せいとん", meaning: "Penataan / Merapikan (Seiton)" },
+      { no: 114, kanji: "清掃", kana: "せいそう", meaning: "Pembersihan (Seiso)" },
+      { no: 115, kanji: "清潔", kana: "せいけつ", meaning: "Pemeliharaan kebersihan (Seiketsu)" },
+      { no: 116, kanji: "習慣", kana: "しゅうかん / しつけ", meaning: "Kebiasaan / Kedisiplinan (Shitsuke)" },
+      {
+        no: 117, kanji: "異物混入", kana: "いぶつこんにゅう", meaning: "Kontaminasi benda asing", green: true,
+        babyExplain: "Kontaminasi benda asing adalah kejadian masuknya benda yang tidak seharusnya ke dalam makanan—seperti rambut, serangga, potongan logam, pecahan kaca, atau plastik. Hal ini sangat berbahaya bagi konsumen dan merusak kepercayaan perusahaan."
+      },
+      { no: 118, kanji: "金属", kana: "きんぞく", meaning: "Logam" },
+      { no: 119, kanji: "", kana: "ガラス", meaning: "Kaca" },
+      { no: 120, kanji: "虫", kana: "むし", meaning: "Serangga" },
+      { no: 121, kanji: "髪の毛", kana: "かみのけ", meaning: "Rambut" },
+      // Tambahan PDF 2 (PM 2020) — Tema Biru
+      { no: "P3", kanji: "体調が悪い", kana: "たいちょうがわるい", meaning: "Tidak enak badan / Tidak sehat", source: "blue" },
+      { no: "P5", kanji: "", kana: "ケガをする", meaning: "Terluka", source: "blue" },
+      { no: "P7", kanji: "延ばす", kana: "のばす", meaning: "Memanjangkan (kuku)", source: "blue" },
+      { no: "P8", kanji: "私物の持ち込み", kana: "しぶつのもちこみ", meaning: "Membawa masuk barang pribadi", source: "blue" },
+      { no: "P14", kanji: "", kana: "ネット", meaning: "Jaring", source: "blue" },
+      { no: "P17", kanji: "長めの髪", kana: "ながめのかみ", meaning: "Rambut agak panjang", source: "blue" },
+      { no: "P22", kanji: "", kana: "はきもの", meaning: "Alas kaki", source: "blue" },
+      { no: "P30", kanji: "履き替える", kana: "はきかえる", meaning: "Mengganti alas kaki / sepatu", source: "blue" },
+      {
+        no: "P33", kanji: "洗浄装置", kana: "せんじょうそうち", meaning: "Perangkat pencuci / alat pembersih", source: "blue", green: true,
+        babyExplain: "Perangkat pencuci (洗浄装置) adalah mesin atau peralatan otomatis yang dirancang untuk mencuci bersih wadah, alat kerja, ataupun tangan pekerja secara merata sebelum produksi dimulai atau selesai."
+      },
+      { no: "P34", kanji: "作業内容", kana: "さぎょうないよう", meaning: "Isi / rincian pekerjaan", source: "blue" },
+      { no: "P41", kanji: "汚れ", kana: "よごれ", meaning: "Kotoran", source: "blue" },
+      { no: "P47", kanji: "共同", kana: "きょうどう", meaning: "Bersama-sama", source: "blue" },
+      {
+        no: "P48", kanji: "合図を確実", kana: "あいずをかくじつ", meaning: "Memastikan pemberian sinyal / isyarat", source: "blue", green: true,
+        babyExplain: "Memastikan pemberian isyarat berarti benar-benar menyampaikan tanda komunikasi—seperti gerakan tangan atau panggilan suara—dan menunggu rekan memahami sebelum menyalakan atau memindahkan mesin."
+      },
+      { no: "P53", kanji: "予防する", kana: "よぼうする", meaning: "Mencegah", source: "blue" },
+      { no: "P54", kanji: "信号", kana: "しんごう", meaning: "Sinyal / Lampu tanda", source: "blue" },
+      { no: "P55", kanji: "標識", kana: "ひょうしき", meaning: "Rambu / Papan tanda peringatan", source: "blue" },
+      { no: "P56", kanji: "計器", kana: "けいき", meaning: "Alat ukur / Instrumen pengukur", source: "blue" },
+      { no: "P57", kanji: "作業対象", kana: "さぎょうたいしょう", meaning: "Benda / objek kerja", source: "blue" },
+      { no: "P58", kanji: "指で指す", kana: "ゆびでさす", meaning: "Menunjuk dengan jari", source: "blue" },
+      { no: "P59", kanji: "名称", kana: "めいしょう", meaning: "Nama / Sebutan", source: "blue" },
+      { no: "P60", kanji: "状態", kana: "じょうたい", meaning: "Status / Kondisi", source: "blue" },
+      { no: "P62", kanji: "決する", kana: "けっする", meaning: "Menentukan / Memutuskan", source: "blue" },
+      { no: "P68", kanji: "拭く", kana: "ふく", meaning: "Mengelap / Menyeka permukaan", source: "blue" },
+      { no: "P78", kanji: "品質保持", kana: "ひんしつほじ", meaning: "Pemeliharaan kualitas", source: "blue" },
+      { no: "P80", kanji: "周辺", kana: "しゅうへん", meaning: "Area sekitar / Sekeliling", source: "blue" },
+      { no: "P87", kanji: "健康被害", kana: "けんこうひがい", meaning: "Gangguan / Dampak buruk kesehatan", source: "blue" },
+      { no: "P88", kanji: "不安感", kana: "ふあんかん", meaning: "Perasaan cemas", source: "blue" },
+      { no: "P89", kanji: "不快感", kana: "ふかいかん", meaning: "Ketidaknyamanan", source: "blue" },
+      { no: "P90", kanji: "深く", kana: "ふかく", meaning: "Dengan saksama / mendalam", source: "blue" },
+      { no: "P91", kanji: "直ちに", kana: "ただちに", meaning: "Segera", source: "blue" },
+      { no: "P92", kanji: "外部", kana: "がいぶ", meaning: "Bagian luar", source: "blue" },
+      { no: "P93", kanji: "侵入", kana: "しんにゅう", meaning: "Masuk / Penyusupan", source: "blue" },
+      { no: "P94", kanji: "意図的な", kana: "いとてきな", meaning: "Yang disengaja", source: "blue" },
+      { no: "P96", kanji: "記録表", kana: "きろくひょう", meaning: "Lembar catatan", source: "blue" },
+      { no: "P97", kanji: "IT技術", kana: "ITぎじゅつ", meaning: "Teknologi IT", source: "blue" },
+      { no: "P99", kanji: "設置", kana: "せっち", meaning: "Pemasangan", source: "blue" },
+      { no: "P100", kanji: "", kana: "クレーム", meaning: "Komplain / Keluhan", source: "blue" },
+      { no: "P101", kanji: "証明する", kana: "しょうめいする", meaning: "Membuktikan", source: "blue" },
+      { no: "P102", kanji: "食品事故", kana: "しょくひんじこ", meaning: "Insiden / Kecelakaan pangan", source: "blue" },
+      { no: "P103", kanji: "労働災害", kana: "ろうどうさいがい", meaning: "Kecelakaan kerja", source: "blue" },
+      { no: "P104", kanji: "調査", kana: "ちょうさ", meaning: "Pemeriksaan / Investigasi", source: "blue" },
+      { no: "P105", kanji: "映像", kana: "えいぞう", meaning: "Video / Rekaman gambar", source: "blue" },
+      { no: "P106", kanji: "録画する", kana: "ろくがする", meaning: "Merekam (video)", source: "blue" },
+      { no: "P107", kanji: "薬剤", kana: "やくざい", meaning: "Bahan kimia / Obat kimia", source: "blue" },
+      { no: "P108", kanji: "保管庫", kana: "ほかんこ", meaning: "Lemari / Gudang penyimpanan", source: "blue" },
+      { no: "P109", kanji: "", kana: "ルール", meaning: "Peraturan", source: "blue" },
+      { no: "P110", kanji: "新型コロナウイルス", kana: "しんがたコロナウイルス", meaning: "COVID-19", source: "blue" },
+      { no: "P111", kanji: "流行する", kana: "りゅうこうする", meaning: "Mewabah / Menyebar luas", source: "blue" },
+      { no: "P112", kanji: "息する", kana: "いきする", meaning: "Bernapas", source: "blue" },
+      { no: "P113", kanji: "苦しい", kana: "くるしい", meaning: "Sesak / Susah", source: "blue" },
+      { no: "P114", kanji: "更衣室", kana: "こういしつ", meaning: "Ruang ganti", source: "blue" },
+      { no: "P115", kanji: "", kana: "ドアノブ", meaning: "Gagang pintu", source: "blue" },
+      { no: "P116", kanji: "普段", kana: "ふだん", meaning: "Sehari-hari / Biasanya", source: "blue" },
+      { no: "P117", kanji: "3つの密", kana: "みっつのみつ", meaning: "3 kondisi kerumunan (3C)", source: "blue" },
+      { no: "P118", kanji: "密閉", kana: "みっぺい", meaning: "Ruang tertutup kedap udara", source: "blue" }
+    ];
+
+    // ==================== DATA KOTOBA BAB 3 ====================
+    const KOTOBA_BAB3 = [
+      { no: 1, kanji: "考え方", kana: "かんがえかた", meaning: "Konsep / Cara Berpikir" },
+      { no: 2, kanji: "不可欠", kana: "ふかけつ", meaning: "Sangat Penting / Mutlak Diperlukan" },
+      { no: 3, kanji: "及ぼす", kana: "およぼす", meaning: "Berpengaruh / Menimbulkan dampak" },
+      { no: 4, kanji: "製造工程", kana: "せいぞうこうてい", meaning: "Proses Produksi" },
+      { no: 5, kanji: "段階", kana: "だんかい", meaning: "Langkah / Tahapan" },
+      { no: 6, kanji: "適切に", kana: "てきせつに", meaning: "Dengan Baik / Tepat" },
+      { no: 7, kanji: "明確にする", kana: "めいかくにする", meaning: "Untuk Memperjelas" },
+      { no: 8, kanji: "危害", kana: "きがい", meaning: "Bahaya" },
+      { no: 9, kanji: "危害分析", kana: "きがいぶんせき", meaning: "Analisis Bahaya" },
+      { no: 10, kanji: "危害の要因", kana: "きがいのよういん", meaning: "Faktor Bahaya" },
+      { no: 11, kanji: "過去", kana: "かこ", meaning: "Sebelumnya / Masa Lampau" },
+      { no: 12, kanji: "検査結果", kana: "けんさけっか", meaning: "Hasil Tes / Pemeriksaan" },
+      {
+        no: 13, kanji: "関連する文献", kana: "かんれんするぶんけん", meaning: "Literatur Terkait", green: true,
+        babyExplain: "Literatur terkait adalah buku, jurnal, atau tulisan ilmiah terpercaya yang membahas keamanan pangan dan dipakai sebagai rujukan saat menganalisis potensi bahaya."
+      },
+      { no: 14, kanji: "資料", kana: "しりょう", meaning: "Dokumen / Materi" },
+      {
+        no: 15, kanji: "混入する", kana: "こんにゅうする", meaning: "Tercampur / Terkontaminasi", green: true,
+        babyExplain: "Terkontaminasi berarti masuk atau tercampurnya zat asing, kotoran, maupun kuman yang tidak seharusnya ke dalam makanan selama proses produksi."
+      },
+      { no: 16, kanji: "程度のリスク", kana: "ていどのリスク", meaning: "Tingkat Risiko" },
+      { no: 17, kanji: "受入", kana: "うけいれ", meaning: "Penerimaan" },
+      {
+        no: 18, kanji: "検査", kana: "けんさ", meaning: "Inspeksi / Pemeriksaan", green: true,
+        babyExplain: "Inspeksi adalah pemeriksaan menyeluruh terhadap bahan baku atau produk jadi (seperti pengecekan suhu, warna, tanggal, atau kandungan kuman) untuk memastikan kondisinya memenuhi standar."
+      },
+      { no: 19, kanji: "対処すべき", kana: "たいしょすべき", meaning: "Yang Harus Ditangani" },
+      { no: 20, kanji: "判断する", kana: "はんだんする", meaning: "Memutuskan / Menilai" },
+      { no: 21, kanji: "", kana: "データ", meaning: "Data" },
+      { no: 22, kanji: "応じた", kana: "おうじた", meaning: "Sesuai dengan / Memenuhi" },
+      { no: 23, kanji: "仕掛品", kana: "しかかりひん", meaning: "Barang dalam Proses" },
+      { no: 24, kanji: "中間製品", kana: "ちゅうかんせいひん", meaning: "Produk Setengah Jadi" },
+      { no: 25, kanji: "関係があります", kana: "かんけいがあります", meaning: "Ada Hubungannya" },
+      { no: 26, kanji: "急速に増殖する", kana: "きゅうそくにぞうしょくする", meaning: "Berkembang biak dengan cepat" },
+      { no: 27, kanji: "増殖しにくくなる", kana: "ぞうしょくしにくくなる", meaning: "Sulit berkembang biak" },
+      { no: 28, kanji: "短くする", kana: "みじかくする", meaning: "Dipersingkat" },
+      { no: 29, kanji: "速やかに", kana: "すみやかに", meaning: "Dengan Cepat / Segera" },
+      { no: 30, kanji: "冷却する", kana: "れいきゃくする", meaning: "Mendinginkan" },
+      { no: 31, kanji: "冷蔵庫", kana: "れいぞうこ", meaning: "Lemari Pendingin" },
+      { no: 32, kanji: "冷凍庫", kana: "れいとうこ", meaning: "Lemari Pembeku" },
+      { no: 33, kanji: "規定", kana: "きてい", meaning: "Peraturan / Ketentuan" },
+      {
+        no: 34, kanji: "食品衛生法", kana: "しょくひんえいせいほう", meaning: "Undang-Undang Sanitasi Makanan", green: true,
+        babyExplain: "Undang-Undang Sanitasi Makanan (食品衛生法) adalah aturan hukum resmi pemerintah Jepang untuk menjaga keamanan makanan dan minuman, termasuk syarat penyimpanan, kebersihan pabrik, serta label produk."
+      },
+      { no: 35, kanji: "測定", kana: "そくてい", meaning: "Pengukuran" },
+      { no: 36, kanji: "記録する", kana: "きろくする", meaning: "Mencatat" },
+      { no: 37, kanji: "加熱工程", kana: "かねつこうてい", meaning: "Proses Pemanasan" },
+      { no: 38, kanji: "死滅します", kana: "しめつします", meaning: "Mati (bakteri/mikroba)" },
+      { no: 39, kanji: "", kana: "ほとんど", meaning: "Hampir" },
+      { no: 40, kanji: "", kana: "しかし", meaning: "Namun / Tetapi" },
+      {
+        no: 41, kanji: "芽胞菌", kana: "がほうきん", meaning: "Bakteri pembawa spora", green: true,
+        babyExplain: "Bakteri pembawa spora adalah bakteri tangguh yang mampu membentuk cangkang keras (spora) untuk bertahan dari panas. Karena tidak mudah mati hanya dengan pemanasan biasa, makanan wajib segera didinginkan dan disimpan pada suhu yang tepat."
+      },
+      { no: 42, kanji: "設定します", kana: "せっていします", meaning: "Mengatur / Menetapkan" },
+      { no: 43, kanji: "対象", kana: "たいしょう", meaning: "Target / Sasaran" },
+      {
+        no: 44, kanji: "中心温度", kana: "ちゅうしんおんど", meaning: "Suhu Terpusat / Suhu Inti", green: true,
+        babyExplain: "Suhu inti (中心温度) adalah suhu di titik paling tengah/dalam sebuah makanan, bukan sekadar permukaannya. Mengukur suhu inti memastikan bagian dalam daging atau makanan benar-benar matang dan bebas kuman."
+      },
+      { no: 45, kanji: "冷却工程", kana: "れいきゃくこうてい", meaning: "Proses Pendinginan" },
+      { no: 46, kanji: "風を当てて冷やす方法", kana: "かぜをあててひやすほうほう", meaning: "Mendinginkan dengan angin" },
+      { no: 47, kanji: "冷水で冷やす方法", kana: "れいすいでひやすほうほう", meaning: "Mendinginkan dengan air dingin" },
+      { no: 48, kanji: "冷水", kana: "れいすい", meaning: "Air Dingin" },
+      { no: 49, kanji: "冷やします", kana: "ひやします", meaning: "Mendinginkan" },
+      { no: 50, kanji: "凍結工程", kana: "とうけつこうてい", meaning: "Proses Pembekuan" },
+      { no: 51, kanji: "風味", kana: "ふうみ", meaning: "Rasa / Aroma" },
+      { no: 52, kanji: "", kana: "テクスチャー", meaning: "Tekstur" },
+      { no: 53, kanji: "劣化します", kana: "れっかします", meaning: "Menurun (kualitas)" },
+      { no: 54, kanji: "凍結温度", kana: "とうけつおんど", meaning: "Suhu Beku" },
+      { no: 55, kanji: "低温", kana: "ていおん", meaning: "Suhu Rendah" },
+      { no: 56, kanji: "短時間", kana: "たんじかん", meaning: "Waktu Singkat" },
+      { no: 57, kanji: "包装工程", kana: "ほうそうこうてい", meaning: "Proses Pengemasan" },
+      {
+        no: 58, kanji: "金属検出器", kana: "きんぞくけんしゅつき", meaning: "Detektor Logam", green: true,
+        babyExplain: "Detektor logam adalah mesin pemeriksa di akhir jalur pengemasan yang mengeluarkan bunyi peringatan bila mendeteksi potongan logam (seperti pecahan mur, baut, atau jarum) di dalam produk makanan."
+      },
+      {
+        no: 59, kanji: "X線異物検出器", kana: "Xせんいぶつけんしゅつき", meaning: "Detektor Sinar X (Benda Asing)", green: true,
+        babyExplain: "Detektor sinar X adalah mesin canggih yang bisa menembus kemasan menggunakan sinar X untuk menemukan bukan hanya logam, tetapi juga benda asing keras lainnya seperti pecahan batu, kaca, tulang, atau plastik keras."
+      },
+      { no: 60, kanji: "期限表示", kana: "きげんひょうじ", meaning: "Tanggal Kedaluwarsa" },
+      { no: 61, kanji: "石", kana: "いし", meaning: "Batu" },
+      {
+        no: 62, kanji: "製品の管理", kana: "せいひんのかんり", meaning: "Manajemen Produk", green: true,
+        babyExplain: "Manajemen produk adalah pengelolaan kualitas barang setelah selesai dikemas—mulai dari menyimpan sampel cadangan, mengecek masa kedaluwarsa, hingga mengatur suhu pengiriman."
+      },
+      { no: 63, kanji: "検査項目", kana: "けんさこうもく", meaning: "Item / Barang Inspeksi" },
+      { no: 64, kanji: "基準", kana: "きじゅん", meaning: "Standar" },
+      { no: 65, kanji: "法律", kana: "ほうりつ", meaning: "Hukum" },
+      { no: 66, kanji: "定めます", kana: "さだめます", meaning: "Menetapkan" },
+      { no: 67, kanji: "自主的な", kana: "じしゅてきな", meaning: "Sukarela / Mandiri" },
+      { no: 68, kanji: "菌数", kana: "きんすう", meaning: "Jumlah Bakteri" },
+      { no: 69, kanji: "主体としています", kana: "しゅたいとしています", meaning: "Berfokus / Terutama pada" },
+      { no: 70, kanji: "保管サンプル", kana: "ほかんサンプル", meaning: "Sampel yang disimpan" },
+      { no: 71, kanji: "", kana: "クレーム", meaning: "Klaim / Keluhan" },
+      { no: 72, kanji: "発生した", kana: "はっせいした", meaning: "Terjadi" },
+      { no: 73, kanji: "備えて", kana: "そなえて", meaning: "Bersiap untuk" },
+      { no: 74, kanji: "割合", kana: "わりあい", meaning: "Rasio / Persentase" },
+      { no: 75, kanji: "望ましい", kana: "のぞましい", meaning: "Diinginkan / Diharapkan" },
+      { no: 76, kanji: "製造日", kana: "せいぞうび", meaning: "Tanggal Produksi" },
+      { no: 77, kanji: "郵送時", kana: "ゆうそうじ", meaning: "Saat pengiriman melalui jasa pos" },
+      { no: 78, kanji: "変化", kana: "へんか", meaning: "Berubah / Perubahan" },
+      { no: 79, kanji: "冷蔵車", kana: "れいぞうしゃ", meaning: "Truk Pendingin" },
+      { no: 80, kanji: "冷凍車", kana: "れいとうしゃ", meaning: "Truk Pembeku" },
+      { no: 81, kanji: "", kana: "アレルギー", meaning: "Alergi" },
+      { no: 82, kanji: "特定原材料", kana: "とくていげんざいりょう", meaning: "Bahan Baku Khusus (Alergen)" },
+      { no: 83, kanji: "乳", kana: "にゅう", meaning: "Susu" },
+      { no: 84, kanji: "落花生", kana: "らっかせい", meaning: "Kacang Tanah" },
+      { no: 85, kanji: "", kana: "アーモンド", meaning: "Kacang Almond" },
+      {
+        no: 86, kanji: "鮑", kana: "あわび", meaning: "Abalon", green: true,
+        babyExplain: "Abalon adalah sejenis kerang laut bercangkang satu yang bertekstur kenyal dan bernilai tinggi. Dalam aturan label Jepang, abalon termasuk salah satu bahan yang dapat memicu reaksi alergi pada sebagian orang."
+      },
+      { no: 87, kanji: "", kana: "いか", meaning: "Cumi-cumi" },
+      { no: 88, kanji: "", kana: "いくら", meaning: "Telur Salmon" },
+      { no: 89, kanji: "", kana: "カシューナッツ", meaning: "Kacang Mede" },
+      { no: 90, kanji: "", kana: "くるみ", meaning: "Biji Kenari" },
+      { no: 91, kanji: "", kana: "ごま", meaning: "Wijen" },
+      { no: 92, kanji: "", kana: "さけ", meaning: "Ikan Salmon" },
+      { no: 93, kanji: "", kana: "さば", meaning: "Ikan Kembung" },
+      { no: 94, kanji: "大豆", kana: "だいず", meaning: "Kedelai" },
+      { no: 95, kanji: "", kana: "まつたけ", meaning: "Jamur Matsutake" },
+      { no: 96, kanji: "", kana: "もも", meaning: "Buah Peach / Persik" },
+      { no: 97, kanji: "", kana: "やまいも", meaning: "Ubi Jepang" },
+      { no: 98, kanji: "", kana: "ゼラチン", meaning: "Agar-agar / Gelatin" },
+      { no: 99, kanji: "交差汚染", kana: "こうさおせん", meaning: "Kontaminasi Silang" },
+      { no: 100, kanji: "他の製品", kana: "たのせいひん", meaning: "Produk lain" },
+      { no: 101, kanji: "区分", kana: "くぶん", meaning: "Memisahkan / Pembagian" },
+      { no: 102, kanji: "容器", kana: "ようき", meaning: "Wadah" },
+      { no: 103, kanji: "使い分けます", kana: "つかいわけます", meaning: "Penggunaan yang dipisah" },
+      { no: 104, kanji: "色分けします", kana: "いろわけします", meaning: "Memisahkan dengan warna" },
+      { no: 105, kanji: "", kana: "マークをつける", meaning: "Memberi Tanda / Mark" },
+      { no: 106, kanji: "重ねます", kana: "かさねます", meaning: "Menindih / Menumpuk" },
+      { no: 107, kanji: "開封済みの物", kana: "かいふうずみのもの", meaning: "Produk yang sudah dibuka" },
+      { no: 108, kanji: "可能性", kana: "かのうせい", meaning: "Kemungkinan" },
+      { no: 109, kanji: "中身", kana: "なかみ", meaning: "Bagian dalam / Isian" },
+      { no: 110, kanji: "薬剤", kana: "やくざい", meaning: "Bahan Kimia / Obat Kimia" },
+      { no: 111, kanji: "薬剤専用", kana: "やくざいせんよう", meaning: "Khusus Bahan Kimia" },
+      { no: 112, kanji: "保管場所", kana: "ほかんばしょ", meaning: "Tempat Penyimpanan" },
+      { no: 113, kanji: "入出庫台帳", kana: "にゅうしゅっこだいちょう", meaning: "Buku Besar Keluar Masuk" },
+      { no: 114, kanji: "薬剤名", kana: "やくざいめい", meaning: "Nama Bahan Kimia" },
+      { no: 115, kanji: "誤った使用", kana: "あやまったしよう", meaning: "Penggunaan yang salah" },
+      { no: 116, kanji: "", kana: "ラベル", meaning: "Label" },
+      { no: 117, kanji: "義務", kana: "ぎむ", meaning: "Wajib / Kewajiban" },
+      { no: 118, kanji: "表示", kana: "ひょうじ", meaning: "Label / Tanda / Keterangan" },
+      // Tambahan PDF 2 (PM 2020) — Tema Biru
+      { no: "P2", kanji: "初めの段階", kana: "はじめのだんかい", meaning: "Tahap pertama / awal", source: "blue" },
+      { no: "P4", kanji: "分析", kana: "ぶんせき", meaning: "Analisis", source: "blue" },
+      { no: "P5", kanji: "関連する", kana: "かんれんする", meaning: "Berkaitan", source: "blue" },
+      { no: "P6", kanji: "", kana: "リスク", meaning: "Risiko", source: "blue" },
+      { no: "P21", kanji: "急速凍結", kana: "きゅうそくとうけつ", meaning: "Pembekuan cepat", source: "blue" },
+      { no: "P23", kanji: "検出器", kana: "けんしゅつき", meaning: "Detektor", source: "blue" },
+      { no: "P25", kanji: "", kana: "ケアレスミス", meaning: "Kecerobohan / Kesalahan sepele", source: "blue" },
+      {
+        no: "P26", kanji: "", kana: "ロットナンバー", meaning: "Nomor lot", source: "blue", green: true,
+        babyExplain: "Nomor lot adalah kode produksi unik yang tercetak pada kemasan makanan. Apabila di kemudian hari ditemukan produk bermasalah, pabrik dapat segera melacak kapan dan dari bahan mana produk itu dibuat sehingga penarikan barang lebih cepat dan tepat sasaran."
+      },
+      { no: "P27", kanji: "掲示する", kana: "けいじする", meaning: "Memasang pengumuman / Memposting", source: "blue" },
+      { no: "P28", kanji: "輸送時", kana: "ゆそうじ", meaning: "Saat pengangkutan / distribusi barang (logistik)", source: "blue" },
+      { no: "P32", kanji: "", kana: "えび", meaning: "Udang", source: "blue" },
+      { no: "P33", kanji: "", kana: "かに", meaning: "Kepiting", source: "blue" },
+      { no: "P34", kanji: "小麦", kana: "こむぎ", meaning: "Gandum", source: "blue" },
+      { no: "P35", kanji: "", kana: "そば", meaning: "Soba (gandum kuda)", source: "blue" },
+      { no: "P36", kanji: "", kana: "たまご", meaning: "Telur", source: "blue" },
+      { no: "P43", kanji: "", kana: "オレンジ", meaning: "Jeruk", source: "blue" },
+      { no: "P45", kanji: "", kana: "キウイフルーツ", meaning: "Buah kiwi", source: "blue" },
+      { no: "P46", kanji: "牛肉", kana: "ぎゅうにく", meaning: "Daging sapi", source: "blue" },
+      { no: "P52", kanji: "鶏肉", kana: "とりにく", meaning: "Daging ayam", source: "blue" },
+      { no: "P53", kanji: "豚肉", kana: "ぶたにく", meaning: "Daging babi", source: "blue" },
+      { no: "P54", kanji: "", kana: "バナナ", meaning: "Pisang", source: "blue" },
+      { no: "P58", kanji: "", kana: "りんご", meaning: "Apel", source: "blue" },
+      { no: "P61", kanji: "区分保管", kana: "くぶんほかん", meaning: "Penyimpanan terpisah", source: "blue" },
+      { no: "P62", kanji: "", kana: "こぼれる", meaning: "Tumpah", source: "blue" },
+      { no: "P65", kanji: "修正措置", kana: "しゅうせいそち", meaning: "Tindakan korektif", source: "blue" },
+      { no: "P66", kanji: "検証方法", kana: "けんしょうほうほう", meaning: "Metode verifikasi", source: "blue" },
+      { no: "P67", kanji: "任せる", kana: "まかせる", meaning: "Menyerahkan tugas / Mempercayakan", source: "blue" }
+    ];
+
+    // ==================== DATA KOTOBA BAB 4 ====================
+    const KOTOBA_BAB4 = [
+      {
+        no: 1, kanji: "", kana: "ハサップ", meaning: "HACCP", green: true,
+        babyExplain: "HACCP (Hazard Analysis and Critical Control Points) adalah sistem manajemen keamanan pangan internasional. Daripada hanya memeriksa produk di akhir, HACCP memantau setiap langkah penting dalam pembuatan makanan agar bahaya bisa dicegah sejak awal."
+      },
+      { no: 2, kanji: "略語", kana: "りゃくご", meaning: "Singkatan" },
+      {
+        no: 3, kanji: "危害要因分析", kana: "きがいよういんぶんせき", meaning: "Analisis Bahaya (HA)", green: true,
+        babyExplain: "Analisis bahaya (HA) adalah langkah pertama dalam HACCP: mengidentifikasi seluruh potensi bahaya biologis, kimia, dan fisik di setiap tahap pengolahan makanan, lalu menilai seberapa besar risiko yang dapat terjadi."
+      },
+      { no: 4, kanji: "明らかにする", kana: "あきらかにする", meaning: "Menerangkan / Mengklarifikasi" },
+      { no: 5, kanji: "", kana: "ミスする", meaning: "Melakukan kesalahan / Melewatkan" },
+      { no: 6, kanji: "製造工程", kana: "せいぞうこうてい", meaning: "Proses Produksi" },
+      {
+        no: 7, kanji: "管理点", kana: "かんりてん", meaning: "Titik Kontrol", green: true,
+        babyExplain: "Titik kontrol adalah tahap atau langkah tertentu selama produksi yang perlu diawasi dengan baik agar mutu dan keamanan makanan tetap terjaga."
+      },
+      { no: 8, kanji: "最終製品", kana: "さいしゅうせいひん", meaning: "Produk Akhir" },
+      { no: 9, kanji: "出荷", kana: "しゅっか", meaning: "Pengiriman" },
+      { no: 10, kanji: "効果的な", kana: "こうかてきな", meaning: "Efektif" },
+      { no: 11, kanji: "連続的な", kana: "れんぞくてきな", meaning: "Berkelanjutan / Kontinu" },
+      { no: 12, kanji: "生物的危害要因", kana: "せいぶつてききがいよういん", meaning: "Bahaya Biologis" },
+      { no: 13, kanji: "化学的危害要因", kana: "かがくてききがいよういん", meaning: "Bahaya Kimia" },
+      { no: 14, kanji: "物理的危害要因", kana: "ぶつりてききがいよういん", meaning: "Bahaya Fisik" },
+      {
+        no: 15, kanji: "農薬", kana: "のうやく", meaning: "Pestisida", green: true,
+        babyExplain: "Pestisida adalah bahan kimia pertanian yang dipakai petani untuk membasmi hama serangga pada sayur dan buah. Jika tersisa berlebihan pada bahan pangan, zat ini menjadi bahaya kimia yang berbahaya bagi kesehatan."
+      },
+      {
+        no: 16, kanji: "抗生物質", kana: "こうせいぶっしつ", meaning: "Antibiotik", green: true,
+        babyExplain: "Antibiotik adalah obat pembasmi bakteri yang terkadang diberikan pada hewan ternak. Apabila residunya masih tertinggal di dalam daging atau susu, hal ini termasuk bahaya kimia yang harus dicegah."
+      },
+      { no: 17, kanji: "原則", kana: "げんそく", meaning: "Prinsip" },
+      {
+        no: 18, kanji: "重要管理点", kana: "じゅうようかんりてん", meaning: "Titik Kontrol Kritis (CCP)", green: true,
+        babyExplain: "Titik Kontrol Kritis (CCP) adalah tahap paling krusial dalam produksi makanan yang tidak boleh gagal—karena di sinilah bahaya dihilangkan atau ditekan ke tingkat aman, contohnya proses pemanasan sterilisasi dan pemeriksaan detektor logam."
+      },
+      { no: 19, kanji: "", kana: "リストアップする", meaning: "Membuat daftar" },
+      { no: 20, kanji: "決定", kana: "けってい", meaning: "Penentuan" },
+      {
+        no: 21, kanji: "加熱殺菌工程", kana: "かねつさっきんこうてい", meaning: "Proses Sterilisasi Panas", green: true,
+        babyExplain: "Sterilisasi panas adalah tahap memasak atau memanaskan makanan pada suhu serta durasi tertentu agar seluruh kuman berbahaya mati."
+      },
+      {
+        no: 22, kanji: "金属検出器", kana: "きんぞくけんしゅつき", meaning: "Detektor Logam", green: true,
+        babyExplain: "Detektor logam adalah perangkat sensor pada jalur akhir produksi yang memastikan tidak ada serpihan logam kecil yang tersembunyi di dalam kemasan makanan."
+      },
+      {
+        no: 23, kanji: "X線検出器", kana: "えっくすせんけんしゅつき", meaning: "Detektor Sinar X", green: true,
+        babyExplain: "Detektor sinar X memindai isi produk menggunakan gelombang sinar X untuk mendeteksi benda asing keras seperti batu, kaca, tulang, maupun plastik keras."
+      },
+      {
+        no: 24, kanji: "管理基準", kana: "かんりきじゅん", meaning: "Standar Manajemen / Batas Kritis (CL)", green: true,
+        babyExplain: "Batas kritis (CL / Critical Limit) adalah angka patokan pasti yang harus dipenuhi pada titik CCP—misalnya suhu inti daging minimal 75°C selama 1 menit. Jika berada di bawah angka ini, produk dinyatakan belum aman."
+      },
+      { no: 25, kanji: "設定", kana: "せってい", meaning: "Pengaturan" },
+      {
+        no: 26, kanji: "監視", kana: "かんし（モニタリング）", meaning: "Pemantauan", green: true,
+        babyExplain: "Pemantauan atau monitoring adalah pengecekan rutin terhadap titik kontrol (CCP) agar selalu memenuhi batas kritis (CL), misalnya mengukur dan mencatat suhu pemanasan pada setiap kelompok produksi."
+      },
+      { no: 27, kanji: "確保する", kana: "かくほする", meaning: "Mengamankan / Memastikan" },
+      {
+        no: 28, kanji: "修正措置の設定", kana: "しゅうせいそちのせってい", meaning: "Menetapkan Tindakan Korektif", green: true,
+        babyExplain: "Tindakan korektif adalah langkah perbaikan cepat yang sudah ditetapkan sebelumnya apabila terjadi penyimpangan dari batas kritis—contohnya menghentikan mesin, memisahkan produk bermasalah, lalu memanaskan ulang atau membuangnya."
+      },
+      {
+        no: 29, kanji: "検証方法", kana: "けんしょうほうほう", meaning: "Metode Verifikasi", green: true,
+        babyExplain: "Verifikasi adalah pengecekan ulang secara menyeluruh untuk membuktikan bahwa seluruh sistem HACCP sudah berjalan dengan benar dan efektif—seperti meninjau catatan kerja dan memeriksa ketepatan alat ukur."
+      },
+      { no: 30, kanji: "計画", kana: "けいかく", meaning: "Rencana" },
+      { no: 31, kanji: "適切な", kana: "てきせつな", meaning: "Sesuai / Tepat" },
+      { no: 32, kanji: "作成されます", kana: "さくせいされます", meaning: "Dibuat" },
+      { no: 33, kanji: "記録維持管理", kana: "きろくいじかんり", meaning: "Pengelolaan & Pemeliharaan Catatan" },
+      { no: 34, kanji: "保管期間", kana: "ほかんきかん", meaning: "Periode Penyimpanan" },
+      { no: 35, kanji: "明確にする", kana: "めいかくにする", meaning: "Memperjelas / Dengan Jelas" },
+      { no: 36, kanji: "", kana: "ステンレス", meaning: "Stainless (Baja Tahan Karat)" },
+      { no: 37, kanji: "鉄", kana: "てつ", meaning: "Besi" },
+      { no: 38, kanji: "業務", kana: "ぎょうむ", meaning: "Tugas" },
+      { no: 39, kanji: "記録する", kana: "きろくする", meaning: "Mencatat" },
+      // Tambahan PDF 2 (PM 2020) — Tema Biru
+      { no: "P6", kanji: "予測する", kana: "よそくする", meaning: "Memprediksi", source: "blue" },
+      { no: "P7", kanji: "比べる", kana: "くらべる", meaning: "Membandingkan", source: "blue" },
+      { no: "P8", kanji: "抜き取り検査", kana: "ぬきとりけんさ", meaning: "Pemeriksaan sampel (sampling)", source: "blue" },
+      { no: "P10", kanji: "安全性", kana: "あんぜんせい", meaning: "Keamanan / Aspek keselamatan", source: "blue" },
+      { no: "P13", kanji: "硬質プラスチック", kana: "こうしつプラスチック", meaning: "Plastik keras", source: "blue" },
+      { no: "P18", kanji: "作業現場", kana: "さぎょうげんば", meaning: "Lokasi kerja / Lapangan produksi", source: "blue" },
+      { no: "P19", kanji: "担当する", kana: "たんとうする", meaning: "Bertanggung jawab (menangani)", source: "blue" },
+      { no: "P20", kanji: "担当者", kana: "たんとうしゃ", meaning: "Penanggung jawab", source: "blue" },
+      { no: "P21", kanji: "証拠", kana: "しょうこ", meaning: "Bukti", source: "blue" },
+      { no: "P22", kanji: "取組", kana: "とりくみ", meaning: "Upaya / Langkah kerja", source: "blue" },
+      { no: "P23", kanji: "情報", kana: "じょうほう", meaning: "Informasi", source: "blue" },
+      { no: "P24", kanji: "追究する", kana: "ついきゅうする", meaning: "Menyelidiki / Menelusuri tuntas", source: "blue" },
+      { no: "P25", kanji: "範囲", kana: "はんい", meaning: "Ruang lingkup", source: "blue" },
+      { no: "P27", kanji: "正確", kana: "せいかく", meaning: "Akurat / Tepat", source: "blue" }
+    ];
+
+    // ==================== DATA KOTOBA BAB 5 ====================
+    const KOTOBA_BAB5 = [
+      { no: 1, kanji: "労働", kana: "ろうどう", meaning: "Kerja (konsep ketenagakerjaan/resmi)" },
+      { no: 2, kanji: "労働者", kana: "ろうどうしゃ", meaning: "Pekerja" },
+      { no: 3, kanji: "事業者", kana: "じぎょうしゃ", meaning: "Pelaku Industri / Perusahaan" },
+      { no: 4, kanji: "飲食料品製造業", kana: "いんしょくりょうひんせいぞうぎょう", meaning: "Industri makanan & minuman" },
+      {
+        no: 5, kanji: "労働安全衛生法", kana: "ろうどうあんぜんえいせいほう", meaning: "UU Keselamatan & Kesehatan Kerja", green: true,
+        babyExplain: "Undang-Undang Keselamatan dan Kesehatan Kerja (K3) adalah hukum resmi Jepang yang mengatur kewajiban perusahaan serta pekerja agar lingkungan kerja aman dan tidak menimbulkan kecelakaan ataupun gangguan kesehatan."
+      },
+      { no: 6, kanji: "安全管理者", kana: "あんぜんかんりしゃ", meaning: "Manajer Keselamatan" },
+      { no: 7, kanji: "衛生管理者", kana: "えいせいかんりしゃ", meaning: "Manajer Kebersihan" },
+      { no: 8, kanji: "自ら", kana: "みずから", meaning: "Diri sendiri" },
+      { no: 9, kanji: "労働災害", kana: "ろうどうさいがい", meaning: "Kecelakaan Kerja" },
+      { no: 10, kanji: "経験", kana: "けいけん", meaning: "Pengalaman" },
+      { no: 11, kanji: "慣れました", kana: "なれました", meaning: "Terbiasa" },
+      { no: 12, kanji: "様々", kana: "さまざま", meaning: "Macam-macam / Berbagai" },
+      { no: 13, kanji: "災害", kana: "さいがい", meaning: "Kecelakaan / Bencana kerja" },
+      { no: 14, kanji: "", kana: "はさまれ", meaning: "Terjepit" },
+      {
+        no: 15, kanji: "巻き込まれ", kana: "まきこまれ", meaning: "Terselip / Tergulung", green: true,
+        babyExplain: "Tergulung atau terlilit adalah kecelakaan ketika bagian pakaian, sarung tangan, rambut, atau anggota tubuh tertarik masuk ke roda berputar atau mesin rol/konveyor."
+      },
+      { no: 16, kanji: "転倒", kana: "てんとう", meaning: "Terjatuh / Terpeleset hingga rebah" },
+      { no: 17, kanji: "切れ", kana: "きれ", meaning: "Terpotong / Tersayat" },
+      {
+        no: 18, kanji: "", kana: "こすれ", meaning: "Terkikis / Lecet", green: true,
+        babyExplain: "Terkikis atau lecet adalah luka ringan hingga sedang pada kulit akibat gesekan kuat dengan permukaan kasar, pinggiran wadah, atau bagian mesin."
+      },
+      {
+        no: 19, kanji: "安全装置", kana: "あんぜんそうち", meaning: "Perangkat Keamanan", green: true,
+        babyExplain: "Perangkat keamanan adalah fitur pelindung pada mesin—seperti sensor otomatis berhenti saat pintu pengaman dibuka—agar pekerja terhindar dari cedera. Alat ini dilarang keras dimatikan atau diakali."
+      },
+      { no: 20, kanji: "非常スイッチ", kana: "ひじょうスイッチ", meaning: "Saklar Darurat" },
+      { no: 21, kanji: "", kana: "かもしれない", meaning: "Kemungkinan / Mungkin saja" },
+      { no: 22, kanji: "意識する", kana: "いしきする", meaning: "Menyadari / Mewaspadai" },
+      { no: 23, kanji: "当たる", kana: "あたる", meaning: "Terbentur / Tertabrak" },
+      { no: 24, kanji: "転ぶ", kana: "ころぶ", meaning: "Terjatuh / Tergelincir" },
+      { no: 25, kanji: "落ちる", kana: "おちる", meaning: "Terjatuh (dari atas)" },
+      { no: 26, kanji: "火傷する", kana: "やけどする", meaning: "Luka bakar / Terbakar" },
+      { no: 27, kanji: "感電する", kana: "かんでんする", meaning: "Tersengat listrik" },
+      { no: 28, kanji: "", kana: "こしをいためる", meaning: "Nyeri pinggang / Cedera punggung" },
+      { no: 29, kanji: "ガス中毒になる", kana: "ガスちゅうどくになる", meaning: "Keracunan gas" },
+      { no: 30, kanji: "酸欠になる", kana: "さんけつになる", meaning: "Kekurangan oksigen" },
+      { no: 31, kanji: "有害物にやられる", kana: "ゆうがいぶつにやられる", meaning: "Terpapar / Keracunan zat berbahaya" },
+      { no: 32, kanji: "動く", kana: "うごく", meaning: "Bergerak" },
+      { no: 33, kanji: "回る", kana: "まわる", meaning: "Berputar" },
+      { no: 34, kanji: "飛ぶ", kana: "とぶ", meaning: "Terbang / Terlontar" },
+      { no: 35, kanji: "", kana: "ぬける", meaning: "Terlepas / Tercabut" },
+      { no: 36, kanji: "燃える", kana: "もえる", meaning: "Terbakar / Menyala" },
+      { no: 37, kanji: "倒れる", kana: "たおれる", meaning: "Roboh / Tumbang" },
+      { no: 38, kanji: "", kana: "くずれる", meaning: "Runtuh / Jatuh berhamburan" },
+      { no: 39, kanji: "爆発", kana: "ばくはつ", meaning: "Meledak / Ledakan" },
+      { no: 40, kanji: "漏れる", kana: "もれる", meaning: "Bocor" },
+      { no: 41, kanji: "服装", kana: "ふくそう", meaning: "Pakaian" },
+      { no: 42, kanji: "定められた", kana: "さだめられた", meaning: "Ditetapkan" },
+      { no: 43, kanji: "長袖", kana: "ながそで", meaning: "Lengan panjang" },
+      {
+        no: 44, kanji: "袖口", kana: "そでぐち", meaning: "Manset / Ujung lengan baju", green: true,
+        babyExplain: "Manset (袖口) adalah bagian ujung lengan baju di dekat pergelangan tangan. Bagian ini wajib dikencangkan atau memakai karet agar ujung baju tidak terjuntai lalu tersangkut ke dalam mesin yang sedang berputar."
+      },
+      { no: 45, kanji: "上着", kana: "うわぎ", meaning: "Atasan / Jaket kerja" },
+      { no: 46, kanji: "刃物", kana: "はもの", meaning: "Benda tajam / Pisau" },
+      { no: 47, kanji: "", kana: "ドライバー", meaning: "Obeng" },
+      {
+        no: 48, kanji: "手ぬぐい", kana: "てぬぐい", meaning: "Lap tangan / Waslap", green: true,
+        babyExplain: "Tenugui (手ぬぐい) adalah kain lap tangan tipis khas Jepang. Saat bekerja di dekat mesin berputar, pekerja dilarang mengalungkan handuk atau tenugui di leher karena ujung kain dapat tertarik mesin."
+      },
+      { no: 49, kanji: "首", kana: "くび", meaning: "Leher" },
+      { no: 50, kanji: "", kana: "えりまき", meaning: "Syal" },
+      { no: 51, kanji: "", kana: "ヘルメット", meaning: "Helm (istilah umum/percakapan)" },
+      { no: 52, kanji: "保護具", kana: "ほごぐ", meaning: "Alat pelindung" },
+      {
+        no: 53, kanji: "", kana: "あごひも", meaning: "Tali dagu / Tali helm", green: true,
+        babyExplain: "Tali dagu (あごひも) adalah tali pengikat pada helm keselamatan yang dipasang di bawah dagu. Pastikan tidak kendor agar helm tidak terlepas ketika pekerja membungkuk atau terjadi benturan."
+      },
+      { no: 54, kanji: "緩み", kana: "ゆるみ", meaning: "Kendor / Kelonggaran" },
+      { no: 55, kanji: "", kana: "チェックする", meaning: "Mengecek" },
+      { no: 56, kanji: "傷", kana: "きず", meaning: "Goresan / Luka / Rusak" },
+      { no: 57, kanji: "保護眼鏡", kana: "ほごめがね", meaning: "Kacamata keselamatan / Safety glasses" },
+      { no: 58, kanji: "", kana: "みみせん", meaning: "Penutup / Penyumbat telinga" },
+      { no: 59, kanji: "", kana: "そでをしめる", meaning: "Mengencangkan / menutup lengan baju" },
+      { no: 60, kanji: "安全靴", kana: "あんぜんぐつ", meaning: "Sepatu safety" },
+      { no: 61, kanji: "無効にします", kana: "むこうにします", meaning: "Menonaktifkan / Meniadakan" },
+      { no: 62, kanji: "繰り返し", kana: "くりかえし", meaning: "Berulang-ulang" },
+      { no: 63, kanji: "安全上", kana: "あんぜんじょう", meaning: "Dari segi keselamatan" },
+      { no: 64, kanji: "", kana: "やるべきこと", meaning: "Hal yang harus dilakukan" },
+      { no: 65, kanji: "災害防止のポイント", kana: "さいがいぼうしのポイント", meaning: "Poin pencegahan kecelakaan" },
+      {
+        no: 66, kanji: "不意の起動", kana: "ふいのきどう", meaning: "Startup / Menyala tiba-tiba", green: true,
+        babyExplain: "Startup tiba-tiba (不意の起動) adalah kejadian mesin mendadak menyala sendiri saat sedang dibersihkan atau diperbaiki. Untuk mencegahnya, matikan daya utama dan pasang papan tanda 'Sedang Diperbaiki'."
+      },
+      { no: 67, kanji: "修理中", kana: "しゅうりちゅう", meaning: "Sedang diperbaiki" },
+      {
+        no: 68, kanji: "囲い", kana: "かこい", meaning: "Enklosur / Pagar pelindung", green: true,
+        babyExplain: "Enklosur (囲い) adalah pagar atau penutup pelindung yang mengelilingi bagian mesin berbahaya agar tangan dan tubuh pekerja tidak dapat menyentuh bagian yang sedang bergerak atau berputar."
+      },
+      { no: 69, kanji: "", kana: "ゆか", meaning: "Lantai" },
+      { no: 70, kanji: "濡れる", kana: "ぬれる", meaning: "Basah / Licin" },
+      { no: 71, kanji: "拭き取る", kana: "ふきとる", meaning: "Mengelap / Mengepel" },
+      { no: 72, kanji: "台車", kana: "だいしゃ", meaning: "Gerobak dorong / Troli" },
+      { no: 73, kanji: "移動する", kana: "いどうする", meaning: "Berpindah / Bergerak" },
+      { no: 74, kanji: "通路", kana: "つうろ", meaning: "Jalan sempit / Lorong" },
+      { no: 75, kanji: "照度", kana: "しょうど", meaning: "Tingkat penerangan / Iluminasi" },
+      { no: 76, kanji: "確保します", kana: "かくほします", meaning: "Mengamankan / Memastikan" },
+      { no: 77, kanji: "停止", kana: "ていし", meaning: "Berhenti / Mati (mesin)" },
+      { no: 78, kanji: "食品加工", kana: "しょくひんかこう", meaning: "Pengolahan makanan" },
+      { no: 79, kanji: "包丁", kana: "ほうちょう", meaning: "Pisau dapur" },
+      { no: 80, kanji: "熱中症", kana: "ねっちゅうしょう", meaning: "Sengatan panas / Heatstroke" },
+      { no: 81, kanji: "高温多湿", kana: "こうおんたしつ", meaning: "Suhu tinggi & lembap" },
+      { no: 82, kanji: "睡眠不足", kana: "すいみんぶそく", meaning: "Kekurangan tidur" },
+      { no: 83, kanji: "体調の変化", kana: "たいちょうのへんか", meaning: "Perubahan kondisi tubuh" },
+      { no: 84, kanji: "周囲", kana: "しゅうい", meaning: "Lingkungan sekitar" },
+      { no: 85, kanji: "通気性", kana: "つうきせい", meaning: "Berventilasi / Sirkulasi udara baik" },
+      { no: 86, kanji: "吸湿性", kana: "きゅうしつせい", meaning: "Mudah menyerap keringat" },
+      { no: 87, kanji: "速乾性", kana: "そっかんせい", meaning: "Cepat kering" },
+      { no: 88, kanji: "服", kana: "ふく", meaning: "Pakaian" },
+      { no: 89, kanji: "休憩", kana: "きゅうけい", meaning: "Istirahat sejenak" },
+      { no: 90, kanji: "水分補給", kana: "すいぶんほきゅう", meaning: "Asupan cairan / Minum air" },
+      { no: 91, kanji: "", kana: "めまい", meaning: "Pusing / Mumet" },
+      { no: 92, kanji: "", kana: "てあしのしびれ", meaning: "Tangan & kaki mati rasa / kesemutan" },
+      { no: 93, kanji: "", kana: "きんにくのこむらがえり", meaning: "Kram / Otot kaku" },
+      { no: 94, kanji: "頭痛", kana: "ずつう", meaning: "Sakit kepala" },
+      { no: 95, kanji: "返事が可笑しい", kana: "へんじがおかしい", meaning: "Jawabannya aneh / tidak nyambung" },
+      { no: 96, kanji: "意識消失", kana: "いしきしょうしつ", meaning: "Kehilangan kesadaran" },
+      { no: 97, kanji: "痙攣", kana: "けいれん", meaning: "Kejang" },
+      { no: 98, kanji: "体が熱い", kana: "からだがあつい", meaning: "Tubuh terasa panas" },
+      { no: 99, kanji: "避難させます", kana: "ひなんさせます", meaning: "Dievakuasi" },
+      { no: 100, kanji: "", kana: "いふくをゆるめ", meaning: "Melonggarkan pakaian" },
+      { no: 101, kanji: "冷やします", kana: "ひやします", meaning: "Mendinginkan" },
+      { no: 102, kanji: "脇の下", kana: "わきのした", meaning: "Bawah ketiak" },
+      { no: 103, kanji: "", kana: "あしのつけね", meaning: "Selangkangan / Pangkal paha" },
+      { no: 104, kanji: "塩分", kana: "えんぶん", meaning: "Kadar / Kandungan garam" },
+      { no: 105, kanji: "", kana: "とかしました", meaning: "Melarutkan" },
+      { no: 106, kanji: "自力", kana: "じりき", meaning: "Dengan kekuatan sendiri" },
+      { no: 107, kanji: "救急車", kana: "きゅうきゅうしゃ", meaning: "Ambulans" },
+      { no: 108, kanji: "", kana: "ようつうしょう", meaning: "Nyeri punggung bawah" },
+      { no: 109, kanji: "", kana: "さぎょうしせい", meaning: "Postur kerja" },
+      { no: 110, kanji: "動作", kana: "どうさ", meaning: "Gerakan" },
+      { no: 111, kanji: "片足", kana: "かたあし", meaning: "Satu kaki" },
+      { no: 112, kanji: "", kana: "ひざをまげ", meaning: "Menekuk lutut" },
+      { no: 113, kanji: "呼吸", kana: "こきゅう", meaning: "Pernapasan" },
+      { no: 114, kanji: "", kana: "しせい", meaning: "Postur" },
+      { no: 115, kanji: "異常事態", kana: "いじょうじたい", meaning: "Situasi tidak normal / Darurat" },
+      { no: 116, kanji: "発生しました", kana: "はっせいしました", meaning: "Muncul / Terjadi" },
+      { no: 117, kanji: "", kana: "すばやく", meaning: "Dengan cepat" },
+      { no: 118, kanji: "同僚", kana: "どうりょう", meaning: "Kolega / Rekan kerja" },
+      { no: 119, kanji: "非常停止ボタン", kana: "ひじょうていしボタン", meaning: "Tombol berhenti darurat" },
+      { no: 120, kanji: "", kana: "きょうりょくします", meaning: "Bekerja sama" },
+      { no: 121, kanji: "処置", kana: "しょち", meaning: "Penanganan / Tindakan" },
+      { no: 122, kanji: "", kana: "かってなこうどうしません", meaning: "Tidak bertindak sendiri / seenaknya" },
+      { no: 123, kanji: "", kana: "へんなにおいがします", meaning: "Tercium bau aneh" },
+      { no: 124, kanji: "", kana: "ランプがてんめつしている", meaning: "Lampu berkedip-kedip" },
+      { no: 125, kanji: "", kana: "レバーがぐらぐらする", meaning: "Tuas bergoyang / bergetar" },
+      { no: 126, kanji: "", kana: "あわてて", meaning: "Panik / Terburu-buru" },
+      { no: 127, kanji: "二次災害", kana: "にじさいがい", meaning: "Kecelakaan lanjutan (sekunder)" },
+      { no: 128, kanji: "被災者", kana: "ひさいしゃ", meaning: "Korban kecelakaan" },
+      { no: 129, kanji: "助けます", kana: "たすけます", meaning: "Menolong / Menyelamatkan" },
+      // Tambahan PDF 2 (PM 2020) — Tema Biru
+      { no: "P8", kanji: "気が付く", kana: "きがつく", meaning: "Menyadari", source: "blue" },
+      { no: "P9", kanji: "共通する", kana: "きょうつうする", meaning: "Umum terjadi / Sering dialami bersama", source: "blue" },
+      { no: "P15", kanji: "避ける", kana: "さける", meaning: "Menghindari", source: "blue" },
+      { no: "P31", kanji: "作業", kana: "さぎょう", meaning: "Pengerjaan / Tugas teknis operasional", source: "blue" },
+      { no: "P33", kanji: "軽装な", kana: "けいそうな", meaning: "Ringan (pakaian)", source: "blue" },
+      { no: "P36", kanji: "上着の裾", kana: "うわぎのすそ", meaning: "Ujung bawah pakaian atasan", source: "blue" },
+      { no: "P39", kanji: "", kana: "タオル", meaning: "Handuk", source: "blue" },
+      { no: "P42", kanji: "巻く", kana: "まく", meaning: "Melilitkan / Mengalungkan", source: "blue" },
+      { no: "P45", kanji: "保護帽", kana: "ほごぼう", meaning: "Topi pelindung kepala / Helm keselamatan (resmi)", source: "blue" },
+      { no: "P49", kanji: "手袋", kana: "てぶくろ", meaning: "Sarung tangan", source: "blue" },
+      { no: "P50", kanji: "防護眼鏡", kana: "ぼうごめがね", meaning: "Kacamata pelindung / Goggles (anti-percikan)", source: "blue" },
+      { no: "P53", kanji: "理解する", kana: "りかいする", meaning: "Memahami", source: "blue" },
+      { no: "P54", kanji: "", kana: "そのままにせず", meaning: "Jangan dibiarkan begitu saja", source: "blue" },
+      { no: "P55", kanji: "強引な", kana: "ごういんな", meaning: "Memaksa / Gegabah", source: "blue" },
+      { no: "P56", kanji: "軽はずみな", kana: "かるはずみな", meaning: "Ceroboh / Sembrono", source: "blue" },
+      { no: "P59", kanji: "作業効率", kana: "さぎょうこうりつ", meaning: "Efisiensi kerja", source: "blue" },
+      { no: "P60", kanji: "転倒災害", kana: "てんとうさいがい", meaning: "Kecelakaan terpeleset/jatuh", source: "blue" },
+      { no: "P61", kanji: "減る", kana: "へる", meaning: "Berkurang", source: "blue" },
+      { no: "P62", kanji: "向上する", kana: "こうじょうする", meaning: "Meningkat", source: "blue" },
+      { no: "P63", kanji: "維持する", kana: "いじする", meaning: "Mempertahankan", source: "blue" },
+      { no: "P64", kanji: "実行する", kana: "じっこうする", meaning: "Melaksanakan (aturan)", source: "blue" },
+      {
+        no: "P65", kanji: "", kana: "コンベア", meaning: "Konveyor", source: "blue", green: true,
+        babyExplain: "Konveyor (コンベア) adalah sabuk berjalan panjang bermesin yang memindahkan bahan atau produk makanan secara otomatis dari satu tahap kerja ke tahap berikutnya. Pekerja dilarang melintas di bawah atau menyentuh bagian yang sedang berputar."
+      },
+      {
+        no: "P66", kanji: "", kana: "ロール", meaning: "Roller", source: "blue", green: true,
+        babyExplain: "Roller (ロール) adalah tabung silinder berputar pada mesin (seperti mesin penggiling atau penggulung kemasan). Tangan, sarung tangan, dan lengan baju sangat rawan terjepit atau tergulung oleh roller yang sedang berputar."
+      },
+      { no: "P69", kanji: "整備", kana: "せいび", meaning: "Pemeliharaan / Servis mesin", source: "blue" },
+      { no: "P71", kanji: "", kana: "つまずき", meaning: "Kaki tersandung / Terantuk", source: "blue" },
+      {
+        no: "P75", kanji: "加工機械の刃部", kana: "かこうきかいのはぶ", meaning: "Bilah / Pisau mesin pengolah", source: "blue", green: true,
+        babyExplain: "Bilah mesin pengolah (加工機械の刃部) adalah bagian mata pisau tajam di dalam mesin pemotong, pencacah, atau pengiris makanan. Selalu pastikan mesin mati total sebelum membersihkan area bilah ini."
+      },
+      { no: "P83", kanji: "", kana: "こまめに", meaning: "Sering-sering / Secara berkala", source: "blue" },
+      { no: "P86", kanji: "", kana: "たちくらみ", meaning: "Kunang-kunang / Pusing saat berdiri", source: "blue" },
+      { no: "P90", kanji: "倦怠感", kana: "けんたいかん", meaning: "Rasa lelah / Letih", source: "blue" },
+      {
+        no: "P91", kanji: "虚脱感", kana: "きょだつかん", meaning: "Lunglai / Lemas ekstrem", source: "blue", green: true,
+        babyExplain: "Lunglai atau lemas ekstrem (虚脱感) adalah perasaan tenaga tubuh tiba-tiba terkuras habis sehingga sulit berdiri atau bergerak. Ini merupakan salah satu tanda bahaya heatstroke (sengatan panas) yang harus segera ditangani."
+      },
+      { no: "P97", kanji: "ブドウ糖", kana: "ブドウとう", meaning: "Glukosa", source: "blue" },
+      { no: "P98", kanji: "食塩", kana: "しょくえん", meaning: "Garam dapur (benda fisik)", source: "blue" },
+      { no: "P103", kanji: "低くする", kana: "ひくくする", meaning: "Menurunkan", source: "blue" },
+      { no: "P104", kanji: "重心", kana: "じゅうしん", meaning: "Pusat gravitasi", source: "blue" },
+      { no: "P108", kanji: "抱える", kana: "かかえる", meaning: "Memeluk / Mengangkat mendekap", source: "blue" },
+      { no: "P110", kanji: "移動距離", kana: "いどうきょり", meaning: "Jarak tempuh / berjalan", source: "blue" },
+      { no: "P112", kanji: "", kana: "ストレッチ", meaning: "Peregangan", source: "blue" },
+      { no: "P121", kanji: "音がする", kana: "おとがする", meaning: "Terdengar suara", source: "blue" },
+      { no: "P123", kanji: "日頃", kana: "ひごろ", meaning: "Sehari-hari / Rutin", source: "blue" },
+      { no: "P124", kanji: "訓練", kana: "くんれん", meaning: "Latihan", source: "blue" },
+      { no: "P125", kanji: "落ち着く", kana: "おちつく", meaning: "Menenangkan diri", source: "blue" },
+      { no: "P127", kanji: "補助", kana: "ほじょ", meaning: "Membantu / Mendukung / Menopang (pendamping)", source: "blue" }
+    ];
+
+    // ==================== REGISTRI BAB ====================
+    const CHAPTERS = {
+      1: {
+        title: "Kotoba SSW Bab 1",
+        subtitle: "Dasar Keamanan Pangan",
+        banner: "Data PDF 1 (hijau) telah dielaborasi dengan tambahan PDF 2 (biru) PM 2020; pergeseran hiragana nomor 8–22 serta ejaan kanji sudah disempurnakan.",
+        data: KOTOBA_BAB1
+      },
+      2: {
+        title: "Kotoba SSW Bab 2",
+        subtitle: "Manajemen Kebersihan",
+        banner: "Data PDF 1 (hijau) telah dielaborasi dengan tambahan PDF 2 (biru) PM 2020; ejaan dan kanji (seperti 非汚染区, 虫, 洗浄装置) sudah diperbaiki.",
+        data: KOTOBA_BAB2
+      },
+      3: {
+        title: "Kotoba SSW Bab 3",
+        subtitle: "Proses Pengolahan",
+        banner: "Data PDF 1 (hijau) telah dielaborasi dengan tambahan PDF 2 (biru) PM 2020; istilah seperti 中心温度, X線異物検出器, dan pemisahan 郵送時 vs 輸送時 sudah diperbarui.",
+        data: KOTOBA_BAB3
+      },
+      4: {
+        title: "Kotoba SSW Bab 4",
+        subtitle: "Sistem HACCP & Prinsip CCP",
+        banner: "Data PDF 1 (hijau) telah dielaborasi dengan tambahan PDF 2 (biru) PM 2020; ejaan kanji (seperti 硬質プラスチック, 記録維持管理) dan arti sudah dirapikan.",
+        data: KOTOBA_BAB4
+      },
+      5: {
+        title: "Kotoba SSW Bab 5",
+        subtitle: "Keselamatan & Kesehatan Kerja (K3)",
+        banner: "Data PDF 1 (hijau) telah dielaborasi dengan tambahan PDF 2 (biru) PM 2020; ejaan dan kanji (seperti 傷, 照度, 保護帽, 避難する) sudah disempurnakan.",
+        data: KOTOBA_BAB5
+      }
+    };
+
+    // ==================== DATA PERBANDINGAN KANJI & NUANSA SINONIM ====================
+    const NUANCE_PAIRS = [
+      // Bab 1
+      {
+        chapter: 1,
+        a: {
+          no: "P98",
+          label: "作業場 (さぎょうじょう)",
+          meaning: "Area kerja / Ruang produksi",
+          realMeaning: "Area kerja / Ruang produksi.",
+          detail: "Merujuk secara spesifik pada lokasi fisik tempat aktivitas operasional berlangsung, seperti ruang pemotongan bahan, ruang pemasakan, atau ruang pengemasan di dalam pabrik.",
+          exampleJp: "作業場に入る前に手を洗います。",
+          exampleId: "Sebelum memasuki area produksi, kita mencuci tangan."
+        },
+        b: {
+          no: 45,
+          label: "職場 (しょくば)",
+          meaning: "Tempat kerja / Lingkungan kerja",
+          realMeaning: "Tempat kerja / Lingkungan kerja (instansi atau perusahaan).",
+          detail: "Memiliki cakupan lebih luas, mencakup lokasi tempat seseorang bekerja beserta lingkungan sosial, rekan kerja, dan aturan perusahaan.",
+          exampleJp: "職場のルールを守ります。",
+          exampleId: "Mematuhi peraturan yang berlaku di tempat kerja."
+        }
+      },
+      {
+        chapter: 1,
+        a: {
+          no: "P116",
+          label: "乾かす (かわかす)",
+          meaning: "Mengeringkan benda basah (sehari-hari)",
+          realMeaning: "Mengeringkan benda yang basah (kata kerja transitif).",
+          detail: "Merupakan kosakata asli Jepang yang bernuansa sehari-hari, umumnya digunakan untuk aktivitas mengeringkan peralatan yang baru dicuci, tangan, atau pakaian kerja.",
+          exampleJp: "洗った器具をよく乾かします。",
+          exampleId: "Mengeringkan peralatan yang telah dicuci hingga benar-benar kering."
+        },
+        b: {
+          no: 123,
+          label: "乾燥します (かんそうします)",
+          meaning: "Mengeringkan secara teknis / Menjadi kering (乾燥する)",
+          realMeaning: "Mengeringkan secara teknis atau menyeluruh / Menjadi kering.",
+          detail: "Merupakan kosakata serapan kanji yang bernuansa formal atau teknis/industri, misalnya proses pengeringan kadar air pada bahan pangan agar lebih awet. Kata ini juga dapat digunakan untuk menyatakan kondisi yang menjadi kering (seperti udara kering).",
+          exampleJp: "食品を乾燥させて保存します。",
+          exampleId: "Mengeringkan bahan pangan agar dapat disimpan lebih lama."
+        }
+      },
+      {
+        chapter: 1,
+        a: {
+          no: "P127",
+          label: "水産物 (すいさんぶつ)",
+          meaning: "Produk / Hasil perikanan (air laut & tawar)",
+          realMeaning: "Produk atau hasil perikanan.",
+          detail: "Istilah resmi industri yang mencakup seluruh hasil perairan, baik dari air laut maupun air tawar (ikan, kerang, udang, hingga rumput laut), termasuk yang telah diolah.",
+          exampleJp: "水産物の鮮度を管理します。",
+          exampleId: "Mengelola kesegaran produk hasil perikanan."
+        },
+        b: {
+          no: 92,
+          label: "海水の魚介類 (かいすいのぎょかいるい)",
+          meaning: "Ikan & hewan bercangkang air laut",
+          realMeaning: "Ikan dan hewan bercangkang/moluska air laut.",
+          detail: "Lebih spesifik karena hanya merujuk pada ikan dan hewan laut (seperti udang, kepiting, kerang, dan cumi), tidak mencakup ikan air tawar maupun tumbuhan laut seperti rumput laut. Penting pada pembahasan bakteri Vibrio parahaemolyticus (腸炎ビブリオ).",
+          exampleJp: "腸炎ビブリオは海水の魚介類に付着しています。",
+          exampleId: "Bakteri Vibrio parahaemolyticus menempel pada ikan dan hewan air laut."
+        }
+      },
+      {
+        chapter: 1,
+        a: {
+          no: "P117",
+          label: "効果 (こうか)",
+          meaning: "Efektivitas / Hasil baik / Khasiat",
+          realMeaning: "Efektivitas / Hasil baik / Khasiat.",
+          detail: "Digunakan untuk menyatakan hasil positif yang memang diharapkan dari suatu metode, obat, atau tindakan sterilisasi.",
+          exampleJp: "この消毒液は殺菌効果が高いです。",
+          exampleId: "Cairan disinfektan ini memiliki efektivitas sterilisasi yang tinggi."
+        },
+        b: {
+          no: 43,
+          label: "影響 (えいきょう)",
+          meaning: "Pengaruh / Dampak (netral, positif, atau negatif)",
+          realMeaning: "Pengaruh / Dampak (netral, positif, atau negatif).",
+          detail: "Menunjukkan pengaruh atau akibat yang ditimbulkan terhadap hal lain. Dalam konteks keamanan pangan, kata ini sangat sering digunakan untuk menyatakan dampak buruk atau kerugian.",
+          exampleJp: "食中毒は会社全体に大きな影響を与えます。",
+          exampleId: "Keracunan makanan memberikan dampak besar bagi seluruh perusahaan."
+        }
+      },
+      // Bab 2
+      {
+        chapter: 2,
+        a: {
+          no: "P55",
+          label: "標識 (ひょうしき)",
+          meaning: "Rambu / Papan tanda peringatan",
+          realMeaning: "Rambu / Papan tanda peringatan.",
+          detail: "Berupa tanda fisik atau visual permanen, seperti papan rambu, stiker larangan, atau marka petunjuk di area pabrik.",
+          exampleJp: "危険を示す標識を確認します。",
+          exampleId: "Memeriksa rambu yang menunjukkan area berbahaya."
+        },
+        b: {
+          no: 85,
+          label: "合図 (あいず)",
+          meaning: "Isyarat / Sinyal aba-aba",
+          realMeaning: "Isyarat / Sinyal aba-aba.",
+          detail: "Berupa tanda komunikasi antarpekerja sebelum atau selama bekerja bersama, seperti gerakan tangan, anggukan, ucapan aba-aba, atau bunyi bel.",
+          exampleJp: "機械を動かす前に、必ず合図をします。",
+          exampleId: "Sebelum mengoperasikan mesin, pastikan selalu memberikan isyarat terlebih dahulu."
+        }
+      },
+      {
+        chapter: 2,
+        a: {
+          no: "P56",
+          label: "計器 (けいき)",
+          meaning: "Alat ukur / Instrumen pengukur",
+          realMeaning: "Alat ukur / Instrumen pengukur.",
+          detail: "Perangkat untuk mengukur besaran atau menunjukkan kondisi, misalnya termometer, pengukur tekanan, dan timbangan (kanji 計 bermakna mengukur/menghitung).",
+          exampleJp: "冷蔵庫の計器を見て温度をチェックします。",
+          exampleId: "Memeriksa suhu dengan melihat alat ukur pada lemari pendingin."
+        },
+        b: {
+          no: 71,
+          label: "器具 (きぐ)",
+          meaning: "Peranti / Peralatan kerja atau masak",
+          realMeaning: "Peranti / Peralatan kerja atau masak.",
+          detail: "Perkakas berukuran kecil hingga sedang yang dipakai langsung dalam pengolahan makanan, seperti pisau, talenan, panci, penjepit makanan, dan baskom (kanji 具 bermakna perlengkapan).",
+          exampleJp: "調理器具を洗浄して殺菌します。",
+          exampleId: "Mencuci dan mensterilkan peralatan masak."
+        }
+      },
+      {
+        chapter: 2,
+        a: {
+          no: "P68",
+          label: "拭く (ふく)",
+          meaning: "Mengelap / Menyeka permukaan",
+          realMeaning: "Mengelap / Menyeka permukaan secara umum.",
+          detail: "Menekankan pada kegiatan mengusap atau mengelap permukaan benda (seperti meja, kaca, atau tangan).",
+          exampleJp: "テーブルをタオルで拭きます。",
+          exampleId: "Mengelap meja menggunakan handuk/lap."
+        },
+        b: {
+          no: 55,
+          label: "拭き取る (ふきとる)",
+          meaning: "Mengelap hingga kotoran/cairan terangkat",
+          realMeaning: "Mengelap hingga kotoran atau cairan benar-benar terangkat/hilang.",
+          detail: "Gabungan 拭く (mengelap) dan 取る (mengambil/menghilangkan), sehingga menekankan proses mengangkat sisa air, minyak, atau debu dari permukaan.",
+          exampleJp: "洗った後、ペーパータオルで水分を拭き取ります。",
+          exampleId: "Setelah mencuci, lap sisa air hingga benar-benar kering menggunakan tisu sekali pakai."
+        }
+      },
+      {
+        chapter: 2,
+        a: {
+          no: "P80",
+          label: "周辺 (しゅうへん)",
+          meaning: "Area sekitar / Sekeliling",
+          realMeaning: "Area sekitar / Sekeliling.",
+          detail: "Menunjukkan wilayah di sekeliling suatu benda atau ruangan, bukan hanya bagian dalam titik kerjanya saja.",
+          exampleJp: "機械の周辺をきれいに清掃します。",
+          exampleId: "Membersihkan area di sekeliling mesin hingga bersih."
+        },
+        b: {
+          no: 4,
+          label: "作業場 (さぎょうじょう)",
+          meaning: "Area kerja / Ruang produksi",
+          realMeaning: "Area kerja / Ruang produksi.",
+          detail: "Merujuk langsung pada ruang kerja fisik tempat kegiatan produksi dilaksanakan.",
+          exampleJp: "作業場の温度を一定に保ちます。",
+          exampleId: "Menjaga suhu di dalam ruang kerja agar tetap stabil."
+        }
+      },
+      // Bab 3
+      {
+        chapter: 3,
+        a: {
+          no: "P28",
+          label: "輸送時 (ゆそうじ)",
+          meaning: "Saat pengangkutan / distribusi barang (logistik)",
+          realMeaning: "Saat pengangkutan / Saat distribusi barang (logistik).",
+          detail: "Merujuk pada pengiriman barang dalam jumlah besar menggunakan kendaraan pengangkut seperti truk pendingin, kapal, atau pesawat. Inilah istilah yang tepat dalam distribusi pangan pabrik.",
+          exampleJp: "輸送時の温度管理は重要です。",
+          exampleId: "Pengendalian suhu saat pengangkutan barang merupakan hal yang sangat penting."
+        },
+        b: {
+          no: 77,
+          label: "郵送時 (ゆうそうじ)",
+          meaning: "Saat pengiriman melalui jasa pos",
+          realMeaning: "Saat pengiriman melalui jasa pos.",
+          detail: "Kanji 郵 berkaitan dengan layanan pos, sehingga digunakan untuk pengiriman surat, dokumen, atau paket kecil lewat kantor pos. (Untuk distribusi produk pangan pabrik, istilah yang tepat adalah 輸送.)",
+          exampleJp: "書類の郵送時に折れないよう注意します。",
+          exampleId: "Berhati-hati agar dokumen tidak terlipat saat dikirim melalui pos."
+        }
+      },
+      // Bab 5
+      {
+        chapter: 5,
+        a: {
+          no: "P45",
+          label: "保護帽 (ほごぼう)",
+          meaning: "Topi pelindung kepala / Helm keselamatan (resmi)",
+          realMeaning: "Topi pelindung kepala / Helm keselamatan (istilah resmi).",
+          detail: "Istilah baku bahasa Jepang yang lazim tercantum dalam peraturan perundang-undangan K3, modul teknis, dan rambu keselamatan pabrik.",
+          exampleJp: "労働安全衛生法に基づき、保護帽を着用します。",
+          exampleId: "Mengenakan topi pelindung kepala sesuai ketentuan Undang-Undang K3."
+        },
+        b: {
+          no: 51,
+          label: "ヘルメット",
+          meaning: "Helm (istilah umum/percakapan)",
+          realMeaning: "Helm (istilah umum/percakapan).",
+          detail: "Kata serapan bahasa Inggris (katakana) yang lebih sering dipakai dalam percakapan sehari-hari di lapangan, termasuk untuk menyebut helm di luar pabrik (seperti helm sepeda atau motor).",
+          exampleJp: "ヘルメットのあごひもをしっかり締めます。",
+          exampleId: "Mengencangkan tali dagu helm dengan erat."
+        }
+      },
+      {
+        chapter: 5,
+        a: {
+          no: "P50",
+          label: "防護眼鏡 (ぼうごめがね)",
+          meaning: "Kacamata pelindung / Goggles (anti-percikan)",
+          realMeaning: "Kacamata pelindung / Goggles (anti-percikan/serpihan).",
+          detail: "Kanji 防 menekankan penangkalan secara aktif, seperti menutup rapat area mata dari percikan bahan kimia berbahaya, cairan panas, atau serpihan keras.",
+          exampleJp: "薬剤を扱うときは、防護眼鏡をかけます。",
+          exampleId: "Saat menangani bahan kimia, kita menggunakan kacamata pelindung/goggles."
+        },
+        b: {
+          no: 57,
+          label: "保護眼鏡 (ほごめがね)",
+          meaning: "Kacamata keselamatan / Safety glasses (umum K3)",
+          realMeaning: "Kacamata keselamatan / Safety glasses (istilah umum K3).",
+          detail: "Kanji 保 menekankan menjaga atau melindungi mata secara umum selama bekerja dari debu atau bahaya ringan hingga sedang.",
+          exampleJp: "作業中は保護眼鏡を着用してください。",
+          exampleId: "Harap kenakan kacamata keselamatan selama bekerja."
+        }
+      },
+      {
+        chapter: 5,
+        a: {
+          no: "P98",
+          label: "食塩 (しょくえん)",
+          meaning: "Garam dapur (benda fisik)",
+          realMeaning: "Garam dapur (benda fisik).",
+          detail: "Merujuk pada wujud fisik garam yang dapat ditakar dengan gram/sendok dan dilarutkan ke dalam air atau masakan.",
+          exampleJp: "水1リットルに食塩を1〜2グラム溶かします。",
+          exampleId: "Melarutkan 1–2 gram garam dapur ke dalam 1 liter air."
+        },
+        b: {
+          no: 104,
+          label: "塩分 (えんぶん)",
+          meaning: "Kadar / Kandungan garam",
+          realMeaning: "Kadar atau kandungan garam.",
+          detail: "Kanji 分 berarti bagian/kadar, sehingga merujuk pada kandungan garam di dalam makanan, minuman, keringat, atau tubuh manusia.",
+          exampleJp: "熱中症予防のため、水分と塩分を補給します。",
+          exampleId: "Untuk mencegah sengatan panas/heatstroke, kita memenuhi asupan cairan dan kadar garam tubuh."
+        }
+      },
+      {
+        chapter: 5,
+        a: {
+          no: "P71",
+          label: "つまずき",
+          meaning: "Kaki tersandung / Terantuk",
+          realMeaning: "Kaki tersandung / Terantuk.",
+          detail: "Kondisi ketika ujung kaki tersangkut pada benda atau lantai yang tidak rata. Keadaan ini belum tentu sampai membuat orang terjatuh.",
+          exampleJp: "床のコードでつまずきそうになりました。",
+          exampleId: "Kaki hampir tersandung kabel yang ada di lantai."
+        },
+        b: {
+          no: 16,
+          label: "転倒 (てんとう)",
+          meaning: "Terjatuh / Terpeleset hingga rebah",
+          realMeaning: "Terjatuh / Terpeleset hingga rebah (juga berarti benda roboh).",
+          detail: "Kondisi ketika seluruh tubuh kehilangan keseimbangan dan jatuh ke lantai, baik akibat kaki tersandung, lantai basah/licin, maupun dorongan benda.",
+          exampleJp: "濡れた床で滑って転倒事故が起きました。",
+          exampleId: "Terjadi kecelakaan terpeleset hingga jatuh akibat lantai yang basah."
+        }
+      },
+      {
+        chapter: 5,
+        a: {
+          no: "P127",
+          label: "補助 (ほじょ)",
+          meaning: "Membantu / Mendukung / Menopang (pendamping)",
+          realMeaning: "Membantu / Mendukung / Menopang (sebagai pendamping).",
+          detail: "Bernuansa formal dan bersifat pendampingan (assist/support), seperti menopang korban agar bisa berjalan atau membantu pekerjaan rekan agar berjalan lancar.",
+          exampleJp: "被災者を安全な場所まで補助します。",
+          exampleId: "Membantu menopang korban menuju tempat yang aman."
+        },
+        b: {
+          no: 129,
+          label: "助けます (たすけます)",
+          meaning: "Menolong / Menyelamatkan",
+          realMeaning: "Menolong / Menyelamatkan.",
+          detail: "Bernuansa penyelamatan langsung (help/rescue), terutama ketika seseorang sedang berada dalam bahaya, kesulitan mendesak, atau mengalami cedera.",
+          exampleJp: "けがをした同僚をすぐに助けます。",
+          exampleId: "Segera menolong rekan kerja yang mengalami luka."
+        }
+      },
+      {
+        chapter: 5,
+        a: {
+          no: "P31",
+          label: "作業 (さぎょう)",
+          meaning: "Pengerjaan / Tugas teknis operasional",
+          realMeaning: "Pengerjaan / Tugas teknis operasional.",
+          detail: "Merujuk pada aktivitas kerja konkret yang sedang dilakukan, seperti memotong bahan, mengemas produk, atau membersihkan mesin produksi.",
+          exampleJp: "包装の作業を正確に行います。",
+          exampleId: "Melaksanakan tugas pengerjaan pengemasan dengan akurat."
+        },
+        b: {
+          no: 1,
+          label: "労働 (ろうどう)",
+          meaning: "Kerja (konsep ketenagakerjaan/resmi)",
+          realMeaning: "Kerja (dalam konsep ketenagakerjaan/tenaga kerja).",
+          detail: "Merujuk pada kegiatan bekerja secara formal, hukum, dan ekonomi untuk menghasilkan upah atau barang/jasa. Banyak dipakai dalam istilah resmi seperti kecelakaan kerja (労働災害), pekerja (労働者), dan UU K3 (労働安全衛生法).",
+          exampleJp: "安全な環境で労働することが大切です。",
+          exampleId: "Bekerja dalam lingkungan ketenagakerjaan yang aman merupakan hal yang penting."
+        }
+      }
+    ];
+
+    // Menyempurnakan arti & menyambungkan data perbandingan nuansa ke masing-masing entri bab
+    function applyNuanceData() {
+      NUANCE_PAIRS.forEach(pair => {
+        const ch = CHAPTERS[pair.chapter];
+        if (!ch) return;
+        const itemA = ch.data.find(k => k.no === pair.a.no);
+        const itemB = ch.data.find(k => k.no === pair.b.no);
+        if (itemA && itemB) {
+          itemA.meaning = pair.a.meaning;
+          itemB.meaning = pair.b.meaning;
+          itemA.nuance = { self: pair.a, other: pair.b };
+          itemB.nuance = { self: pair.b, other: pair.a };
+        }
+      });
+    }
+
+    // ==================== STATE APLIKASI ====================
+    let currentChapter = 1;
+    let activeData = CHAPTERS[1].data;
+    let selectedNos = new Set(activeData.map(k => k.no));
+    let currentFilter = 'all'; // 'all' | 'pdf1' | 'pdf2' | 'green' | 'nuance'
+    let searchQuery = '';
+
+    // State Flashcard
+    let fcDeck = [];
+    let fcIndex = 0;
+    let fcHistory = []; // { index, status: 'known' | 'unknown' }
+    let fcKnownSet = new Set();
+    let fcUnknownSet = new Set();
+    let isFlipped = false;
+
+    // State Swipe / Drag
+    let dragActive = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let dragDeltaX = 0;
+    let didDrag = false;
+
+    // State Quiz
+    let quizDeck = [];
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    // ==================== HELPER ====================
+    const $ = (id) => document.getElementById(id);
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function showView(viewId) {
+      ['view-home', 'view-list', 'view-flashcard', 'view-summary', 'view-quiz'].forEach(id => {
+        const el = $(id);
+        if (el) el.classList.toggle('hidden', id !== viewId);
+      });
+
+      const isHome = viewId === 'view-home';
+      $('btn-header-home').classList.toggle('hidden', isHome);
+      $('header-badge').classList.toggle('hidden', isHome);
+      if (isHome) {
+        $('header-subtitle').textContent = 'Pilih bab untuk mulai belajar';
+      } else {
+        const ch = CHAPTERS[currentChapter];
+        $('header-subtitle').textContent = `${ch.title} • ${ch.subtitle}`;
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showListError(msg) {
+      const box = $('list-error');
+      if (!msg) {
+        box.textContent = '';
+        box.classList.add('hidden');
+      } else {
+        box.textContent = msg;
+        box.classList.remove('hidden');
+      }
+    }
+
+    function updateHeaderBadge() {
+      const badge = $('header-badge');
+      badge.textContent = `${selectedNos.size} dipilih`;
+    }
+
+    function updateHomeCounts() {
+      Object.keys(CHAPTERS).forEach(num => {
+        const list = CHAPTERS[num].data;
+        const pdf2Count = list.filter(k => k.source === 'blue').length;
+        const greenCount = list.filter(k => k.green).length;
+        const nuanceCount = list.filter(k => k.nuance).length;
+        const el = $(`home-meta-${num}`);
+        if (el) {
+          const nuanceText = nuanceCount > 0 ? ` • ${nuanceCount} sinonim` : '';
+          el.textContent = `${list.length} kosakata (+${pdf2Count} PDF 2) • ${greenCount} penjelasan${nuanceText}`;
+        }
+      });
+    }
+
+    function openChapter(chNum) {
+      const ch = CHAPTERS[chNum];
+      if (!ch) return;
+      currentChapter = chNum;
+      activeData = ch.data;
+      selectedNos = new Set(activeData.map(k => k.no));
+      currentFilter = 'all';
+      searchQuery = '';
+      $('search-input').value = '';
+      showListError('');
+      $('list-banner-title').textContent = ch.banner;
+
+      const pdf1Count = activeData.filter(k => k.source !== 'blue').length;
+      const pdf2Count = activeData.filter(k => k.source === 'blue').length;
+      const greenCount = activeData.filter(k => k.green).length;
+      const nuanceCount = activeData.filter(k => k.nuance).length;
+
+      $('btn-filter-all').textContent = `Semua (${activeData.length})`;
+      $('btn-filter-pdf1').textContent = `PDF 1 (${pdf1Count})`;
+      $('btn-filter-pdf2').textContent = `PDF 2 (${pdf2Count})`;
+      $('btn-filter-green').textContent = `💡 Penjelasan (${greenCount})`;
+      $('btn-filter-nuance').textContent = `⚖️ Sinonim (${nuanceCount})`;
+      $('btn-filter-nuance').classList.toggle('hidden', nuanceCount === 0);
+
+      setFilterButtonStyles('all');
+      renderList();
+      showView('view-list');
+    }
+
+    function setFilterButtonStyles(mode) {
+      $('btn-filter-all').className = mode === 'all'
+        ? 'px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white transition'
+        : 'px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 transition';
+      $('btn-filter-pdf1').className = mode === 'pdf1'
+        ? 'px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-600 text-white transition'
+        : 'px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 transition';
+      $('btn-filter-pdf2').className = mode === 'pdf2'
+        ? 'px-3 py-2 rounded-xl text-xs font-semibold bg-blue-600 text-white transition'
+        : 'px-3 py-2 rounded-xl text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 transition';
+      $('btn-filter-green').className = mode === 'green'
+        ? 'px-3 py-2 rounded-xl text-xs font-semibold bg-teal-600 text-white transition'
+        : 'px-3 py-2 rounded-xl text-xs font-semibold bg-teal-50 text-teal-700 border border-teal-200 transition';
+      const nuanceHidden = $('btn-filter-nuance').classList.contains('hidden');
+      $('btn-filter-nuance').className = mode === 'nuance'
+        ? 'px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition'
+        : 'px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 transition';
+      if (nuanceHidden) $('btn-filter-nuance').classList.add('hidden');
+    }
+
+    // ==================== RENDER LIST ====================
+    function renderList() {
+      const tbody = $('kotoba-tbody');
+      tbody.innerHTML = '';
+
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = activeData.filter(item => {
+        const isBlue = item.source === 'blue';
+        if (currentFilter === 'pdf1' && isBlue) return false;
+        if (currentFilter === 'pdf2' && !isBlue) return false;
+        if (currentFilter === 'green' && !item.green) return false;
+        if (currentFilter === 'nuance' && !item.nuance) return false;
+        if (!q) return true;
+        const srcText = `${isBlue ? 'pdf 2 pdf2 biru' : 'pdf 1 pdf1 hijau'}${item.nuance ? ' sinonim nuansa beda' : ''}`;
+        return (
+          String(item.no).toLowerCase().includes(q) ||
+          item.kanji.toLowerCase().includes(q) ||
+          item.kana.toLowerCase().includes(q) ||
+          item.meaning.toLowerCase().includes(q) ||
+          srcText.includes(q)
+        );
+      });
+
+      if (filtered.length === 0) {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = 5;
+        td.className = 'py-10 text-center text-xs text-slate-400 font-medium';
+        td.textContent = 'Tidak ada kosakata yang cocok dengan pencarian atau filter ini.';
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+      } else {
+        filtered.forEach(item => {
+          const isBlue = item.source === 'blue';
+          const isSelected = selectedNos.has(item.no);
+
+          const tr = document.createElement('tr');
+          tr.className = isBlue
+            ? (isSelected ? 'bg-blue-50/75 hover:bg-blue-100/70 cursor-pointer transition' : 'bg-blue-50/30 hover:bg-blue-50/60 cursor-pointer transition')
+            : (isSelected ? 'bg-emerald-50/50 hover:bg-emerald-50 cursor-pointer transition' : 'hover:bg-slate-50 cursor-pointer transition');
+
+          // Kolom Checkbox
+          const tdCheck = document.createElement('td');
+          tdCheck.className = 'py-2.5 px-3 text-center';
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = isSelected;
+          cb.className = isBlue
+            ? 'w-4 h-4 rounded accent-blue-600 cursor-pointer'
+            : 'w-4 h-4 rounded accent-emerald-600 cursor-pointer';
+          cb.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (cb.checked) selectedNos.add(item.no);
+            else selectedNos.delete(item.no);
+            updateSelectionUI();
+            tr.className = isBlue
+              ? (cb.checked ? 'bg-blue-50/75 hover:bg-blue-100/70 cursor-pointer transition' : 'bg-blue-50/30 hover:bg-blue-50/60 cursor-pointer transition')
+              : (cb.checked ? 'bg-emerald-50/50 hover:bg-emerald-50 cursor-pointer transition' : 'hover:bg-slate-50 cursor-pointer transition');
+          });
+          tdCheck.appendChild(cb);
+
+          // Kolom No + badge sumber
+          const tdNo = document.createElement('td');
+          tdNo.className = 'py-2.5 px-2.5 whitespace-nowrap';
+          const noSpan = document.createElement('span');
+          noSpan.className = isBlue
+            ? 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700'
+            : 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
+          noSpan.textContent = String(item.no);
+          tdNo.appendChild(noSpan);
+
+          // Kolom Kanji
+          const tdKanji = document.createElement('td');
+          tdKanji.className = 'py-2.5 px-3 jp-font font-bold text-slate-900 whitespace-nowrap';
+          tdKanji.textContent = item.kanji || '—';
+
+          // Kolom Bacaan
+          const tdKana = document.createElement('td');
+          tdKana.className = isBlue
+            ? 'py-2.5 px-3 jp-font font-medium text-blue-700'
+            : 'py-2.5 px-3 jp-font font-medium text-emerald-700';
+          tdKana.textContent = item.kana;
+
+          // Kolom Arti + dot penjelasan + badge sinonim
+          const tdMeaning = document.createElement('td');
+          tdMeaning.className = 'py-2.5 px-3 text-slate-700';
+          const meaningWrap = document.createElement('div');
+          meaningWrap.className = 'flex items-center gap-1.5 flex-wrap';
+          const mText = document.createElement('span');
+          mText.textContent = item.meaning;
+          meaningWrap.appendChild(mText);
+
+          if (item.green) {
+            const dot = document.createElement('span');
+            dot.className = 'inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0';
+            dot.title = 'Ada penjelasan sederhana';
+            meaningWrap.appendChild(dot);
+          }
+          if (item.nuance) {
+            const badge = document.createElement('span');
+            badge.className = 'inline-flex items-center text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-700 shrink-0';
+            badge.title = `Bandingkan dengan ${item.nuance.other.label}`;
+            badge.textContent = '⚖️';
+            meaningWrap.appendChild(badge);
+          }
+          tdMeaning.appendChild(meaningWrap);
+
+          tr.appendChild(tdCheck);
+          tr.appendChild(tdNo);
+          tr.appendChild(tdKanji);
+          tr.appendChild(tdKana);
+          tr.appendChild(tdMeaning);
+
+          tr.addEventListener('click', () => {
+            if (selectedNos.has(item.no)) {
+              selectedNos.delete(item.no);
+              cb.checked = false;
+            } else {
+              selectedNos.add(item.no);
+              cb.checked = true;
+            }
+            updateSelectionUI();
+            tr.className = isBlue
+              ? (cb.checked ? 'bg-blue-50/75 hover:bg-blue-100/70 cursor-pointer transition' : 'bg-blue-50/30 hover:bg-blue-50/60 cursor-pointer transition')
+              : (cb.checked ? 'bg-emerald-50/50 hover:bg-emerald-50 cursor-pointer transition' : 'hover:bg-slate-50 cursor-pointer transition');
+          });
+
+          tbody.appendChild(tr);
+        });
+      }
+
+      updateSelectionUI();
+    }
+
+    function updateSelectionUI() {
+      $('selected-count-text').textContent = `${selectedNos.size} / ${activeData.length} dipilih`;
+      updateHeaderBadge();
+      if (selectedNos.size > 0) showListError('');
+    }
+
+    function getSelectedItems() {
+      return activeData.filter(item => selectedNos.has(item.no));
+    }
+
+    // ==================== FLASHCARD LOGIC ====================
+    function startFlashcardSession(items) {
+      if (!items || items.length === 0) {
+        showListError('Pilih minimal 1 kosakata terlebih dahulu sebelum memulai flashcard.');
+        return;
+      }
+      fcDeck = [...items];
+      fcIndex = 0;
+      fcHistory = [];
+      fcKnownSet = new Set();
+      fcUnknownSet = new Set();
+      isFlipped = false;
+      showView('view-flashcard');
+      renderCurrentCard();
+    }
+
+    function renderCurrentCard() {
+      const inner = $('flashcard-inner');
+      inner.style.transition = '';
+      inner.style.transform = '';
+      inner.classList.remove('is-flipped');
+      isFlipped = false;
+      $('badge-swipe-known').style.opacity = '0';
+      $('badge-swipe-unknown').style.opacity = '0';
+
+      const item = fcDeck[fcIndex];
+      if (!item) return;
+
+      const isBlue = item.source === 'blue';
+
+      // Progress & counts
+      $('fc-progress-text').textContent = `${fcIndex + 1} / ${fcDeck.length}`;
+      $('fc-known-count').textContent = fcKnownSet.size;
+      $('fc-unknown-count').textContent = fcUnknownSet.size;
+      $('fc-progress-bar').style.width = `${Math.round((fcIndex / fcDeck.length) * 100)}%`;
+      $('btn-fc-back').disabled = fcHistory.length === 0;
+
+      // Tema kartu depan & belakang berdasarkan sumber PDF
+      $('fc-face-front').className = isBlue
+        ? 'card-face bg-white border-2 border-blue-300 shadow-lg p-6 text-center'
+        : 'card-face bg-white border-2 border-slate-200 shadow-lg p-6 text-center';
+      $('fc-front-source').className = isBlue
+        ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700'
+        : 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
+      $('fc-front-source').textContent = isBlue ? 'PDF 2' : 'PDF 1';
+
+      $('fc-face-back').className = isBlue
+        ? 'card-face card-back bg-blue-50 border-2 border-blue-300 shadow-lg p-6 text-center'
+        : 'card-face card-back bg-emerald-50 border-2 border-emerald-300 shadow-lg p-6 text-center';
+      $('fc-no-badge-back').className = isBlue
+        ? 'text-xs font-bold text-blue-600/70'
+        : 'text-xs font-bold text-emerald-600/70';
+      $('fc-back-source').className = isBlue
+        ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-200/70 text-blue-800'
+        : 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-200/70 text-emerald-800';
+      $('fc-back-source').textContent = isBlue ? 'PDF 2' : 'PDF 1';
+      $('fc-back-kana').className = isBlue
+        ? 'jp-font text-xl sm:text-3xl font-bold text-blue-700 break-words max-w-full'
+        : 'jp-font text-xl sm:text-3xl font-bold text-emerald-700 break-words max-w-full';
+      $('fc-back-divider').className = isBlue
+        ? 'w-12 h-0.5 bg-blue-200 my-3.5 rounded-full'
+        : 'w-12 h-0.5 bg-emerald-200 my-3.5 rounded-full';
+
+      // Depan: Kanji jika ada, jika tidak hiragana/katakana
+      $('fc-front-text').textContent = item.kanji ? item.kanji : item.kana;
+      $('fc-no-badge').textContent = `#${item.no}`;
+      $('fc-no-badge-back').textContent = `#${item.no}`;
+      $('fc-green-dot-front').classList.toggle('hidden', !item.green);
+      $('fc-nuance-dot-front').classList.toggle('hidden', !item.nuance);
+
+      // Belakang: bacaan + arti
+      $('fc-back-kana').textContent = item.kana;
+      $('fc-back-meaning').textContent = item.meaning;
+
+      // Petunjuk & tombol perbandingan sinonim/nuansa jika kata memiliki pasangan mirip
+      const nuanceHint = $('fc-back-nuance-hint');
+      const nuanceBtn = $('btn-nuance-info');
+      if (item.nuance) {
+        const otherShort = item.nuance.other.label.split(' ')[0];
+        nuanceHint.textContent = `⇄ Bedakan dengan ${item.nuance.other.label}`;
+        nuanceHint.classList.remove('hidden');
+        nuanceBtn.textContent = `⚖️ Bedakan vs ${otherShort}`;
+        nuanceBtn.classList.remove('hidden');
+      } else {
+        nuanceHint.classList.add('hidden');
+        nuanceBtn.classList.add('hidden');
+      }
+
+      // Tombol penjelasan sederhana khusus kartu hijau
+      $('btn-baby-info').classList.toggle('hidden', !item.green);
+    }
+
+    function flipCurrentCard() {
+      const inner = $('flashcard-inner');
+      inner.style.transition = '';
+      inner.style.transform = '';
+      isFlipped = !isFlipped;
+      inner.classList.toggle('is-flipped', isFlipped);
+    }
+
+    function gradeCurrentCard(status) {
+      if (fcIndex >= fcDeck.length) return;
+      const item = fcDeck[fcIndex];
+      const inner = $('flashcard-inner');
+      const dir = status === 'known' ? 1 : -1;
+
+      fcKnownSet.delete(item.no);
+      fcUnknownSet.delete(item.no);
+      if (status === 'known') fcKnownSet.add(item.no);
+      else fcUnknownSet.add(item.no);
+
+      fcHistory.push({ index: fcIndex, no: item.no, status });
+
+      inner.style.transition = 'transform 0.28s ease-out, opacity 0.28s ease-out';
+      inner.style.transform = `translateX(${dir * 260}px) rotate(${dir * 12}deg)${isFlipped ? ' rotateY(180deg)' : ''}`;
+      inner.style.opacity = '0';
+
+      setTimeout(() => {
+        inner.style.transition = 'none';
+        inner.style.opacity = '1';
+        inner.style.transform = '';
+        fcIndex++;
+        if (fcIndex >= fcDeck.length) {
+          showSummary();
+        } else {
+          renderCurrentCard();
+        }
+      }, 240);
+    }
+
+    function goBackCard() {
+      if (fcHistory.length === 0) return;
+      const last = fcHistory.pop();
+      fcKnownSet.delete(last.no);
+      fcUnknownSet.delete(last.no);
+      fcIndex = last.index;
+      renderCurrentCard();
+    }
+
+    // ==================== SUMMARY ====================
+    function showSummary() {
+      $('sum-known').textContent = fcKnownSet.size;
+      $('sum-unknown').textContent = fcUnknownSet.size;
+      const retryBtn = $('btn-retry-unknown');
+      if (fcUnknownSet.size === 0) {
+        retryBtn.classList.add('hidden');
+        $('summary-subtitle').textContent = 'Luar biasa! Seluruh kosakata pada sesi ini telah berhasil dihafalkan.';
+      } else {
+        retryBtn.classList.remove('hidden');
+        retryBtn.textContent = `🔁 Ulang yang Belum Hafal Saja (${fcUnknownSet.size})`;
+        $('summary-subtitle').textContent = 'Pilih untuk mengulang kartu yang belum hafal atau lanjutkan ke quiz pilihan ganda.';
+      }
+      showView('view-summary');
+    }
+
+    // ==================== QUIZ LOGIC ====================
+    function startQuiz(items) {
+      if (!items || items.length === 0) {
+        showListError('Pilih minimal 1 kosakata terlebih dahulu untuk memulai quiz.');
+        return;
+      }
+      quizDeck = shuffle(items);
+      quizIndex = 0;
+      quizScore = 0;
+      $('quiz-score').textContent = '0';
+      $('quiz-card').classList.remove('hidden');
+      $('quiz-result').classList.add('hidden');
+      showView('view-quiz');
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      quizAnswered = false;
+      const item = quizDeck[quizIndex];
+      const isBlue = item.source === 'blue';
+
+      $('quiz-progress').textContent = `${quizIndex + 1}/${quizDeck.length}`;
+      $('quiz-progress-bar').style.width = `${Math.round((quizIndex / quizDeck.length) * 100)}%`;
+
+      $('quiz-source-badge').textContent = isBlue ? 'PDF 2' : 'PDF 1';
+      $('quiz-source-badge').className = isBlue
+        ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700'
+        : 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
+      $('quiz-no-badge').textContent = `#${item.no}`;
+
+      $('quiz-question').textContent = item.kanji ? item.kanji : item.kana;
+      $('quiz-kana-hint').textContent = '';
+      $('btn-quiz-hint').classList.toggle('hidden', !item.kanji);
+
+      const fb = $('quiz-feedback');
+      fb.classList.add('hidden');
+      fb.innerHTML = '';
+      $('btn-quiz-next').classList.add('hidden');
+
+      // Bangun 4 pilihan ganda unik
+      const pool = activeData.filter(k => k.meaning !== item.meaning);
+      const distractors = shuffle(pool).slice(0, 3).map(k => k.meaning);
+      const options = shuffle([item.meaning, ...distractors]);
+
+      const optWrap = $('quiz-options');
+      optWrap.innerHTML = '';
+      options.forEach(optText => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full text-left px-4 py-3 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:bg-emerald-50 hover:border-emerald-300 text-xs sm:text-sm font-semibold text-slate-800 transition';
+        btn.textContent = optText;
+        btn.addEventListener('click', () => handleQuizAnswer(btn, optText, item.meaning));
+        optWrap.appendChild(btn);
+      });
+    }
+
+    function handleQuizAnswer(clickedBtn, selectedMeaning, correctMeaning) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const isCorrect = selectedMeaning === correctMeaning;
+
+      const buttons = $('quiz-options').querySelectorAll('button');
+      buttons.forEach(b => {
+        b.disabled = true;
+        if (b.textContent === correctMeaning) {
+          b.className = 'w-full text-left px-4 py-3 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-xs sm:text-sm font-bold text-emerald-800';
+        }
+      });
+
+      const fb = $('quiz-feedback');
+      fb.innerHTML = '';
+      const mainMsg = document.createElement('div');
+      if (isCorrect) {
+        quizScore++;
+        $('quiz-score').textContent = quizScore;
+        mainMsg.textContent = 'Jawaban tepat! Pertahankan fokus belajar Anda.';
+        fb.className = 'text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700';
+      } else {
+        clickedBtn.className = 'w-full text-left px-4 py-3 rounded-2xl border-2 border-rose-500 bg-rose-50 text-xs sm:text-sm font-bold text-rose-700';
+        mainMsg.textContent = `Kurang tepat. Arti yang benar adalah: "${correctMeaning}".`;
+        fb.className = 'text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700';
+      }
+      fb.appendChild(mainMsg);
+
+      const currentItem = quizDeck[quizIndex];
+      if (currentItem && currentItem.nuance) {
+        const note = document.createElement('div');
+        note.className = 'mt-1.5 pt-1.5 border-t border-current/20 text-[11px] font-medium jp-font';
+        note.textContent = `⚖️ Bandingkan: ${currentItem.nuance.self.label} = ${currentItem.nuance.self.realMeaning} | vs ${currentItem.nuance.other.label} = ${currentItem.nuance.other.realMeaning}`;
+        fb.appendChild(note);
+      }
+
+      const nextBtn = $('btn-quiz-next');
+      nextBtn.textContent = quizIndex + 1 >= quizDeck.length ? 'Lihat Skor Akhir →' : 'Soal Berikutnya →';
+      nextBtn.classList.remove('hidden');
+      fb.classList.remove('hidden');
+    }
+
+    function showQuizResult() {
+      $('quiz-card').classList.add('hidden');
+      $('quiz-result').classList.remove('hidden');
+      $('quiz-progress-bar').style.width = '100%';
+      $('quiz-final-score').textContent = `${quizScore} / ${quizDeck.length}`;
+      const pct = Math.round((quizScore / quizDeck.length) * 100);
+      let msg = 'Terus ulangi kartu yang masih terasa sulit agar ingatan semakin kuat.';
+      if (pct === 100) msg = 'Sempurna! Seluruh soal berhasil dijawab dengan benar.';
+      else if (pct >= 80) msg = 'Hasil sangat baik! Pemahaman kosakata Anda sudah sangat mantap.';
+      else if (pct >= 60) msg = 'Cukup baik! Lakukan satu putaran flashcard lagi untuk menyempurnakan hafalan.';
+      $('quiz-final-msg').textContent = msg;
+    }
+
+    // ==================== MODAL ====================
+    function openBabyModal(item) {
+      if (!item || !item.green) return;
+      $('modal-word-title').textContent = item.kanji ? `${item.kanji} (${item.kana})` : item.kana;
+      $('modal-word-meaning').textContent = item.meaning;
+      $('modal-baby-text').textContent = item.babyExplain || 'Penjelasan belum tersedia untuk kata ini.';
+      $('baby-modal').classList.remove('hidden');
+    }
+
+    function closeBabyModal() {
+      $('baby-modal').classList.add('hidden');
+    }
+
+    function closeNuanceModal() {
+      $('nuance-modal').classList.add('hidden');
+    }
+
+    function openNuanceModal(item) {
+      if (!item || !item.nuance) return;
+      const { self, other } = item.nuance;
+      $('nuance-modal-subtitle').textContent = `${self.label}  ⇄  ${other.label}`;
+
+      $('nuance-self-label').textContent = self.label;
+      $('nuance-self-real').textContent = self.realMeaning;
+      $('nuance-self-detail').textContent = self.detail;
+      $('nuance-self-ex-jp').textContent = self.exampleJp;
+      $('nuance-self-ex-id').textContent = self.exampleId;
+
+      $('nuance-other-label').textContent = other.label;
+      $('nuance-other-real').textContent = other.realMeaning;
+      $('nuance-other-detail').textContent = other.detail;
+      $('nuance-other-ex-jp').textContent = other.exampleJp;
+      $('nuance-other-ex-id').textContent = other.exampleId;
+
+      $('nuance-modal').classList.remove('hidden');
+    }
+
+    // ==================== INISIALISASI EVENT ====================
+    function initEvents() {
+      // Navigasi Home
+      $('btn-logo-home').addEventListener('click', () => showView('view-home'));
+      $('btn-header-home').addEventListener('click', () => showView('view-home'));
+      document.querySelectorAll('[data-open-chapter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const chNum = Number(btn.getAttribute('data-open-chapter'));
+          openChapter(chNum);
+        });
+      });
+
+      // Pencarian & Filter di Daftar Kotoba
+      $('search-input').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderList();
+      });
+
+      $('btn-filter-all').addEventListener('click', () => {
+        currentFilter = 'all';
+        setFilterButtonStyles('all');
+        renderList();
+      });
+
+      $('btn-filter-pdf1').addEventListener('click', () => {
+        currentFilter = 'pdf1';
+        setFilterButtonStyles('pdf1');
+        renderList();
+      });
+
+      $('btn-filter-pdf2').addEventListener('click', () => {
+        currentFilter = 'pdf2';
+        setFilterButtonStyles('pdf2');
+        renderList();
+      });
+
+      $('btn-filter-green').addEventListener('click', () => {
+        currentFilter = 'green';
+        setFilterButtonStyles('green');
+        renderList();
+      });
+
+      $('btn-filter-nuance').addEventListener('click', () => {
+        currentFilter = 'nuance';
+        setFilterButtonStyles('nuance');
+        renderList();
+      });
+
+      $('btn-select-all').addEventListener('click', () => {
+        activeData.forEach(item => selectedNos.add(item.no));
+        renderList();
+      });
+
+      $('btn-clear-all').addEventListener('click', () => {
+        selectedNos.clear();
+        renderList();
+      });
+
+      $('btn-random-30').addEventListener('click', () => {
+        const count = Math.min(30, activeData.length);
+        const picks = shuffle(activeData).slice(0, count);
+        selectedNos = new Set(picks.map(k => k.no));
+        renderList();
+      });
+
+      $('btn-start-flashcard').addEventListener('click', () => {
+        startFlashcardSession(getSelectedItems());
+      });
+
+      $('btn-start-quiz-direct').addEventListener('click', () => {
+        startQuiz(getSelectedItems());
+      });
+
+      // Kontrol Flashcard
+      $('btn-fc-to-list').addEventListener('click', () => showView('view-list'));
+      $('btn-fc-back').addEventListener('click', goBackCard);
+      $('btn-fc-flip').addEventListener('click', flipCurrentCard);
+      $('btn-fc-known').addEventListener('click', () => gradeCurrentCard('known'));
+      $('btn-fc-unknown').addEventListener('click', () => gradeCurrentCard('unknown'));
+
+      // Swipe / drag & klik balik kartu
+      const swipeWrapper = $('swipe-wrapper');
+      const cardInner = $('flashcard-inner');
+
+      swipeWrapper.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('#btn-baby-info') || e.target.closest('#btn-nuance-info')) return;
+        dragActive = true;
+        didDrag = false;
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
+        dragDeltaX = 0;
+        cardInner.style.transition = 'none';
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!dragActive) return;
+        const dx = e.clientX - dragStartX;
+        const dy = e.clientY - dragStartY;
+        if (Math.abs(dx) > 8 || Math.abs(dy) > 8) didDrag = true;
+        dragDeltaX = dx;
+
+        const rot = dx * 0.04;
+        cardInner.style.transform = `translateX(${dx}px) rotate(${rot}deg)${isFlipped ? ' rotateY(180deg)' : ''}`;
+
+        const ratio = Math.min(Math.abs(dx) / 90, 1);
+        $('badge-swipe-known').style.opacity = dx > 12 ? String(ratio) : '0';
+        $('badge-swipe-unknown').style.opacity = dx < -12 ? String(ratio) : '0';
+      });
+
+      const endDrag = () => {
+        if (!dragActive) return;
+        dragActive = false;
+        $('badge-swipe-known').style.opacity = '0';
+        $('badge-swipe-unknown').style.opacity = '0';
+
+        if (!didDrag) {
+          cardInner.style.transition = '';
+          cardInner.style.transform = '';
+          flipCurrentCard();
+          return;
+        }
+
+        if (dragDeltaX > 90) {
+          gradeCurrentCard('known');
+        } else if (dragDeltaX < -90) {
+          gradeCurrentCard('unknown');
+        } else {
+          cardInner.style.transition = 'transform 0.25s ease';
+          cardInner.style.transform = '';
+        }
+      };
+
+      window.addEventListener('pointerup', endDrag);
+      window.addEventListener('pointercancel', endDrag);
+
+      // Modal Penjelasan Sederhana
+      $('btn-baby-info').addEventListener('click', (e) => {
+        e.stopPropagation();
+        openBabyModal(fcDeck[fcIndex]);
+      });
+      $('btn-close-modal').addEventListener('click', closeBabyModal);
+      $('btn-close-modal-footer').addEventListener('click', closeBabyModal);
+      $('baby-modal').addEventListener('click', (e) => {
+        if (e.target === $('baby-modal')) closeBabyModal();
+      });
+
+      // Modal Perbandingan Nuansa / Sinonim
+      $('btn-nuance-info').addEventListener('click', (e) => {
+        e.stopPropagation();
+        openNuanceModal(fcDeck[fcIndex]);
+      });
+      $('btn-close-nuance').addEventListener('click', closeNuanceModal);
+      $('btn-close-nuance-footer').addEventListener('click', closeNuanceModal);
+      $('nuance-modal').addEventListener('click', (e) => {
+        if (e.target === $('nuance-modal')) closeNuanceModal();
+      });
+
+      // Summary buttons
+      $('btn-retry-unknown').addEventListener('click', () => {
+        const retryItems = fcDeck.filter(k => fcUnknownSet.has(k.no));
+        startFlashcardSession(retryItems);
+      });
+      $('btn-go-quiz').addEventListener('click', () => startQuiz(fcDeck));
+      $('btn-restart-all').addEventListener('click', () => startFlashcardSession(fcDeck));
+      $('btn-sum-to-list').addEventListener('click', () => showView('view-list'));
+
+      // Quiz buttons
+      $('btn-quiz-to-list').addEventListener('click', () => showView('view-list'));
+      $('btn-quiz-hint').addEventListener('click', () => {
+        const item = quizDeck[quizIndex];
+        if (item) {
+          $('quiz-kana-hint').textContent = item.kana;
+          $('btn-quiz-hint').classList.add('hidden');
+        }
+      });
+      $('btn-quiz-next').addEventListener('click', () => {
+        quizIndex++;
+        if (quizIndex >= quizDeck.length) showQuizResult();
+        else renderQuizQuestion();
+      });
+      $('btn-quiz-retry').addEventListener('click', () => startQuiz(quizDeck));
+      $('btn-quiz-done-list').addEventListener('click', () => showView('view-list'));
+
+      // Shortcut keyboard (Escape tutup modal, panah kiri/kanan & spasi di flashcard)
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (!$('baby-modal').classList.contains('hidden')) {
+            closeBabyModal();
+            return;
+          }
+          if (!$('nuance-modal').classList.contains('hidden')) {
+            closeNuanceModal();
+            return;
+          }
+        }
+        if ($('view-flashcard').classList.contains('hidden')) return;
+        if (!$('baby-modal').classList.contains('hidden')) return;
+        if (!$('nuance-modal').classList.contains('hidden')) return;
+
+        if (e.key === 'ArrowRight') {
+          gradeCurrentCard('known');
+        } else if (e.key === 'ArrowLeft') {
+          gradeCurrentCard('unknown');
+        } else if (e.key === ' ') {
+          const activeTag = document.activeElement ? document.activeElement.tagName : '';
+          if (activeTag !== 'BUTTON' && activeTag !== 'INPUT') {
+            e.preventDefault();
+            flipCurrentCard();
+          }
+        }
+      });
+    }
+
+    // Boot aman dengan penanganan error
+    try {
+      applyNuanceData();
+      updateHomeCounts();
+      initEvents();
+      showView('view-home');
+    } catch (err) {
+      console.error('Gagal menginisialisasi aplikasi Kotoba SSW:', err);
+    }
+  </script>
+</body>
+</html>
