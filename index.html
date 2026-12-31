@@ -27,7 +27,7 @@
     .card-inner {
       position: relative;
       width: 100%;
-      min-height: 360px;
+      min-height: 290px;
       transform-style: preserve-3d;
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
       cursor: pointer;
@@ -90,7 +90,7 @@
         </span>
         <div class="min-w-0">
           <h1 class="text-sm sm:text-base font-extrabold text-slate-900 leading-tight truncate">Kotoba SSW Pengolahan Makanan</h1>
-          <p id="header-subtitle" class="text-[11px] text-slate-500 font-medium truncate">Pilih bab untuk mulai belajar</p>
+          <p id="header-subtitle" class="text-[11px] text-slate-500 font-medium truncate">Pilih bab</p>
         </div>
       </button>
       <div class="flex items-center gap-2 shrink-0">
@@ -106,184 +106,185 @@
   <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-5 sm:py-7">
 
     <!-- ==================== VIEW 1: HOME ==================== -->
-    <section id="view-home" class="view-enter space-y-6">
-      <!-- Hero Banner -->
-      <div class="rounded-3xl bg-gradient-to-br from-emerald-600 via-emerald-700 to-teal-800 text-white p-6 sm:p-8 shadow-lg">
-        <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/15 text-emerald-50 mb-3">
-          Modul Belajar SSW
+    <section id="view-home" class="view-enter space-y-5">
+      <!-- Ringkasan Utama Minimalis -->
+      <div class="rounded-3xl bg-gradient-to-br from-emerald-600 via-emerald-700 to-teal-800 text-white p-6 sm:p-7 shadow-md">
+        <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/15 text-emerald-50 mb-2.5">
+          SSW Pengolahan Makanan
         </span>
         <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">
-          Latihan Kosakata Bab 1–5
+          Kotoba Bab 1–5
         </h2>
-        <p class="text-xs sm:text-sm text-emerald-50/90 mt-2.5 leading-relaxed max-w-2xl">
-          Seluruh kosakata disusun dari dua sumber:
-          <span class="inline-block px-1.5 py-0.5 rounded bg-emerald-500/80 font-bold text-white text-[11px]">PDF 1</span>
-          (hijau) dan tambahan
-          <span class="inline-block px-1.5 py-0.5 rounded bg-blue-500/85 font-bold text-white text-[11px]">PDF 2</span>
-          PM 2020 (biru). Kartu bertanda
-          <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-300 align-middle mx-0.5"></span>
-          hijau dilengkapi <strong>penjelasan sederhana</strong>, sedangkan bertanda
-          <span class="inline-block px-1.5 py-0.5 rounded bg-indigo-500/85 font-bold text-white text-[11px]">⚖️ Sinonim</span>
-          memiliki <strong>perbandingan arti & contoh kalimat</strong> dengan kata bermakna serupa.
+        <p class="text-xs sm:text-sm text-emerald-50/90 mt-1.5">
+          Pilih bab untuk memulai latihan hafalan dan kuis.
         </p>
       </div>
 
-      <!-- Kolom Kotoba Bab 1–5 -->
+      <!-- Pilihan Bab 1–5 -->
       <div class="space-y-3">
         <div class="flex items-center justify-between">
-          <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Daftar Kotoba</h3>
-          <span class="text-xs font-medium text-slate-500">5 bab tersedia lengkap</span>
+          <h3 class="text-sm font-extrabold text-slate-900">Pilih Bab</h3>
+          <span class="text-xs font-medium text-slate-500">5 bab</span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <!-- Bab 1 -->
-          <button type="button" data-open-chapter="1" class="text-left p-5 rounded-2xl bg-white border border-slate-200 hover:border-emerald-400 hover:shadow-md transition flex items-start gap-4 group">
-            <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 font-extrabold text-lg flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition">
+          <button type="button" data-open-chapter="1" class="text-left p-4 rounded-2xl bg-white border border-slate-200 hover:border-emerald-400 hover:shadow-md transition flex items-center gap-3.5 group">
+            <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 font-extrabold text-base flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition">
               1
             </div>
             <div class="min-w-0 flex-1">
-              <div class="flex items-center justify-between gap-2">
-                <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">Bab 1: Dasar Keamanan Pangan</h4>
-                <span class="text-emerald-600 text-sm font-bold shrink-0">→</span>
-              </div>
-              <p class="text-xs text-slate-500 mt-1">Mikroorganisme, keracunan makanan, prinsip 3 pencegahan, dan istilah umum.</p>
-              <p id="home-meta-1" class="text-[11px] font-semibold text-emerald-700 mt-2"></p>
+              <h4 class="font-bold text-slate-900 text-sm truncate">Dasar Keamanan Pangan</h4>
+              <p id="home-meta-1" class="text-[11px] font-semibold text-emerald-700 mt-0.5"></p>
             </div>
+            <span class="text-slate-400 group-hover:text-emerald-600 text-sm font-bold shrink-0">→</span>
           </button>
 
           <!-- Bab 2 -->
-          <button type="button" data-open-chapter="2" class="text-left p-5 rounded-2xl bg-white border border-slate-200 hover:border-emerald-400 hover:shadow-md transition flex items-start gap-4 group">
-            <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 font-extrabold text-lg flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition">
+          <button type="button" data-open-chapter="2" class="text-left p-4 rounded-2xl bg-white border border-slate-200 hover:border-emerald-400 hover:shadow-md transition flex items-center gap-3.5 group">
+            <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 font-extrabold text-base flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition">
               2
             </div>
             <div class="min-w-0 flex-1">
-              <div class="flex items-center justify-between gap-2">
-                <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">Bab 2: Manajemen Kebersihan</h4>
-                <span class="text-emerald-600 text-sm font-bold shrink-0">→</span>
-              </div>
-              <p class="text-xs text-slate-500 mt-1">Higiene pekerja, cuci tangan, area steril, budaya 5S, dan pencegahan benda asing.</p>
-              <p id="home-meta-2" class="text-[11px] font-semibold text-emerald-700 mt-2"></p>
+              <h4 class="font-bold text-slate-900 text-sm truncate">Manajemen Kebersihan</h4>
+              <p id="home-meta-2" class="text-[11px] font-semibold text-emerald-700 mt-0.5"></p>
             </div>
+            <span class="text-slate-400 group-hover:text-emerald-600 text-sm font-bold shrink-0">→</span>
           </button>
 
           <!-- Bab 3 -->
-          <button type="button" data-open-chapter="3" class="text-left p-5 rounded-2xl bg-white border border-slate-200 hover:border-emerald-400 hover:shadow-md transition flex items-start gap-4 group">
-            <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 font-extrabold text-lg flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition">
+          <button type="button" data-open-chapter="3" class="text-left p-4 rounded-2xl bg-white border border-slate-200 hover:border-emerald-400 hover:shadow-md transition flex items-center gap-3.5 group">
+            <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 font-extrabold text-base flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition">
               3
             </div>
             <div class="min-w-0 flex-1">
-              <div class="flex items-center justify-between gap-2">
-                <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">Bab 3: Proses Pengolahan</h4>
-                <span class="text-emerald-600 text-sm font-bold shrink-0">→</span>
-              </div>
-              <p class="text-xs text-slate-500 mt-1">Pemanasan, pendinginan, pembekuan, detektor, alergen, dan pengelolaan bahan kimia.</p>
-              <p id="home-meta-3" class="text-[11px] font-semibold text-emerald-700 mt-2"></p>
+              <h4 class="font-bold text-slate-900 text-sm truncate">Proses Pengolahan</h4>
+              <p id="home-meta-3" class="text-[11px] font-semibold text-emerald-700 mt-0.5"></p>
             </div>
+            <span class="text-slate-400 group-hover:text-emerald-600 text-sm font-bold shrink-0">→</span>
           </button>
 
           <!-- Bab 4 -->
-          <button type="button" data-open-chapter="4" class="text-left p-5 rounded-2xl bg-white border border-slate-200 hover:border-emerald-400 hover:shadow-md transition flex items-start gap-4 group">
-            <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 font-extrabold text-lg flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition">
+          <button type="button" data-open-chapter="4" class="text-left p-4 rounded-2xl bg-white border border-slate-200 hover:border-emerald-400 hover:shadow-md transition flex items-center gap-3.5 group">
+            <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 font-extrabold text-base flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition">
               4
             </div>
             <div class="min-w-0 flex-1">
-              <div class="flex items-center justify-between gap-2">
-                <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">Bab 4: Sistem HACCP & CCP</h4>
-                <span class="text-emerald-600 text-sm font-bold shrink-0">→</span>
-              </div>
-              <p class="text-xs text-slate-500 mt-1">Analisis bahaya, titik kontrol kritis (CCP), batas kritis (CL), pemantauan, dan verifikasi.</p>
-              <p id="home-meta-4" class="text-[11px] font-semibold text-emerald-700 mt-2"></p>
+              <h4 class="font-bold text-slate-900 text-sm truncate">Sistem HACCP & CCP</h4>
+              <p id="home-meta-4" class="text-[11px] font-semibold text-emerald-700 mt-0.5"></p>
             </div>
+            <span class="text-slate-400 group-hover:text-emerald-600 text-sm font-bold shrink-0">→</span>
           </button>
 
           <!-- Bab 5 -->
-          <button type="button" data-open-chapter="5" class="text-left p-5 rounded-2xl bg-white border border-slate-200 hover:border-emerald-400 hover:shadow-md transition flex items-start gap-4 group sm:col-span-2">
-            <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 font-extrabold text-lg flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition">
+          <button type="button" data-open-chapter="5" class="text-left p-4 rounded-2xl bg-white border border-slate-200 hover:border-emerald-400 hover:shadow-md transition flex items-center gap-3.5 group sm:col-span-2">
+            <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 font-extrabold text-base flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition">
               5
             </div>
             <div class="min-w-0 flex-1">
-              <div class="flex items-center justify-between gap-2">
-                <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">Bab 5: Keselamatan & Kesehatan Kerja (K3)</h4>
-                <span class="text-emerald-600 text-sm font-bold shrink-0">→</span>
-              </div>
-              <p class="text-xs text-slate-500 mt-1">Pencegahan kecelakaan kerja, alat pelindung diri (APD), heatstroke, postur kerja, dan tanggap darurat.</p>
-              <p id="home-meta-5" class="text-[11px] font-semibold text-emerald-700 mt-2"></p>
+              <h4 class="font-bold text-slate-900 text-sm truncate">Keselamatan & Kesehatan Kerja (K3)</h4>
+              <p id="home-meta-5" class="text-[11px] font-semibold text-emerald-700 mt-0.5"></p>
             </div>
+            <span class="text-slate-400 group-hover:text-emerald-600 text-sm font-bold shrink-0">→</span>
           </button>
         </div>
       </div>
 
-      <!-- Panduan Singkat -->
-      <div class="rounded-2xl bg-white border border-slate-200 p-4 sm:p-5 space-y-2">
-        <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Panduan Penggunaan</h4>
-        <ol class="text-xs text-slate-600 space-y-1.5 list-decimal list-inside leading-relaxed">
-          <li>Pilih salah satu bab di atas, lalu centang kosakata yang hendak dipelajari atau gunakan tombol <strong>Pilih 30 Acak</strong>.</li>
-          <li>Pada mode <strong>Flashcard</strong>, ketuk kartu untuk melihat bacaan dan arti. Geser ke <strong>kanan</strong> bila sudah hafal, atau ke <strong>kiri</strong> bila belum hafal.</li>
-          <li>Klik tombol <strong>💡 Penjelasan Sederhana</strong> pada kartu bertitik hijau, atau <strong>⚖️ Bedakan vs ...</strong> pada kartu bersinonim untuk membaca perbandingan arti dan contoh kalimat.</li>
-          <li>Setelah seluruh kartu selesai, pilih <strong>Ulang yang Belum Hafal</strong> atau lanjut ke <strong>Quiz Pilihan Ganda</strong>.</li>
-        </ol>
+      <!-- Keterangan Simbol Ringkas -->
+      <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[11px] font-semibold text-slate-500 pt-1">
+        <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span> Hafal</span>
+        <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-violet-400"></span> Ragu</span>
+        <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-400"></span> Belum</span>
+        <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Penjelasan</span>
+        <span>⚖️ Sinonim</span>
       </div>
     </section>
 
     <!-- ==================== VIEW 2: DAFTAR KOTOBA ==================== -->
     <section id="view-list" class="hidden view-enter space-y-4">
-      <!-- Banner Info Bab -->
-      <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 flex items-start gap-3">
-        <span class="text-xl shrink-0">📘</span>
-        <div class="min-w-0">
-          <p id="list-banner-title" class="text-xs font-bold text-emerald-900 leading-relaxed"></p>
-          <p class="text-[11px] text-emerald-700/85 mt-0.5">
-            Centang kosakata yang ingin dipelajari, atau gunakan <strong>Pilih 30 Acak</strong>. Baris bertema
-            <span class="font-bold text-blue-700">biru (PDF 2)</span> adalah tambahan dari PM 2020, dan tanda
-            <span class="font-bold text-indigo-700">⚖️</span> berarti memiliki perbandingan sinonim/nuansa.
-          </p>
-        </div>
-      </div>
-
-      <!-- Kontrol Pencarian & Filter -->
+      <!-- Kontrol Pencarian & Pilih Rentang Nomor -->
       <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-sm space-y-3">
         <div class="flex flex-col sm:flex-row gap-2.5">
           <input
             id="search-input"
             type="text"
-            placeholder="Cari nomor, kanji, hiragana, atau arti..."
-            class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition"
+            placeholder="Cari nomor, kanji, bacaan, atau arti..."
+            class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-slate-300 focus:bg-white transition"
           />
-          <div class="flex flex-wrap gap-1.5">
-            <button id="btn-filter-all" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white transition">Semua</button>
-            <button id="btn-filter-pdf1" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 transition">PDF 1</button>
-            <button id="btn-filter-pdf2" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 transition">PDF 2</button>
-            <button id="btn-filter-green" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-teal-50 text-teal-700 border border-teal-200 transition">💡 Penjelasan</button>
-            <button id="btn-filter-nuance" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 transition">⚖️ Sinonim</button>
+          <!-- Pilih Rentang Nomor (Auto Checklist) -->
+          <div class="flex flex-wrap items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5">
+            <span class="text-[11px] font-semibold text-slate-500 whitespace-nowrap">Rentang No:</span>
+            <input
+              id="range-from"
+              type="text"
+              inputmode="text"
+              placeholder="34"
+              aria-label="Dari nomor"
+              class="w-14 px-2 py-1 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 text-center focus:outline-none focus:ring-2 focus:ring-slate-300"
+            />
+            <span class="text-xs font-bold text-slate-400">–</span>
+            <input
+              id="range-to"
+              type="text"
+              inputmode="text"
+              placeholder="50"
+              aria-label="Sampai nomor"
+              class="w-14 px-2 py-1 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 text-center focus:outline-none focus:ring-2 focus:ring-slate-300"
+            />
+            <button id="btn-range-apply" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-semibold transition whitespace-nowrap">
+              ✓ Centang
+            </button>
+            <button id="btn-range-add" type="button" class="px-2 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 text-[11px] font-semibold transition whitespace-nowrap" title="Tambahkan rentang ke centang yang sudah ada">
+              + Tambah
+            </button>
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
-          <div class="flex flex-wrap gap-2">
-            <button id="btn-select-all" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold bg-amber-50 text-amber-700 border border-amber-200/80">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+              Hafal: <span id="count-mastery-gold">0</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold bg-violet-50 text-violet-700 border border-violet-200/80">
+              <span class="w-1.5 h-1.5 rounded-full bg-violet-400"></span>
+              Ragu: <span id="count-mastery-purple">0</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold bg-rose-50 text-rose-700 border border-rose-200/80">
+              <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
+              Belum: <span id="count-mastery-red">0</span>
+            </span>
+            <span class="text-slate-400 font-medium pl-0.5">Ketuk nomor untuk mengubah tanda.</span>
+          </div>
+          <span id="range-status" class="hidden font-semibold text-slate-600 bg-slate-100 border border-slate-200 px-2.5 py-0.5 rounded-full"></span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-slate-100">
+          <div class="flex flex-wrap gap-1.5">
+            <button id="btn-select-all" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 transition">
               Pilih Semua
             </button>
-            <button id="btn-clear-all" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
-              Hapus Centang
+            <button id="btn-clear-all" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 transition">
+              Reset
             </button>
-            <button id="btn-random-30" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-800 border border-amber-200 transition">
-              🎲 Pilih 30 Acak
+            <button id="btn-random-30" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 transition">
+              30 Acak
             </button>
           </div>
-          <span id="selected-count-text" class="text-xs font-bold text-emerald-700">0 dipilih</span>
+          <span id="selected-count-text" class="text-xs font-semibold text-slate-500">0 dipilih</span>
         </div>
       </div>
 
       <!-- Pesan Error / Info -->
-      <div id="list-error" class="hidden rounded-xl bg-rose-50 border border-rose-200 text-rose-700 px-4 py-2.5 text-xs font-bold"></div>
+      <div id="list-error" class="hidden rounded-xl bg-rose-50 border border-rose-200 text-rose-700 px-4 py-2.5 text-xs font-semibold"></div>
 
       <!-- Tombol Mulai Belajar -->
       <div class="flex flex-col sm:flex-row gap-2.5">
-        <button id="btn-start-flashcard" type="button" class="flex-1 py-3 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-sm transition">
-          ▶ Mulai Flashcard
+        <button id="btn-start-flashcard" type="button" class="flex-1 py-3 px-5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm shadow-sm transition">
+          ▶ Flashcard
         </button>
-        <button id="btn-start-quiz-direct" type="button" class="sm:w-auto py-3 px-5 rounded-2xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 font-bold text-sm transition">
-          📝 Langsung Quiz
+        <button id="btn-start-quiz-direct" type="button" class="sm:w-auto py-3 px-5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-semibold text-sm transition">
+          Quiz
         </button>
       </div>
 
@@ -294,7 +295,7 @@
             <thead class="sticky top-0 z-10 bg-slate-100 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
               <tr>
                 <th class="py-2.5 px-3 w-10 text-center">✓</th>
-                <th class="py-2.5 px-2.5 w-16">No</th>
+                <th class="py-2.5 px-2.5 w-20">No</th>
                 <th class="py-2.5 px-3">Kanji</th>
                 <th class="py-2.5 px-3">Bacaan</th>
                 <th class="py-2.5 px-3">Arti</th>
@@ -307,66 +308,68 @@
     </section>
 
     <!-- ==================== VIEW 3: FLASHCARD ==================== -->
-    <section id="view-flashcard" class="hidden view-enter space-y-5">
-      <!-- Bar Atas Flashcard -->
+    <section id="view-flashcard" class="hidden view-enter max-w-md mx-auto space-y-4">
+      <!-- Bar Atas Flashcard (Satu Warna Minimalis) -->
       <div class="flex items-center justify-between gap-2">
-        <button id="btn-fc-to-list" type="button" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-xs font-bold text-slate-700 transition">
+        <button id="btn-fc-to-list" type="button" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition">
           ← Daftar
         </button>
-        <div class="flex items-center gap-2 text-xs font-bold">
-          <span class="px-2.5 py-1 rounded-full bg-slate-200/80 text-slate-700" id="fc-progress-text">1 / 10</span>
-          <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700">✓ <span id="fc-known-count">0</span></span>
-          <span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-700">✗ <span id="fc-unknown-count">0</span></span>
+        <div class="flex items-center gap-3 text-xs font-semibold text-slate-500">
+          <span class="text-slate-900 font-bold" id="fc-progress-text">1 / 10</span>
+          <span class="text-slate-300">|</span>
+          <span>★ <span id="fc-known-count">0</span></span>
+          <span>? <span id="fc-unsure-count">0</span></span>
+          <span>! <span id="fc-unknown-count">0</span></span>
         </div>
       </div>
 
       <!-- Progress Bar -->
-      <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
-        <div id="fc-progress-bar" class="h-full bg-emerald-600 transition-all duration-300" style="width: 0%;"></div>
+      <div class="w-full h-1.5 rounded-full bg-slate-200 overflow-hidden">
+        <div id="fc-progress-bar" class="h-full bg-slate-800 transition-all duration-300" style="width: 0%;"></div>
       </div>
 
       <!-- Area Kartu Swipeable -->
-      <div class="relative max-w-md mx-auto pt-1 pb-2">
+      <div class="relative pt-1">
         <!-- Indikator Geser -->
-        <div id="badge-swipe-known" class="swipe-badge opacity-0 absolute top-5 left-5 z-20 px-3 py-1 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-700 font-extrabold text-xs -rotate-12 shadow">
-          HAFAL ✓
+        <div id="badge-swipe-known" class="swipe-badge opacity-0 absolute top-4 left-4 z-20 px-2.5 py-1 rounded-lg border border-slate-900 bg-slate-900 text-white font-bold text-[11px] -rotate-12 shadow-sm">
+          HAFAL
         </div>
-        <div id="badge-swipe-unknown" class="swipe-badge opacity-0 absolute top-5 right-5 z-20 px-3 py-1 rounded-xl border-2 border-rose-500 bg-rose-50 text-rose-700 font-extrabold text-xs rotate-12 shadow">
-          BELUM ✗
+        <div id="badge-swipe-unknown" class="swipe-badge opacity-0 absolute top-4 right-4 z-20 px-2.5 py-1 rounded-lg border border-slate-400 bg-white text-slate-700 font-bold text-[11px] rotate-12 shadow-sm">
+          BELUM
         </div>
 
         <div id="swipe-wrapper" class="card-scene select-none">
           <div id="flashcard-inner" class="card-inner">
             <!-- Front -->
-            <div id="fc-face-front" class="card-face bg-white border-2 border-slate-200 shadow-lg p-6 text-center">
-              <div class="absolute top-4 left-4 flex items-center gap-1.5">
-                <span class="text-xs font-bold text-slate-400" id="fc-no-badge">#1</span>
-                <span id="fc-front-source" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">PDF 1</span>
+            <div id="fc-face-front" class="card-face bg-white border border-slate-200 shadow-sm p-6 sm:p-8 text-center">
+              <div class="absolute top-4 left-4 flex items-center gap-2">
+                <span class="text-xs font-semibold text-slate-400" id="fc-no-badge">#1</span>
+                <span id="fc-front-source" class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-500">PDF 1</span>
               </div>
               <div class="absolute top-4 right-4 flex items-center gap-1.5">
-                <span id="fc-nuance-dot-front" class="hidden text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700" title="Ada perbandingan kanji/sinonim">⚖️</span>
-                <span id="fc-green-dot-front" class="hidden w-3 h-3 rounded-full bg-emerald-500" title="Ada penjelasan sederhana"></span>
+                <span id="fc-nuance-dot-front" class="hidden text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-600" title="Ada perbandingan kanji/sinonim">⚖️</span>
+                <span id="fc-green-dot-front" class="hidden w-2 h-2 rounded-full bg-slate-400" title="Ada penjelasan sederhana"></span>
               </div>
               <div id="fc-front-text" class="jp-font text-3xl sm:text-5xl font-bold text-slate-900 leading-snug break-words max-w-full">正しい</div>
-              <p class="text-xs text-slate-400 font-medium mt-6">Ketuk kartu untuk melihat bacaan & arti</p>
+              <p class="text-[11px] text-slate-400 font-medium mt-5">Ketuk untuk membalik</p>
             </div>
 
             <!-- Back -->
-            <div id="fc-face-back" class="card-face card-back bg-emerald-50 border-2 border-emerald-300 shadow-lg p-6 text-center">
-              <div class="absolute top-4 left-4 flex items-center gap-1.5">
-                <span class="text-xs font-bold text-emerald-600/70" id="fc-no-badge-back">#1</span>
-                <span id="fc-back-source" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-200/70 text-emerald-800">PDF 1</span>
+            <div id="fc-face-back" class="card-face card-back bg-slate-50 border border-slate-300 shadow-sm p-6 sm:p-8 text-center overflow-y-auto">
+              <div class="absolute top-4 left-4 flex items-center gap-2">
+                <span class="text-xs font-semibold text-slate-400" id="fc-no-badge-back">#1</span>
+                <span id="fc-back-source" class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-slate-200/70 text-slate-600">PDF 1</span>
               </div>
-              <div id="fc-back-kana" class="jp-font text-xl sm:text-3xl font-bold text-emerald-700 break-words max-w-full">ただしい</div>
-              <div id="fc-back-divider" class="w-12 h-0.5 bg-emerald-200 my-3.5 rounded-full"></div>
-              <div id="fc-back-meaning" class="text-lg sm:text-2xl font-extrabold text-slate-900 break-words max-w-full">Yang Benar</div>
-              <p id="fc-back-nuance-hint" class="hidden mt-2 text-[11px] font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 px-3 py-1 rounded-full jp-font max-w-full truncate"></p>
+              <div id="fc-back-kana" class="jp-font text-xl sm:text-2xl font-semibold text-slate-600 break-words max-w-full">ただしい</div>
+              <div id="fc-back-divider" class="w-10 h-px bg-slate-300 my-3.5 rounded-full"></div>
+              <div id="fc-back-meaning" class="text-lg sm:text-2xl font-extrabold text-slate-900 leading-snug max-w-full break-words">Yang Benar</div>
+              <p id="fc-back-nuance-hint" class="hidden text-[11px] font-medium text-slate-600 jp-font mt-3 px-2.5 py-1 rounded-lg bg-white border border-slate-200 max-w-full"></p>
               <div class="flex flex-wrap items-center justify-center gap-2 mt-4">
-                <button id="btn-baby-info" type="button" class="hidden px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
-                  💡 Penjelasan Sederhana
+                <button id="btn-baby-info" type="button" class="hidden px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs font-semibold transition">
+                  💡 Penjelasan
                 </button>
-                <button id="btn-nuance-info" type="button" class="hidden px-4 py-2 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">
-                  ⚖️ Bedakan Nuansa
+                <button id="btn-nuance-info" type="button" class="hidden px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs font-semibold transition">
+                  ⚖️ Bedakan
                 </button>
               </div>
             </div>
@@ -374,62 +377,105 @@
         </div>
       </div>
 
-      <!-- Tombol Kontrol Flashcard -->
-      <div class="max-w-md mx-auto grid grid-cols-4 gap-2">
-        <button id="btn-fc-back" type="button" class="py-3 rounded-2xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold text-xs shadow-sm transition disabled:opacity-40">
-          ↩ Back
-        </button>
-        <button id="btn-fc-unknown" type="button" class="py-3 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-xs shadow-sm transition">
+      <!-- Notifikasi Acak Ringkas -->
+      <div id="fc-toast" class="hidden text-center text-xs font-semibold px-3.5 py-2 rounded-xl bg-slate-900 text-white shadow-sm transition"></div>
+
+      <!-- Tombol Penilaian Utama (1 Baris Rapi, Tanpa Tumpukan) -->
+      <div class="grid grid-cols-3 gap-2.5 pt-1">
+        <button id="btn-fc-unknown" type="button" class="py-3 px-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm transition">
           ← Belum
         </button>
-        <button id="btn-fc-flip" type="button" class="py-3 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs shadow-sm transition">
-          ↻ Balik
+        <button id="btn-fc-unsure" type="button" class="py-3 px-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm transition">
+          ? Ragu
         </button>
-        <button id="btn-fc-known" type="button" class="py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition">
+        <button id="btn-fc-known" type="button" class="py-3 px-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs sm:text-sm shadow-sm transition">
           Hafal →
         </button>
       </div>
 
-      <p class="text-center text-[11px] text-slate-400">
-        Tip: Geser kartu ke kiri/kanan atau gunakan tombol panah keyboard <kbd class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-600 font-semibold">←</kbd> / <kbd class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-600 font-semibold">→</kbd> dan <kbd class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-600 font-semibold">Spasi</kbd> untuk balik.
+      <!-- Aksi Sekunder Ringan (Back & Acak) -->
+      <div class="flex items-center justify-center gap-3">
+        <button id="btn-fc-back" type="button" class="px-3.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-200/70 font-semibold text-xs transition disabled:opacity-35 disabled:hover:bg-transparent">
+          ↩ Back
+        </button>
+        <span class="text-slate-300 text-xs">•</span>
+        <button id="btn-fc-shuffle" type="button" class="px-3.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-200/70 font-semibold text-xs transition disabled:opacity-35 disabled:hover:bg-transparent">
+          🔀 Acak
+        </button>
+      </div>
+
+      <p class="hidden sm:block text-center text-[11px] text-slate-400">
+        <kbd class="px-1.5 py-0.5 rounded bg-slate-200/80 text-slate-500 font-medium">Spasi</kbd> balik •
+        <kbd class="px-1.5 py-0.5 rounded bg-slate-200/80 text-slate-500 font-medium">←</kbd> Belum •
+        <kbd class="px-1.5 py-0.5 rounded bg-slate-200/80 text-slate-500 font-medium">↓</kbd> Ragu •
+        <kbd class="px-1.5 py-0.5 rounded bg-slate-200/80 text-slate-500 font-medium">→</kbd> Hafal
       </p>
     </section>
 
     <!-- ==================== VIEW 4: RINGKASAN SESI ==================== -->
-    <section id="view-summary" class="hidden view-enter max-w-md mx-auto space-y-5">
-      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 text-center space-y-4">
-        <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-3xl flex items-center justify-center">
-          🎉
-        </div>
-        <div>
-          <h2 class="text-xl font-extrabold text-slate-900">Sesi Flashcard Selesai!</h2>
-          <p id="summary-subtitle" class="text-xs text-slate-500 mt-1">Berikut rekap pencapaian hafalan Anda pada sesi ini.</p>
+    <section id="view-summary" class="hidden view-enter max-w-md mx-auto">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-7 text-center space-y-5">
+        <div class="space-y-2">
+          <div class="w-11 h-11 mx-auto rounded-full bg-slate-100 border border-slate-200 text-slate-700 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <h2 class="text-lg font-extrabold text-slate-900">Sesi Selesai</h2>
+          <p id="summary-subtitle" class="text-xs sm:text-sm text-slate-500 font-medium"></p>
         </div>
 
-        <div class="grid grid-cols-2 gap-3 pt-2">
-          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
-            <div id="sum-known" class="text-3xl font-extrabold text-emerald-700">0</div>
-            <div class="text-xs font-semibold text-emerald-800 mt-1">Sudah Hafal</div>
+        <!-- Ringkasan Statistik (Pastel Lembut & Bersih) -->
+        <div class="grid grid-cols-3 gap-2.5">
+          <div class="rounded-2xl bg-amber-50/60 border border-amber-200/70 p-3.5">
+            <div id="sum-known" class="text-2xl font-extrabold text-amber-700">0</div>
+            <div class="text-[11px] font-semibold text-amber-700/80 mt-1 inline-flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Hafal
+            </div>
           </div>
-          <div class="rounded-2xl bg-rose-50 border border-rose-200 p-4">
-            <div id="sum-unknown" class="text-3xl font-extrabold text-rose-600">0</div>
-            <div class="text-xs font-semibold text-rose-800 mt-1">Belum Hafal</div>
+          <div class="rounded-2xl bg-violet-50/60 border border-violet-200/70 p-3.5">
+            <div id="sum-unsure" class="text-2xl font-extrabold text-violet-700">0</div>
+            <div class="text-[11px] font-semibold text-violet-700/80 mt-1 inline-flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-violet-400"></span> Ragu
+            </div>
+          </div>
+          <div class="rounded-2xl bg-rose-50/60 border border-rose-200/70 p-3.5">
+            <div id="sum-unknown" class="text-2xl font-extrabold text-rose-700">0</div>
+            <div class="text-[11px] font-semibold text-rose-700/80 mt-1 inline-flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span> Belum
+            </div>
           </div>
         </div>
 
-        <div class="space-y-2.5 pt-2">
-          <button id="btn-retry-unknown" type="button" class="w-full py-3 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-extrabold text-sm shadow-sm transition">
-            🔁 Ulang yang Belum Hafal Saja
+        <!-- Opsi Ulangi (Teratur 2 kolom, tidak menumpuk) -->
+        <div id="summary-retry-group" class="grid grid-cols-2 gap-2">
+          <button id="btn-retry-unknown" type="button" class="py-2.5 px-3 rounded-xl bg-rose-50/70 hover:bg-rose-100/80 border border-rose-200/90 text-rose-700 font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 transition">
+            <span class="w-1.5 h-1.5 rounded-full bg-rose-400 shrink-0"></span>
+            <span id="retry-unknown-label">Ulang Belum</span>
           </button>
-          <button id="btn-go-quiz" type="button" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-sm transition">
-            📝 Lanjut ke Quiz
+          <button id="btn-retry-unsure" type="button" class="hidden py-2.5 px-3 rounded-xl bg-violet-50/70 hover:bg-violet-100/80 border border-violet-200/90 text-violet-700 font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 transition">
+            <span class="w-1.5 h-1.5 rounded-full bg-violet-400 shrink-0"></span>
+            <span id="retry-unsure-label">Ulang Ragu</span>
           </button>
-          <button id="btn-restart-all" type="button" class="w-full py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition">
-            ↻ Ulang Semua Kartu Sesi Ini
+          <button id="btn-retry-both" type="button" class="hidden col-span-2 py-2.5 px-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-semibold text-xs transition">
+            Ulang Keduanya
           </button>
-          <button id="btn-sum-to-list" type="button" class="w-full py-2.5 rounded-2xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-xs transition">
-            ← Kembali ke Daftar Kotoba
+        </div>
+
+        <!-- Aksi Utama & Tautan Sekunder -->
+        <div class="space-y-3 pt-1">
+          <button id="btn-go-quiz" type="button" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm shadow-sm transition">
+            Lanjut Quiz →
           </button>
+          <div class="flex items-center justify-center gap-3">
+            <button id="btn-restart-all" type="button" class="px-3 py-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 font-semibold text-xs transition">
+              ↻ Ulang Semua
+            </button>
+            <span class="text-slate-300 text-xs">•</span>
+            <button id="btn-sum-to-list" type="button" class="px-3 py-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 font-semibold text-xs transition">
+              ← Daftar
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -460,7 +506,7 @@
           <div id="quiz-question" class="jp-font text-3xl sm:text-4xl font-bold text-slate-900 break-words">正しい</div>
           <div id="quiz-kana-hint" class="jp-font text-sm font-semibold text-emerald-700"></div>
           <button id="btn-quiz-hint" type="button" class="text-[11px] font-bold text-slate-500 hover:text-emerald-700 underline transition">
-            Tampilkan bacaan (hiragana)
+            Tampilkan bacaan
           </button>
         </div>
 
@@ -485,7 +531,7 @@
             ↻ Ulang Quiz
           </button>
           <button id="btn-quiz-done-list" type="button" class="w-full py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition">
-            ← Kembali ke Daftar Kotoba
+            ← Kembali ke Daftar
           </button>
         </div>
       </div>
@@ -495,7 +541,7 @@
 
   <!-- Footer -->
   <footer class="py-4 text-center text-[11px] text-slate-400">
-    Kotoba SSW Pengolahan Makanan • Bab 1–5 (PDF 1 Hijau + PDF 2 PM 2020 Biru)
+    Kotoba SSW Pengolahan Makanan • Bab 1–5
   </footer>
 
   <!-- ==================== MODAL: PENJELASAN SEDERHANA ==================== -->
@@ -1605,31 +1651,26 @@
       1: {
         title: "Kotoba SSW Bab 1",
         subtitle: "Dasar Keamanan Pangan",
-        banner: "Data PDF 1 (hijau) telah dielaborasi dengan tambahan PDF 2 (biru) PM 2020; pergeseran hiragana nomor 8–22 serta ejaan kanji sudah disempurnakan.",
         data: KOTOBA_BAB1
       },
       2: {
         title: "Kotoba SSW Bab 2",
         subtitle: "Manajemen Kebersihan",
-        banner: "Data PDF 1 (hijau) telah dielaborasi dengan tambahan PDF 2 (biru) PM 2020; ejaan dan kanji (seperti 非汚染区, 虫, 洗浄装置) sudah diperbaiki.",
         data: KOTOBA_BAB2
       },
       3: {
         title: "Kotoba SSW Bab 3",
         subtitle: "Proses Pengolahan",
-        banner: "Data PDF 1 (hijau) telah dielaborasi dengan tambahan PDF 2 (biru) PM 2020; istilah seperti 中心温度, X線異物検出器, dan pemisahan 郵送時 vs 輸送時 sudah diperbarui.",
         data: KOTOBA_BAB3
       },
       4: {
         title: "Kotoba SSW Bab 4",
         subtitle: "Sistem HACCP & Prinsip CCP",
-        banner: "Data PDF 1 (hijau) telah dielaborasi dengan tambahan PDF 2 (biru) PM 2020; ejaan kanji (seperti 硬質プラスチック, 記録維持管理) dan arti sudah dirapikan.",
         data: KOTOBA_BAB4
       },
       5: {
         title: "Kotoba SSW Bab 5",
         subtitle: "Keselamatan & Kesehatan Kerja (K3)",
-        banner: "Data PDF 1 (hijau) telah dielaborasi dengan tambahan PDF 2 (biru) PM 2020; ejaan dan kanji (seperti 傷, 照度, 保護帽, 避難する) sudah disempurnakan.",
         data: KOTOBA_BAB5
       }
     };
@@ -1974,19 +2015,23 @@
     }
 
     // ==================== STATE APLIKASI ====================
+    const MASTERY_STORAGE_KEY = 'kotoba_ssw_mastery_v1';
+    let masteryMap = {}; // { [chapter]: { [noStr]: 'hafal' | 'ragu' | 'belum' } }
+
     let currentChapter = 1;
     let activeData = CHAPTERS[1].data;
     let selectedNos = new Set(activeData.map(k => k.no));
-    let currentFilter = 'all'; // 'all' | 'pdf1' | 'pdf2' | 'green' | 'nuance'
     let searchQuery = '';
 
     // State Flashcard
     let fcDeck = [];
     let fcIndex = 0;
-    let fcHistory = []; // { index, status: 'known' | 'unknown' }
+    let fcHistory = []; // { index, no, status: 'known' | 'unsure' | 'unknown', prevMastery }
     let fcKnownSet = new Set();
+    let fcUnsureSet = new Set();
     let fcUnknownSet = new Set();
     let isFlipped = false;
+    let fcToastTimer = null;
 
     // State Swipe / Drag
     let dragActive = false;
@@ -2023,7 +2068,7 @@
       $('btn-header-home').classList.toggle('hidden', isHome);
       $('header-badge').classList.toggle('hidden', isHome);
       if (isHome) {
-        $('header-subtitle').textContent = 'Pilih bab untuk mulai belajar';
+        $('header-subtitle').textContent = 'Pilih bab';
       } else {
         const ch = CHAPTERS[currentChapter];
         $('header-subtitle').textContent = `${ch.title} • ${ch.subtitle}`;
@@ -2047,16 +2092,208 @@
       badge.textContent = `${selectedNos.size} dipilih`;
     }
 
+    // ==================== PENANDA HAFALAN (EMAS / UNGU / MERAH) ====================
+    function loadMastery() {
+      try {
+        const raw = localStorage.getItem(MASTERY_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        masteryMap = (parsed && typeof parsed === 'object') ? parsed : {};
+      } catch (e) {
+        masteryMap = {};
+      }
+    }
+
+    function saveMastery() {
+      try {
+        localStorage.setItem(MASTERY_STORAGE_KEY, JSON.stringify(masteryMap));
+      } catch (e) {
+        // Abaikan bila penyimpanan browser dibatasi
+      }
+    }
+
+    function getItemMastery(no, chNum = currentChapter) {
+      const chMap = masteryMap[String(chNum)];
+      return (chMap && chMap[String(no)]) ? chMap[String(no)] : 'belum';
+    }
+
+    function setItemMastery(no, status, chNum = currentChapter) {
+      const chKey = String(chNum);
+      const noKey = String(no);
+      if (!masteryMap[chKey]) masteryMap[chKey] = {};
+      if (!status || status === 'belum') {
+        delete masteryMap[chKey][noKey];
+      } else {
+        masteryMap[chKey][noKey] = status;
+      }
+      saveMastery();
+      updateHomeCounts();
+    }
+
+    function cycleItemMastery(no) {
+      const cur = getItemMastery(no);
+      let next = 'belum';
+      if (cur === 'belum') next = 'hafal';
+      else if (cur === 'hafal') next = 'ragu';
+      else next = 'belum';
+      setItemMastery(no, next);
+      return next;
+    }
+
+    function getMasteryBadgeClass(status) {
+      if (status === 'hafal') {
+        return 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200/80';
+      }
+      if (status === 'ragu') {
+        return 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-violet-50 text-violet-700 border border-violet-200/80';
+      }
+      return 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200/80';
+    }
+
+    function getMasteryText(no, status) {
+      if (status === 'hafal') return `★ ${no}`;
+      if (status === 'ragu') return `? ${no}`;
+      if (status === 'belum') return `! ${no}`;
+      return String(no);
+    }
+
+    function updateMasteryCountsUI() {
+      let gold = 0;
+      let purple = 0;
+      let red = 0;
+      activeData.forEach(item => {
+        const s = getItemMastery(item.no);
+        if (s === 'hafal') gold++;
+        else if (s === 'ragu') purple++;
+        else if (s === 'belum') red++;
+      });
+      $('count-mastery-gold').textContent = gold;
+      $('count-mastery-purple').textContent = purple;
+      $('count-mastery-red').textContent = red;
+    }
+
+    // ==================== PILIH RENTANG NOMOR ====================
+    function parseRangeToken(raw) {
+      const s = String(raw || '').trim();
+      if (!s) return null;
+      const blueMatch = s.match(/^[pP]\s*(\d+)$/);
+      if (blueMatch) return { type: 'blue', num: parseInt(blueMatch[1], 10) };
+      const numMatch = s.match(/^(\d+)\s*[a-zA-Z]?$/);
+      if (numMatch) return { type: 'num', num: parseInt(numMatch[1], 10) };
+      return null;
+    }
+
+    function itemMatchesToken(item, token) {
+      const str = String(item.no);
+      if (token.type === 'blue') {
+        const m = str.match(/^[pP](\d+)$/);
+        return Boolean(m && parseInt(m[1], 10) === token.num);
+      }
+      const m = str.match(/^(\d+)/);
+      return Boolean(m && item.source !== 'blue' && parseInt(m[1], 10) === token.num);
+    }
+
+    function getRangeMatches(fromRaw, toRaw) {
+      const hasFrom = String(fromRaw || '').trim() !== '';
+      const hasTo = String(toRaw || '').trim() !== '';
+      if (!hasFrom && !hasTo) return { error: 'Masukkan nomor awal dan akhir (contoh: 34–50).' };
+
+      const tokA = parseRangeToken(hasFrom ? fromRaw : toRaw);
+      const tokB = parseRangeToken(hasTo ? toRaw : fromRaw);
+      if (!tokA || !tokB) {
+        return { error: 'Format nomor tidak valid (contoh: 34 atau P10).' };
+      }
+
+      if (tokA.type === tokB.type) {
+        const min = Math.min(tokA.num, tokB.num);
+        const max = Math.max(tokA.num, tokB.num);
+        const items = activeData.filter(item => {
+          const str = String(item.no);
+          if (tokA.type === 'blue') {
+            const m = str.match(/^[pP](\d+)$/);
+            if (!m) return false;
+            const n = parseInt(m[1], 10);
+            return n >= min && n <= max;
+          }
+          if (item.source === 'blue') return false;
+          const m = str.match(/^(\d+)/);
+          if (!m) return false;
+          const n = parseInt(m[1], 10);
+          return n >= min && n <= max;
+        });
+        const prefix = tokA.type === 'blue' ? 'P' : '';
+        const label = min === max ? `${prefix}${min}` : `${prefix}${min}–${prefix}${max}`;
+        return { items, label };
+      }
+
+      // Rentang lintas sumber (mis. 100 sampai P20) berdasarkan urutan daftar
+      const startIdx = activeData.findIndex(item => itemMatchesToken(item, tokA));
+      let endIdx = -1;
+      for (let i = activeData.length - 1; i >= 0; i--) {
+        if (itemMatchesToken(activeData[i], tokB)) {
+          endIdx = i;
+          break;
+        }
+      }
+      if (startIdx === -1 || endIdx === -1) {
+        return { error: 'Nomor tidak ditemukan pada bab ini.' };
+      }
+      const lo = Math.min(startIdx, endIdx);
+      const hi = Math.max(startIdx, endIdx);
+      return {
+        items: activeData.slice(lo, hi + 1),
+        label: `${String(fromRaw).trim()}–${String(toRaw).trim()}`
+      };
+    }
+
+    function applyRangeSelection(mode) {
+      const fromVal = $('range-from').value;
+      const toVal = $('range-to').value;
+      const result = getRangeMatches(fromVal, toVal);
+      const statusEl = $('range-status');
+
+      if (result.error) {
+        showListError(result.error);
+        statusEl.classList.add('hidden');
+        return;
+      }
+      if (result.items.length === 0) {
+        showListError(`Rentang ${result.label} tidak ditemukan.`);
+        statusEl.classList.add('hidden');
+        return;
+      }
+
+      if (mode === 'replace') {
+        selectedNos = new Set(result.items.map(k => k.no));
+      } else {
+        result.items.forEach(k => selectedNos.add(k.no));
+      }
+
+      showListError('');
+      statusEl.textContent = mode === 'replace'
+        ? `✓ ${result.items.length} kata (${result.label})`
+        : `+ ${result.items.length} kata (${result.label})`;
+      statusEl.classList.remove('hidden');
+      renderList();
+    }
+
+    function showFcToast(msg) {
+      const el = $('fc-toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      if (fcToastTimer) clearTimeout(fcToastTimer);
+      fcToastTimer = setTimeout(() => {
+        el.classList.add('hidden');
+      }, 2200);
+    }
+
     function updateHomeCounts() {
       Object.keys(CHAPTERS).forEach(num => {
         const list = CHAPTERS[num].data;
-        const pdf2Count = list.filter(k => k.source === 'blue').length;
-        const greenCount = list.filter(k => k.green).length;
-        const nuanceCount = list.filter(k => k.nuance).length;
+        const goldCount = list.filter(k => getItemMastery(k.no, num) === 'hafal').length;
         const el = $(`home-meta-${num}`);
         if (el) {
-          const nuanceText = nuanceCount > 0 ? ` • ${nuanceCount} sinonim` : '';
-          el.textContent = `${list.length} kosakata (+${pdf2Count} PDF 2) • ${greenCount} penjelasan${nuanceText}`;
+          const goldText = goldCount > 0 ? ` • ★ ${goldCount}` : '';
+          el.textContent = `${list.length} kata${goldText}`;
         }
       });
     }
@@ -2067,47 +2304,15 @@
       currentChapter = chNum;
       activeData = ch.data;
       selectedNos = new Set(activeData.map(k => k.no));
-      currentFilter = 'all';
       searchQuery = '';
       $('search-input').value = '';
+      $('range-from').value = '';
+      $('range-to').value = '';
+      $('range-status').classList.add('hidden');
       showListError('');
-      $('list-banner-title').textContent = ch.banner;
 
-      const pdf1Count = activeData.filter(k => k.source !== 'blue').length;
-      const pdf2Count = activeData.filter(k => k.source === 'blue').length;
-      const greenCount = activeData.filter(k => k.green).length;
-      const nuanceCount = activeData.filter(k => k.nuance).length;
-
-      $('btn-filter-all').textContent = `Semua (${activeData.length})`;
-      $('btn-filter-pdf1').textContent = `PDF 1 (${pdf1Count})`;
-      $('btn-filter-pdf2').textContent = `PDF 2 (${pdf2Count})`;
-      $('btn-filter-green').textContent = `💡 Penjelasan (${greenCount})`;
-      $('btn-filter-nuance').textContent = `⚖️ Sinonim (${nuanceCount})`;
-      $('btn-filter-nuance').classList.toggle('hidden', nuanceCount === 0);
-
-      setFilterButtonStyles('all');
       renderList();
       showView('view-list');
-    }
-
-    function setFilterButtonStyles(mode) {
-      $('btn-filter-all').className = mode === 'all'
-        ? 'px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white transition'
-        : 'px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 transition';
-      $('btn-filter-pdf1').className = mode === 'pdf1'
-        ? 'px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-600 text-white transition'
-        : 'px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 transition';
-      $('btn-filter-pdf2').className = mode === 'pdf2'
-        ? 'px-3 py-2 rounded-xl text-xs font-semibold bg-blue-600 text-white transition'
-        : 'px-3 py-2 rounded-xl text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 transition';
-      $('btn-filter-green').className = mode === 'green'
-        ? 'px-3 py-2 rounded-xl text-xs font-semibold bg-teal-600 text-white transition'
-        : 'px-3 py-2 rounded-xl text-xs font-semibold bg-teal-50 text-teal-700 border border-teal-200 transition';
-      const nuanceHidden = $('btn-filter-nuance').classList.contains('hidden');
-      $('btn-filter-nuance').className = mode === 'nuance'
-        ? 'px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition'
-        : 'px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 transition';
-      if (nuanceHidden) $('btn-filter-nuance').classList.add('hidden');
     }
 
     // ==================== RENDER LIST ====================
@@ -2117,13 +2322,17 @@
 
       const q = searchQuery.trim().toLowerCase();
       const filtered = activeData.filter(item => {
-        const isBlue = item.source === 'blue';
-        if (currentFilter === 'pdf1' && isBlue) return false;
-        if (currentFilter === 'pdf2' && !isBlue) return false;
-        if (currentFilter === 'green' && !item.green) return false;
-        if (currentFilter === 'nuance' && !item.nuance) return false;
         if (!q) return true;
-        const srcText = `${isBlue ? 'pdf 2 pdf2 biru' : 'pdf 1 pdf1 hijau'}${item.nuance ? ' sinonim nuansa beda' : ''}`;
+        const isBlue = item.source === 'blue';
+        const mastery = getItemMastery(item.no);
+        const masteryWords = mastery === 'hafal'
+          ? 'emas hafal banget'
+          : mastery === 'ragu'
+            ? 'ungu ragu masih ragu'
+            : mastery === 'belum'
+              ? 'merah belum hafal gatau'
+              : '';
+        const srcText = `${isBlue ? 'pdf 2 pdf2 biru' : 'pdf 1 pdf1 hijau'}${item.nuance ? ' sinonim nuansa beda' : ''} ${masteryWords}`;
         return (
           String(item.no).toLowerCase().includes(q) ||
           item.kanji.toLowerCase().includes(q) ||
@@ -2138,18 +2347,18 @@
         const td = document.createElement('td');
         td.colSpan = 5;
         td.className = 'py-10 text-center text-xs text-slate-400 font-medium';
-        td.textContent = 'Tidak ada kosakata yang cocok dengan pencarian atau filter ini.';
+        td.textContent = 'Kosakata tidak ditemukan.';
         tr.appendChild(td);
         tbody.appendChild(tr);
       } else {
         filtered.forEach(item => {
-          const isBlue = item.source === 'blue';
           const isSelected = selectedNos.has(item.no);
+          const mastery = getItemMastery(item.no);
 
           const tr = document.createElement('tr');
-          tr.className = isBlue
-            ? (isSelected ? 'bg-blue-50/75 hover:bg-blue-100/70 cursor-pointer transition' : 'bg-blue-50/30 hover:bg-blue-50/60 cursor-pointer transition')
-            : (isSelected ? 'bg-emerald-50/50 hover:bg-emerald-50 cursor-pointer transition' : 'hover:bg-slate-50 cursor-pointer transition');
+          tr.className = isSelected
+            ? 'bg-slate-100/80 hover:bg-slate-100 cursor-pointer transition'
+            : 'hover:bg-slate-50 cursor-pointer transition';
 
           // Kolom Checkbox
           const tdCheck = document.createElement('td');
@@ -2157,29 +2366,34 @@
           const cb = document.createElement('input');
           cb.type = 'checkbox';
           cb.checked = isSelected;
-          cb.className = isBlue
-            ? 'w-4 h-4 rounded accent-blue-600 cursor-pointer'
-            : 'w-4 h-4 rounded accent-emerald-600 cursor-pointer';
+          cb.className = 'w-4 h-4 rounded accent-slate-800 cursor-pointer';
           cb.addEventListener('click', (e) => {
             e.stopPropagation();
             if (cb.checked) selectedNos.add(item.no);
             else selectedNos.delete(item.no);
             updateSelectionUI();
-            tr.className = isBlue
-              ? (cb.checked ? 'bg-blue-50/75 hover:bg-blue-100/70 cursor-pointer transition' : 'bg-blue-50/30 hover:bg-blue-50/60 cursor-pointer transition')
-              : (cb.checked ? 'bg-emerald-50/50 hover:bg-emerald-50 cursor-pointer transition' : 'hover:bg-slate-50 cursor-pointer transition');
+            tr.className = cb.checked
+              ? 'bg-slate-100/80 hover:bg-slate-100 cursor-pointer transition'
+              : 'hover:bg-slate-50 cursor-pointer transition';
           });
           tdCheck.appendChild(cb);
 
-          // Kolom No + badge sumber
+          // Kolom No (bisa diklik untuk mengganti status Emas / Ungu / Merah)
           const tdNo = document.createElement('td');
           tdNo.className = 'py-2.5 px-2.5 whitespace-nowrap';
-          const noSpan = document.createElement('span');
-          noSpan.className = isBlue
-            ? 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700'
-            : 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
-          noSpan.textContent = String(item.no);
-          tdNo.appendChild(noSpan);
+          const noBtn = document.createElement('button');
+          noBtn.type = 'button';
+          noBtn.className = `${getMasteryBadgeClass(mastery)} cursor-pointer hover:brightness-95 active:scale-95 transition`;
+          noBtn.textContent = getMasteryText(item.no, mastery);
+          noBtn.title = 'Ubah tanda hafalan';
+          noBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const nextStatus = cycleItemMastery(item.no);
+            noBtn.className = `${getMasteryBadgeClass(nextStatus)} cursor-pointer hover:brightness-95 active:scale-95 transition`;
+            noBtn.textContent = getMasteryText(item.no, nextStatus);
+            updateMasteryCountsUI();
+          });
+          tdNo.appendChild(noBtn);
 
           // Kolom Kanji
           const tdKanji = document.createElement('td');
@@ -2188,9 +2402,7 @@
 
           // Kolom Bacaan
           const tdKana = document.createElement('td');
-          tdKana.className = isBlue
-            ? 'py-2.5 px-3 jp-font font-medium text-blue-700'
-            : 'py-2.5 px-3 jp-font font-medium text-emerald-700';
+          tdKana.className = 'py-2.5 px-3 jp-font font-medium text-slate-600';
           tdKana.textContent = item.kana;
 
           // Kolom Arti + dot penjelasan + badge sinonim
@@ -2232,9 +2444,9 @@
               cb.checked = true;
             }
             updateSelectionUI();
-            tr.className = isBlue
-              ? (cb.checked ? 'bg-blue-50/75 hover:bg-blue-100/70 cursor-pointer transition' : 'bg-blue-50/30 hover:bg-blue-50/60 cursor-pointer transition')
-              : (cb.checked ? 'bg-emerald-50/50 hover:bg-emerald-50 cursor-pointer transition' : 'hover:bg-slate-50 cursor-pointer transition');
+            tr.className = cb.checked
+              ? 'bg-slate-100/80 hover:bg-slate-100 cursor-pointer transition'
+              : 'hover:bg-slate-50 cursor-pointer transition';
           });
 
           tbody.appendChild(tr);
@@ -2242,6 +2454,7 @@
       }
 
       updateSelectionUI();
+      updateMasteryCountsUI();
     }
 
     function updateSelectionUI() {
@@ -2257,15 +2470,17 @@
     // ==================== FLASHCARD LOGIC ====================
     function startFlashcardSession(items) {
       if (!items || items.length === 0) {
-        showListError('Pilih minimal 1 kosakata terlebih dahulu sebelum memulai flashcard.');
+        showListError('Pilih minimal satu kosakata.');
         return;
       }
       fcDeck = [...items];
       fcIndex = 0;
       fcHistory = [];
       fcKnownSet = new Set();
+      fcUnsureSet = new Set();
       fcUnknownSet = new Set();
       isFlipped = false;
+      $('fc-toast').classList.add('hidden');
       showView('view-flashcard');
       renderCurrentCard();
     }
@@ -2287,37 +2502,17 @@
       // Progress & counts
       $('fc-progress-text').textContent = `${fcIndex + 1} / ${fcDeck.length}`;
       $('fc-known-count').textContent = fcKnownSet.size;
+      $('fc-unsure-count').textContent = fcUnsureSet.size;
       $('fc-unknown-count').textContent = fcUnknownSet.size;
       $('fc-progress-bar').style.width = `${Math.round((fcIndex / fcDeck.length) * 100)}%`;
       $('btn-fc-back').disabled = fcHistory.length === 0;
+      $('btn-fc-shuffle').disabled = (fcDeck.length - fcIndex) <= 1;
 
-      // Tema kartu depan & belakang berdasarkan sumber PDF
-      $('fc-face-front').className = isBlue
-        ? 'card-face bg-white border-2 border-blue-300 shadow-lg p-6 text-center'
-        : 'card-face bg-white border-2 border-slate-200 shadow-lg p-6 text-center';
-      $('fc-front-source').className = isBlue
-        ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700'
-        : 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
+      // Tema satu warna profesional (slate) pada kartu depan & belakang
       $('fc-front-source').textContent = isBlue ? 'PDF 2' : 'PDF 1';
-
-      $('fc-face-back').className = isBlue
-        ? 'card-face card-back bg-blue-50 border-2 border-blue-300 shadow-lg p-6 text-center'
-        : 'card-face card-back bg-emerald-50 border-2 border-emerald-300 shadow-lg p-6 text-center';
-      $('fc-no-badge-back').className = isBlue
-        ? 'text-xs font-bold text-blue-600/70'
-        : 'text-xs font-bold text-emerald-600/70';
-      $('fc-back-source').className = isBlue
-        ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-200/70 text-blue-800'
-        : 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-200/70 text-emerald-800';
       $('fc-back-source').textContent = isBlue ? 'PDF 2' : 'PDF 1';
-      $('fc-back-kana').className = isBlue
-        ? 'jp-font text-xl sm:text-3xl font-bold text-blue-700 break-words max-w-full'
-        : 'jp-font text-xl sm:text-3xl font-bold text-emerald-700 break-words max-w-full';
-      $('fc-back-divider').className = isBlue
-        ? 'w-12 h-0.5 bg-blue-200 my-3.5 rounded-full'
-        : 'w-12 h-0.5 bg-emerald-200 my-3.5 rounded-full';
 
-      // Depan: Kanji jika ada, jika tidak hiragana/katakana
+      // Depan: Kanji jika ada, jika tidak hiragana/katakana + nomor minimalis
       $('fc-front-text').textContent = item.kanji ? item.kanji : item.kana;
       $('fc-no-badge').textContent = `#${item.no}`;
       $('fc-no-badge-back').textContent = `#${item.no}`;
@@ -2354,21 +2549,55 @@
       inner.classList.toggle('is-flipped', isFlipped);
     }
 
+    // Mengacak sisa kartu yang belum dinilai (tidak mengulang kartu yang sudah selesai)
+    function shuffleRemainingDeck() {
+      const remainingCount = fcDeck.length - fcIndex;
+      if (remainingCount <= 1) return;
+
+      const done = fcDeck.slice(0, fcIndex);
+      const currentNo = fcDeck[fcIndex].no;
+      const shuffled = shuffle(fcDeck.slice(fcIndex));
+
+      // Usahakan kartu paling depan berganti agar perubahan langsung terasa
+      if (shuffled[0].no === currentNo) {
+        const swapIdx = 1 + Math.floor(Math.random() * (shuffled.length - 1));
+        [shuffled[0], shuffled[swapIdx]] = [shuffled[swapIdx], shuffled[0]];
+      }
+
+      fcDeck = [...done, ...shuffled];
+      renderCurrentCard();
+      showFcToast(`🔀 Sisa ${remainingCount} kartu diacak.`);
+    }
+
     function gradeCurrentCard(status) {
       if (fcIndex >= fcDeck.length) return;
       const item = fcDeck[fcIndex];
       const inner = $('flashcard-inner');
-      const dir = status === 'known' ? 1 : -1;
+      const prevMastery = getItemMastery(item.no);
 
       fcKnownSet.delete(item.no);
+      fcUnsureSet.delete(item.no);
       fcUnknownSet.delete(item.no);
-      if (status === 'known') fcKnownSet.add(item.no);
-      else fcUnknownSet.add(item.no);
+      if (status === 'known') {
+        fcKnownSet.add(item.no);
+        setItemMastery(item.no, 'hafal');
+      } else if (status === 'unsure') {
+        fcUnsureSet.add(item.no);
+        setItemMastery(item.no, 'ragu');
+      } else {
+        fcUnknownSet.add(item.no);
+        setItemMastery(item.no, 'belum');
+      }
 
-      fcHistory.push({ index: fcIndex, no: item.no, status });
+      fcHistory.push({ index: fcIndex, no: item.no, status, prevMastery });
 
       inner.style.transition = 'transform 0.28s ease-out, opacity 0.28s ease-out';
-      inner.style.transform = `translateX(${dir * 260}px) rotate(${dir * 12}deg)${isFlipped ? ' rotateY(180deg)' : ''}`;
+      if (status === 'unsure') {
+        inner.style.transform = `translateY(-130px) scale(0.95)${isFlipped ? ' rotateY(180deg)' : ''}`;
+      } else {
+        const dir = status === 'known' ? 1 : -1;
+        inner.style.transform = `translateX(${dir * 260}px) rotate(${dir * 12}deg)${isFlipped ? ' rotateY(180deg)' : ''}`;
+      }
       inner.style.opacity = '0';
 
       setTimeout(() => {
@@ -2388,7 +2617,9 @@
       if (fcHistory.length === 0) return;
       const last = fcHistory.pop();
       fcKnownSet.delete(last.no);
+      fcUnsureSet.delete(last.no);
       fcUnknownSet.delete(last.no);
+      setItemMastery(last.no, last.prevMastery || 'belum');
       fcIndex = last.index;
       renderCurrentCard();
     }
@@ -2396,15 +2627,40 @@
     // ==================== SUMMARY ====================
     function showSummary() {
       $('sum-known').textContent = fcKnownSet.size;
+      $('sum-unsure').textContent = fcUnsureSet.size;
       $('sum-unknown').textContent = fcUnknownSet.size;
-      const retryBtn = $('btn-retry-unknown');
-      if (fcUnknownSet.size === 0) {
-        retryBtn.classList.add('hidden');
-        $('summary-subtitle').textContent = 'Luar biasa! Seluruh kosakata pada sesi ini telah berhasil dihafalkan.';
+
+      const retryGroup = $('summary-retry-group');
+      const retryUnknownBtn = $('btn-retry-unknown');
+      const retryUnsureBtn = $('btn-retry-unsure');
+      const retryBothBtn = $('btn-retry-both');
+
+      const hasUnknown = fcUnknownSet.size > 0;
+      const hasUnsure = fcUnsureSet.size > 0;
+
+      retryGroup.classList.toggle('hidden', !hasUnknown && !hasUnsure);
+
+      retryUnknownBtn.classList.toggle('hidden', !hasUnknown);
+      retryUnknownBtn.classList.toggle('col-span-2', hasUnknown && !hasUnsure);
+      if (hasUnknown) {
+        $('retry-unknown-label').textContent = `Ulang Belum (${fcUnknownSet.size})`;
+      }
+
+      retryUnsureBtn.classList.toggle('hidden', !hasUnsure);
+      retryUnsureBtn.classList.toggle('col-span-2', hasUnsure && !hasUnknown);
+      if (hasUnsure) {
+        $('retry-unsure-label').textContent = `Ulang Ragu (${fcUnsureSet.size})`;
+      }
+
+      retryBothBtn.classList.toggle('hidden', !(hasUnknown && hasUnsure));
+      if (hasUnknown && hasUnsure) {
+        retryBothBtn.textContent = `Ulang Belum & Ragu (${fcUnknownSet.size + fcUnsureSet.size})`;
+      }
+
+      if (!hasUnknown && !hasUnsure) {
+        $('summary-subtitle').textContent = 'Seluruh kosakata telah dikuasai.';
       } else {
-        retryBtn.classList.remove('hidden');
-        retryBtn.textContent = `🔁 Ulang yang Belum Hafal Saja (${fcUnknownSet.size})`;
-        $('summary-subtitle').textContent = 'Pilih untuk mengulang kartu yang belum hafal atau lanjutkan ke quiz pilihan ganda.';
+        $('summary-subtitle').textContent = 'Pilih ulang kosakata atau lanjut ke kuis.';
       }
       showView('view-summary');
     }
@@ -2412,7 +2668,7 @@
     // ==================== QUIZ LOGIC ====================
     function startQuiz(items) {
       if (!items || items.length === 0) {
-        showListError('Pilih minimal 1 kosakata terlebih dahulu untuk memulai quiz.');
+        showListError('Pilih minimal satu kosakata.');
         return;
       }
       quizDeck = shuffle(items);
@@ -2484,11 +2740,11 @@
       if (isCorrect) {
         quizScore++;
         $('quiz-score').textContent = quizScore;
-        mainMsg.textContent = 'Jawaban tepat! Pertahankan fokus belajar Anda.';
+        mainMsg.textContent = 'Jawaban tepat.';
         fb.className = 'text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700';
       } else {
         clickedBtn.className = 'w-full text-left px-4 py-3 rounded-2xl border-2 border-rose-500 bg-rose-50 text-xs sm:text-sm font-bold text-rose-700';
-        mainMsg.textContent = `Kurang tepat. Arti yang benar adalah: "${correctMeaning}".`;
+        mainMsg.textContent = `Kurang tepat. Jawaban: "${correctMeaning}".`;
         fb.className = 'text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700';
       }
       fb.appendChild(mainMsg);
@@ -2513,10 +2769,10 @@
       $('quiz-progress-bar').style.width = '100%';
       $('quiz-final-score').textContent = `${quizScore} / ${quizDeck.length}`;
       const pct = Math.round((quizScore / quizDeck.length) * 100);
-      let msg = 'Terus ulangi kartu yang masih terasa sulit agar ingatan semakin kuat.';
-      if (pct === 100) msg = 'Sempurna! Seluruh soal berhasil dijawab dengan benar.';
-      else if (pct >= 80) msg = 'Hasil sangat baik! Pemahaman kosakata Anda sudah sangat mantap.';
-      else if (pct >= 60) msg = 'Cukup baik! Lakukan satu putaran flashcard lagi untuk menyempurnakan hafalan.';
+      let msg = 'Silakan berlatih kembali menggunakan flashcard.';
+      if (pct === 100) msg = 'Sempurna. Seluruh soal dijawab benar.';
+      else if (pct >= 80) msg = 'Sangat baik.';
+      else if (pct >= 60) msg = 'Cukup baik. Silakan ulangi materi yang belum dikuasai.';
       $('quiz-final-msg').textContent = msg;
     }
 
@@ -2569,49 +2825,32 @@
         });
       });
 
-      // Pencarian & Filter di Daftar Kotoba
+      // Pencarian & Pilih Rentang Nomor di Daftar Kotoba
       $('search-input').addEventListener('input', (e) => {
         searchQuery = e.target.value;
         renderList();
       });
 
-      $('btn-filter-all').addEventListener('click', () => {
-        currentFilter = 'all';
-        setFilterButtonStyles('all');
-        renderList();
-      });
-
-      $('btn-filter-pdf1').addEventListener('click', () => {
-        currentFilter = 'pdf1';
-        setFilterButtonStyles('pdf1');
-        renderList();
-      });
-
-      $('btn-filter-pdf2').addEventListener('click', () => {
-        currentFilter = 'pdf2';
-        setFilterButtonStyles('pdf2');
-        renderList();
-      });
-
-      $('btn-filter-green').addEventListener('click', () => {
-        currentFilter = 'green';
-        setFilterButtonStyles('green');
-        renderList();
-      });
-
-      $('btn-filter-nuance').addEventListener('click', () => {
-        currentFilter = 'nuance';
-        setFilterButtonStyles('nuance');
-        renderList();
+      $('btn-range-apply').addEventListener('click', () => applyRangeSelection('replace'));
+      $('btn-range-add').addEventListener('click', () => applyRangeSelection('add'));
+      ['range-from', 'range-to'].forEach(id => {
+        $(id).addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            applyRangeSelection('replace');
+          }
+        });
       });
 
       $('btn-select-all').addEventListener('click', () => {
         activeData.forEach(item => selectedNos.add(item.no));
+        $('range-status').classList.add('hidden');
         renderList();
       });
 
       $('btn-clear-all').addEventListener('click', () => {
         selectedNos.clear();
+        $('range-status').classList.add('hidden');
         renderList();
       });
 
@@ -2619,6 +2858,7 @@
         const count = Math.min(30, activeData.length);
         const picks = shuffle(activeData).slice(0, count);
         selectedNos = new Set(picks.map(k => k.no));
+        $('range-status').classList.add('hidden');
         renderList();
       });
 
@@ -2631,9 +2871,13 @@
       });
 
       // Kontrol Flashcard
-      $('btn-fc-to-list').addEventListener('click', () => showView('view-list'));
+      $('btn-fc-to-list').addEventListener('click', () => {
+        renderList();
+        showView('view-list');
+      });
       $('btn-fc-back').addEventListener('click', goBackCard);
-      $('btn-fc-flip').addEventListener('click', flipCurrentCard);
+      $('btn-fc-shuffle').addEventListener('click', shuffleRemainingDeck);
+      $('btn-fc-unsure').addEventListener('click', () => gradeCurrentCard('unsure'));
       $('btn-fc-known').addEventListener('click', () => gradeCurrentCard('known'));
       $('btn-fc-unknown').addEventListener('click', () => gradeCurrentCard('unknown'));
 
@@ -2719,12 +2963,26 @@
         const retryItems = fcDeck.filter(k => fcUnknownSet.has(k.no));
         startFlashcardSession(retryItems);
       });
+      $('btn-retry-unsure').addEventListener('click', () => {
+        const retryItems = fcDeck.filter(k => fcUnsureSet.has(k.no));
+        startFlashcardSession(retryItems);
+      });
+      $('btn-retry-both').addEventListener('click', () => {
+        const retryItems = fcDeck.filter(k => fcUnknownSet.has(k.no) || fcUnsureSet.has(k.no));
+        startFlashcardSession(retryItems);
+      });
       $('btn-go-quiz').addEventListener('click', () => startQuiz(fcDeck));
       $('btn-restart-all').addEventListener('click', () => startFlashcardSession(fcDeck));
-      $('btn-sum-to-list').addEventListener('click', () => showView('view-list'));
+      $('btn-sum-to-list').addEventListener('click', () => {
+        renderList();
+        showView('view-list');
+      });
 
       // Quiz buttons
-      $('btn-quiz-to-list').addEventListener('click', () => showView('view-list'));
+      $('btn-quiz-to-list').addEventListener('click', () => {
+        renderList();
+        showView('view-list');
+      });
       $('btn-quiz-hint').addEventListener('click', () => {
         const item = quizDeck[quizIndex];
         if (item) {
@@ -2738,9 +2996,12 @@
         else renderQuizQuestion();
       });
       $('btn-quiz-retry').addEventListener('click', () => startQuiz(quizDeck));
-      $('btn-quiz-done-list').addEventListener('click', () => showView('view-list'));
+      $('btn-quiz-done-list').addEventListener('click', () => {
+        renderList();
+        showView('view-list');
+      });
 
-      // Shortcut keyboard (Escape tutup modal, panah kiri/kanan & spasi di flashcard)
+      // Shortcut keyboard (Escape tutup modal, panah kiri/bawah/kanan & spasi di flashcard)
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           if (!$('baby-modal').classList.contains('hidden')) {
@@ -2760,6 +3021,9 @@
           gradeCurrentCard('known');
         } else if (e.key === 'ArrowLeft') {
           gradeCurrentCard('unknown');
+        } else if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          gradeCurrentCard('unsure');
         } else if (e.key === ' ') {
           const activeTag = document.activeElement ? document.activeElement.tagName : '';
           if (activeTag !== 'BUTTON' && activeTag !== 'INPUT') {
@@ -2772,6 +3036,7 @@
 
     // Boot aman dengan penanganan error
     try {
+      loadMastery();
       applyNuanceData();
       updateHomeCounts();
       initEvents();
